@@ -50,6 +50,52 @@ export function initMotion() {
     effects: false,
     wholePixels: true,  // round the content's translate: no sub-pixel text shimmer while it eases to rest
   });
+  bleedFooter();
+}
+
+// Footer bleed: over the last stretch of scroll the black card grows to fill the whole
+// screen. Only a background layer (.footer__bg) moves: it's sized to the viewport as it is
+// at max scroll, and a clip-path opens from the card's rect to the full layer. The footer
+// content never moves. Desktop is scrubbed; mobile plays once on arrival (scrub lags on iOS).
+function bleedFooter() {
+  const footer = document.querySelector('.footer');
+  const nav = document.querySelector('.nav');
+  if (!footer) return;
+  const bg = document.createElement('div');
+  bg.className = 'footer__bg';
+  bg.setAttribute('aria-hidden', 'true');
+  footer.prepend(bg);
+  footer.classList.add('has-bleed');
+
+  let top = 0; // px between the viewport top and the footer at max scroll
+  const measure = () => {
+    const r = footer.getBoundingClientRect();
+    const max = ScrollTrigger.maxScroll(window);
+    const docTop = r.top + getScrollY();
+    top = Math.max(0, docTop - max);
+    const px = (v) => `${Math.max(0, Math.round(v))}px`;
+    bg.style.setProperty('--t', px(top));
+    bg.style.setProperty('--r', px(document.documentElement.clientWidth - r.right));
+    bg.style.setProperty('--b', px(max + innerHeight - docTop - footer.offsetHeight));
+    bg.style.setProperty('--l', px(r.left));
+  };
+  // Nav text flips light once the black reaches it (main.js's IO only sees the card itself)
+  const navCheck = () => {
+    const p = parseFloat(gsap.getProperty(bg, '--p')) || 0;
+    nav?.classList.toggle('is-on-bleed', p > 0 && footer.getBoundingClientRect().top - top * p < nav.offsetHeight / 2);
+  };
+  const tween = gsap.fromTo(bg, { '--p': 0 }, {
+    '--p': 1, duration: 0.7, ease: small ? 'power2.inOut' : 'none', paused: true, onUpdate: navCheck,
+  });
+  ScrollTrigger.create({
+    trigger: footer,
+    start: 'bottom bottom+=240', // footer bottom 240px below the fold → 360px of scroll to the end
+    end: 'max',
+    animation: tween,
+    ...(small ? { toggleActions: 'play none none reverse' } : { scrub: true }),
+    onRefresh: measure,
+  });
+  measure();
 }
 
 // ── Scroll helpers (work with or without the smoother) ──
