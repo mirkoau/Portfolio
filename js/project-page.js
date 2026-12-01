@@ -93,7 +93,7 @@ function render(p) {
         <img src="${p.hero.src}" alt="${p.hero.alt}" decoding="async" fetchpriority="high" />
       </div>
       <div class="case__body">
-        <nav class="case__toc" aria-label="On this page"><p class="case__toc-title" aria-hidden="true">Contents</p>${toc}</nav>
+        <nav class="case__toc" aria-label="On this page">${toc}</nav>
         <div class="case__content">
           ${sections}
           <section class="case__results" aria-labelledby="results-h">

@@ -67,21 +67,17 @@
   margin-top: var(--space-2xl);
 }
 
-/* Contents: small head over an ink rule, then a plain list of section links */
+/* Contents: ruled like .case__inspect (ink rule on top, hairline under each row) */
 .case__toc {
   align-self: start; /* static: scrolls away with the page */
   font-size: var(--text-sm);
 }
-.case__toc-title {
-  padding-bottom: var(--space-xs);
-  border-bottom: 1px solid var(--ink);
-  font-weight: 500;
-}
-.case__toc ol { list-style: none; margin-top: var(--space-xs); }
+.case__toc ol { list-style: none; border-top: 1px solid var(--ink); }
+.case__toc li { border-bottom: 1px solid var(--line); }
 .case__toc a {
   display: block;
-  padding: 5px 0;
-  line-height: 1.35;
+  padding-block: 10px;
+  line-height: 1.45;
   color: var(--ink-2);
   text-decoration: none;
 }
