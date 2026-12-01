@@ -53,15 +53,14 @@ export function initMotion() {
   bleedFooter();
 }
 
-// Footer bleed: near the end of the page the black card grows to fill the screen (the
-// viewport only, nothing beyond). Only a background layer (.footer__bg) changes: it spans
-// generously around the footer, and every frame its clip-path is set to a rect lerped
-// from the card's to the viewport's, in screen coordinates, so it lands exactly on the
-// screen whatever the smoother is doing. The footer content never moves.
+// Footer bleed: near the end of the page the black card grows out to the viewport's sides
+// and bottom (its top edge stays put). Only a background layer (.footer__bg) changes: it
+// spans the viewport's width down to the page end, and every frame its clip-path is set to
+// a rect lerped from the card's to the screen's edges, in screen coordinates, so it lands
+// exactly whatever the smoother is doing. The footer content never moves.
 // Desktop is scrubbed; mobile plays once on arrival (scrub lags on iOS).
 function bleedFooter() {
   const footer = document.querySelector('.footer');
-  const nav = document.querySelector('.nav');
   if (!footer) return;
   const bg = document.createElement('div');
   bg.className = 'footer__bg';
@@ -94,11 +93,9 @@ function bleedFooter() {
     const vw = document.documentElement.clientWidth;
     const vh = innerHeight;
     const lerp = (a, b) => a + (b - a) * p;
-    const t = lerp(f.top, 0), l = lerp(f.left, 0), r = lerp(f.right, vw), b = lerp(f.bottom, vh);
+    const l = lerp(f.left, 0), r = lerp(f.right, vw), b = lerp(f.bottom, vh);
     const px = (v) => `${Math.max(0, v).toFixed(1)}px`;
-    bg.style.clipPath = `inset(${px(t - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
-    // Nav text flips light once the black is under it (main.js's IO only sees the card)
-    nav?.classList.toggle('is-on-bleed', p > 0 && t < nav.offsetHeight / 2);
+    bg.style.clipPath = `inset(${px(f.top - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
   };
   gsap.ticker.add(draw);
 
