@@ -35,7 +35,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Features",
       "heading": "Case board",
       "body": [
         "With the lead UI/UX designer I prototyped many setups and interactions. We tested how players laid out, connected and read their evidence, and kept iterating until players could use the board to follow the story and work out what happened."
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Features",
       "heading": "Dioramas",
       "body": [
         "Dioramas are camera close-ups of spaces that hold clues and evidence. I designed the icons, how players interact with the clues, and a way to show text that doesn't cover the scene. The player is the investigator here, so the UI only points at things and leaves the conclusions to them.",
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Features",
       "heading": "Maps",
       "body": [
         "The same map has to work for a whole forest and a single house. I designed map navigation and camera controls, and worked through everything the map shows, from item pickups to mission markers."
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Features",
       "heading": "Inventory",
       "body": [
         "Items take up physical space in the inventory, and that one rule drove every interaction: drop bullets on a matching stack and they combine, place a different item and the grid rearranges itself.",
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Features",
       "heading": "Photo mode",
       "body": [
         "The photo mode uses camera terms and values a photographer would recognize, plus tools only a game can offer, like an orbital camera that isn't tied to a physical lens position.",

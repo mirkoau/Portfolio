@@ -43,7 +43,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Readability",
       "heading": "HUD",
       "body": [
         "I argued against new on-screen feedback when players didn't need it. When they did, I looked for less intrusive ways to show it in the world, with VFX, animation or other diegetic cues. What stayed on screen had to be readable mid-fight."
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Readability",
       "heading": "Mission flow",
       "body": [
         "For the confusing loop, I pushed for a simple mission tracker that always shows the player's next big goal. I also did a pass on the mission flow and cut the mission texts down, with less made-up jargon. Understanding of the objectives rose to 63%.",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Readability",
       "heading": "Teammate visibility",
       "body": [
         "In a three-player game, you need to know where your teammates are at all times, with as little on screen as possible. I designed a colored silhouette for each player that shows through all terrain and meshes.",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Scope",
       "heading": "3D main menu",
       "body": [
         "With the art director, I designed Remedy's first main menu set inside a 3D environment. Nobody at the studio had built one before, so the idea met early pushback. I worked out the technical approach that made it possible.",
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Scope",
       "heading": "Matchmaking",
       "body": [
         "I made matchmaking and the flow into a match modular, so players can browse and swap equipment and cosmetics while they wait in the queue. I also designed the onboarding for the metagame."
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Scope",
       "heading": "Production planning",
       "body": [
         "With two designers and that much UI, I also owned the UI plan. The producer ran the meetings, but the UI programming lead and I built the schedule together in Jira, sprint by sprint and screen by screen.",
