@@ -83,7 +83,6 @@
   color: var(--ink-2);
   text-decoration: none;
   line-height: 1.35;
-  transition: color var(--duration-fast) ease;
 }
 .case__toc a::before {
   content: '';
@@ -94,7 +93,6 @@
   background: var(--line);
   transition: background-color var(--duration-base) ease;
 }
-.case__toc a:hover { color: var(--ink); }
 .case__toc a.is-current { color: var(--ink); }
 .case__toc a.is-current::before { background: var(--accent); }
 
