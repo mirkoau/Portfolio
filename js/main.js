@@ -4,7 +4,6 @@ import { initGallery, openLightbox, dismissLightbox } from './gallery.js';
 import { initRouter, parseHash } from './router.js';
 import { showProject, hideProject, loadProject, heroEl } from './project-page.js';
 import { initMotion, reveal, refresh, prune, settleVisible, dockBack, getScrollY, scrollToY, scrollToEl, focusQuietly } from './motion.js';
-import { initDrawLines } from './drawline.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const NAV_SCROLLED_AT = 8;
@@ -32,7 +31,6 @@ if (data) {
   initNavSpy();
   reveal();
   refresh();
-  initDrawLines();
   // Browser tried to jump to #about etc. before sections above it were rendered
   if (initial.view === 'index' && location.hash.length > 1) {
     scrollToEl(document.getElementById(location.hash.slice(1)), { smooth: false });
@@ -275,7 +273,6 @@ async function toProject(id, sourceEl) {
     jump(0);
     undock = dockBack(document.querySelector('.case__dock'));
     reveal(document.getElementById('project-view'));
-    initDrawLines(document.getElementById('project-view'));
     settleVisible(document.getElementById('project-view'));
   });
 }
