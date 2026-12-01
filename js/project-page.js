@@ -2,7 +2,7 @@
 
 import { caseStudies, frameMedia, img, media, observeVideos, unobserveVideos, dragScroll } from './content.js';
 import { openLightbox } from './gallery.js';
-import { pin, refresh } from './motion.js';
+import { refresh } from './motion.js';
 
 const view = document.getElementById('project-view');
 const baseTitle = document.title;
@@ -53,10 +53,8 @@ function render(p) {
   const zoomables = [];
   let figNum = 0;
   const ids = new Map(p.sections.map(s => [s, slug(s.heading)]));
-  const sections = p.sections.map((s, i) => {
+  const sections = p.sections.map((s) => {
     const id = ids.get(s);
-    // Stage label only on the first section of a run sharing that stage
-    const stage = s.stage !== p.sections[i - 1]?.stage;
     const media = (s.media || []).map(m => {
       figNum++;
       if (m.wide) return figure(m, null, figNum);
@@ -65,7 +63,6 @@ function render(p) {
     });
     return `
       <section class="case__section" id="${id}" aria-labelledby="${id}-h">
-        ${stage ? `<p class="case__stage">${s.stage}</p>` : ''}
         <h2 class="case__heading" id="${id}-h">${s.heading}</h2>
         <div class="case__text">${s.body.map(b => `<p>${b}</p>`).join('')}</div>
         ${s.pull ? `<p class="case__pull">${s.pull}</p>` : ''}
@@ -169,7 +166,6 @@ function wire(zoomables) {
 
   // TOC clicks: main.js's in-page anchor handler scrolls + moves focus
   const toc = view.querySelector('.case__toc');
-  cleanup.push(pin(toc, view.querySelector('.case__content')));
 
   const links = new Map([...toc.querySelectorAll('[data-toc]')].map(a => [a.dataset.toc, a]));
   const io = new IntersectionObserver((entries) => {

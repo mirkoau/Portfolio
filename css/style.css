@@ -986,9 +986,6 @@ body.is-project #index-view { display: none; }
 html:has(.lightbox[open]) :is(.nav, .nav__brand) { opacity: 0; }
 html[data-lbvt]::view-transition-group(nav) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
 
-/* Smoother active (js/motion.js): GSAP pins replace sticky */
-html.has-smoother .case__toc { position: static; top: auto; }
-
 /* ── Reduced motion ────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
