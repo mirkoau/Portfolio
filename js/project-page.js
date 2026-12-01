@@ -101,7 +101,6 @@ function render(p) {
           ${p.meta.map(m => `<div><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}
         </dl>
       </div>
-      <span class="frame__label case__hero-label" aria-hidden="true"><span>${p.title}</span><span>${p.period}</span></span>
       <div class="case__hero">
         <img src="${p.hero.src}" alt="${p.hero.alt}" decoding="async" fetchpriority="high" />
       </div>
