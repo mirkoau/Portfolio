@@ -37,7 +37,7 @@
     },
     {
       "stage": "Challenge",
-      "heading": "Scope",
+      "heading": "Amount of UI",
       "body": [
         "A multiplayer game needs far more UI than its gameplay suggests: onboarding, a metagame, loadouts, cosmetics, matchmaking and parties, on top of the HUD. All of it had to ship together, designed by two people, on a schedule with little room for rework."
       ]
@@ -88,7 +88,7 @@
       "stage": "Approach",
       "heading": "Matchmaking",
       "body": [
-        "I designed onboarding for the metagame and made matchmaking and the into-game flow modular, so players can browse and swap equipment and cosmetics while they wait in the queue."
+        "I made matchmaking and the flow into a match modular, so players can browse and swap equipment and cosmetics while they wait in the queue. I also designed the onboarding for the metagame."
       ],
       "media": [
         { "src": "assets/images/fbc-party-1920.webp", "alt": "Party and matchmaking flow", "caption": "Party and matchmaking" },
@@ -105,7 +105,7 @@
     },
     {
       "stage": "Outcome",
-      "heading": "User research",
+      "heading": "Playtest results",
       "body": [
         "We tested the game with players throughout development, from 9 to 1,400 players per test.",
         "Between 70% and 93% of players found the major UI features easy to use: the mission case board, where every match starts, plus upgrades and progression.",

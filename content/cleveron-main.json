@@ -14,24 +14,25 @@
   "sections": [
     {
       "stage": "Context",
-      "heading": "Parcel lockers",
+      "heading": "Role",
       "body": [
-        "Cleveron builds robotic parcel lockers that carry packages from the warehouse to the customer's hands. My work covered that whole journey: the touchscreens people use to send and receive parcels, the courier app, the mobile app for home-locker owners, the office software companies use to manage parcels, lockers, invoices and allocations, and internal AR tooling that showed assembly workers which parts to pick next."
+        "Cleveron builds robotic parcel lockers that carry packages from the warehouse to the customer's hands. I was the in-house UI/UX designer, and my work covered that whole journey: the touchscreens people use to send and receive parcels, the courier app, the mobile app for home-locker owners, the office software companies use to manage parcels, lockers, invoices and allocations, and internal AR tooling that showed assembly workers which parts to pick next."
       ]
     },
     {
       "stage": "Challenge",
-      "heading": "Office software and design files",
+      "heading": "40-page manual",
       "body": [
-        "The office software expected people to read a 40-page PDF manual before they could use it. Design work had no shared component library, so the same interface pieces were rebuilt for every project."
+        "The office software, used by companies to run their lockers, expected people to read a 40-page PDF manual before they could use it. Many features were hard to understand, and some had no explanation in the interface at all.",
+        "Design was slow to change: there was no shared component library, so the same interface pieces were redrawn for every project."
       ],
-      "pull": "The goal: office software that explains itself."
+      "pull": "The goal was office software people could use without the manual."
     },
     {
       "stage": "Approach",
-      "heading": "Design system",
+      "heading": "Component library",
       "body": [
-        "One of my first moves was getting the team onto Figma and building a component library from scratch for the existing software. Shared components let us build and ship changes quickly, since each piece was designed once. It also freed up my time for a proper redesign of the office software."
+        "I started with the design files. I moved the team to Figma and built a component library from scratch for the existing software. Each piece was now designed once and reused, so small changes took less time, and I had room for a full redesign of the office software."
       ],
       "media": [
         { "src": "assets/images/cleveron_component-library-1920.webp", "alt": "Figma component library", "caption": "Component library" }
@@ -39,9 +40,9 @@
     },
     {
       "stage": "Approach",
-      "heading": "Office software",
+      "heading": "Office software redesign",
       "body": [
-        "Many of its features were too complicated to understand, and some had no explanation at all. I rebuilt it around the tasks people actually do, like slot allocation, with a more logical page structure and labels that walk them through each step. The other goal was a more contemporary, premium look."
+        "I rebuilt the office software around the tasks people do in it, like allocating locker slots. Pages follow the order of the task, and labels explain each step on screen, where the manual used to. I also gave it a new visual design built on the component library."
       ],
       "media": [
         { "src": "assets/images/cleveron_office-software-1920.webp", "alt": "Office software with slot layout and allocation management", "caption": "Office software, slot allocation" }
@@ -51,7 +52,7 @@
       "stage": "Approach",
       "heading": "Courier app",
       "body": [
-        "Couriers pick up and deliver parcels between lockers and the robots inside them. I mapped that flow and prototyped the app they use on the route."
+        "Beyond the office software, I designed for the people at the lockers. Couriers load and collect parcels at each locker on their route. I mapped that flow and prototyped the app they use."
       ],
       "media": [
         { "src": "assets/images/cleveron_home-locker-flow-1920.webp", "alt": "Courier app user flow", "caption": "Courier app flow. Scroll sideways to follow it.", "wide": true },
