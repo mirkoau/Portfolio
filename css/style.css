@@ -813,15 +813,15 @@ a.project-card:hover .project-card__summary { color: var(--ink); }
 }
 .footer .footer__inner { padding-inline: var(--space-xl); }
 /* Bleed (motion.js bleedFooter): the black lives on .footer__bg, which reaches the
-   viewport sides and the page end; JS clips it per frame from the card out to the sides and
-   bottom of the screen. Initial clip = the card itself (also the no-JS-frame-yet state). */
+   viewport sides, the page end and 80px above the card (RISE in JS); JS clips it per frame
+   from the card out to the sides and bottom of the screen, and up 80px. Initial clip = the card itself (also the no-JS-frame-yet state). */
 .footer.has-bleed { position: relative; isolation: isolate; background: none; }
 .footer__bg {
   position: absolute;
-  inset: 0 calc(var(--r, 0px) * -1) calc(var(--b, 0px) * -1) calc(var(--l, 0px) * -1);
+  inset: -80px calc(var(--r, 0px) * -1) calc(var(--b, 0px) * -1) calc(var(--l, 0px) * -1);
   z-index: -1;
   background: var(--footer-bg);
-  clip-path: inset(0 var(--r, 0px) var(--b, 0px) var(--l, 0px));
+  clip-path: inset(80px var(--r, 0px) var(--b, 0px) var(--l, 0px));
   pointer-events: none;
 }
 @media (max-width: 720px) { .footer .footer__inner { padding-inline: var(--space-md); } }
