@@ -67,16 +67,16 @@
   margin-top: var(--space-2xl);
 }
 
-/* Contents: ruled like .case__inspect (ink rule on top, hairline under each row) */
+/* Contents: ink rule on top (like .case__inspect), then a plain bulleted list */
 .case__toc {
   align-self: start; /* static: scrolls away with the page */
   font-size: var(--text-sm);
 }
-.case__toc ol { list-style: none; border-top: 1px solid var(--ink); }
-.case__toc li { border-bottom: 1px solid var(--line); }
+.case__toc ul { padding: 10px 0 0 1.1em; border-top: 1px solid var(--ink); }
+.case__toc li::marker { color: var(--ink-3); }
 .case__toc a {
   display: block;
-  padding-block: 10px;
+  padding-block: 5px;
   line-height: 1.45;
   color: var(--ink-2);
   text-decoration: none;
