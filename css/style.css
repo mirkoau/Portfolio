@@ -364,8 +364,8 @@ body.is-project .nav__links { visibility: hidden; }
 }
 
 /* Text buttons: hover/focus only dims the colour (no size change); press shrinks to 0.95
-   and springs back. Uses the `scale` property (not transform) so GSAP reveal/dock transforms
-   on the same elements stay untouched; scale never affects layout. */
+   and springs back. Uses the `scale` property (not transform) so it composes with GSAP reveal/dock
+   transforms; scale never affects layout. */
 .nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text, .case__toc a {
   transition: color 0.2s ease, scale 0.3s var(--ease-spring);
 }
@@ -375,16 +375,15 @@ a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
 .case__toc a:focus-visible, a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case__next-text {
   color: color-mix(in oklab, currentColor 60%, transparent);
 }
-.nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active, .case__toc a:active,
-a.project-card:active .project-card__cta, .case__next:active .case__next-text {
-  scale: 0.95;
-  transition-duration: 0.2s, 0.08s;
-  transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
+@media (prefers-reduced-motion: no-preference) {
+  .nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active, .case__toc a:active,
+  a.project-card:active .project-card__cta, .case__next:active .case__next-text {
+    scale: 0.95 !important; /* GSAP writes inline scale: none on reveal/dock targets (footer email, card CTA, back link) */
+    transition-duration: 0.2s, 0.08s;
+    transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
+  }
 }
 .project-card__cta, .footer__email, .case__toc a { transform-origin: left center; }
-@media (prefers-reduced-motion: reduce) {
-  .nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text, .case__toc a { scale: none !important; }
-}
 
 /* ── Layout helpers ────────────────────────────────── */
 /* The folio: one centred container on a plain white page */
