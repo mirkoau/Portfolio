@@ -34,7 +34,6 @@
   .case__intro { grid-template-columns: 1fr; gap: var(--space-lg); }
 }
 
-.case__hero-label { margin-top: var(--space-xl); }
 .case__company { font-size: var(--text-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .case__title {
   margin-top: var(--space-xs);
@@ -52,6 +51,7 @@
 }
 
 .case__hero {
+  margin-top: var(--space-xl);
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius);
