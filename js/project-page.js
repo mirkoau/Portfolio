@@ -71,7 +71,7 @@ function render(p) {
       </section>`;
   }).join('');
 
-  const toc = `<ol>${p.sections.map(s => `<li><a href="#${ids.get(s)}" data-toc="${ids.get(s)}">${s.heading}</a></li>`).join('')}</ol>`;
+  const toc = `<ul>${p.sections.map(s => `<li><a href="#${ids.get(s)}" data-toc="${ids.get(s)}">${s.heading}</a></li>`).join('')}</ul>`;
 
   const all = caseStudies();
   const next = all[(all.findIndex(c => c.id === p.id) + 1) % all.length];
