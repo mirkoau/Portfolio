@@ -71,16 +71,7 @@ function render(p) {
       </section>`;
   }).join('');
 
-  // Consecutive sections sharing a stage collapse into one TOC group
-  const groups = [];
-  p.sections.forEach(s => {
-    const last = groups.at(-1);
-    if (last && last.stage === s.stage) last.items.push(s);
-    else groups.push({ stage: s.stage, items: [s] });
-  });
-  const toc = groups.map(g => `
-    <p class="case__toc-stage">${g.stage}</p>
-    <ol>${g.items.map(s => `<li><a href="#${ids.get(s)}" data-toc="${ids.get(s)}">${s.heading}</a></li>`).join('')}</ol>`).join('');
+  const toc = `<ol>${p.sections.map(s => `<li><a href="#${ids.get(s)}" data-toc="${ids.get(s)}">${s.heading}</a></li>`).join('')}</ol>`;
 
   const all = caseStudies();
   const next = all[(all.findIndex(c => c.id === p.id) + 1) % all.length];
