@@ -29,7 +29,7 @@
       "pull": "The goal was office software people could use without the manual."
     },
     {
-      "stage": "Approach",
+      "stage": "Redesign",
       "heading": "Component library",
       "body": [
         "I started with the design files. I moved the team to Figma and built a component library from scratch for the existing software. Each piece was now designed once and reused, so small changes took less time, and I had room for a full redesign of the office software."
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Redesign",
       "heading": "Office software redesign",
       "body": [
         "I rebuilt the office software around the tasks people do in it, like allocating locker slots. Pages follow the order of the task, and labels explain each step on screen, where the manual used to. I also gave it a new visual design built on the component library."
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Locker apps",
       "heading": "Courier app",
       "body": [
         "Beyond the office software, I designed for the people at the lockers. Couriers load and collect parcels at each locker on their route. I mapped that flow and prototyped the app they use."
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Locker apps",
       "heading": "Home locker app",
       "body": [
         "Cleveron also sold a home locker, a parcel locker for a private house, and I designed the app that came with it. The main screen was one large button to lock and unlock the locker. Notifications told the owner when a parcel was delivered or picked up, and a history listed every parcel movement with the service provider that handled it."

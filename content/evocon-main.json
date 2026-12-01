@@ -43,7 +43,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Product",
       "heading": "Operator tablet app",
       "body": [
         "The tablet sits next to the line. Its bottom bar has a button for each event an operator reports, like downtime, a product changeover or scrap. Station states are color-coded, so a stop or slowdown stands out."
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Product",
       "heading": "Manager dashboards",
       "body": [
         "Everything operators log feeds the manager dashboards. They show the live state of every line and where production loses time. The improvement view tracks whether a change, like a shorter machine reset, holds up over the following weeks."
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Brand",
       "heading": "Rebrand",
       "body": [
         "To explain those ideas, I led Evocon's rebrand with a UX designer and a researcher. The new brand uses illustration and motion, and the website uses both to explain production concepts. Drag the slider to compare the old and new site."
@@ -98,7 +98,7 @@
       }
     },
     {
-      "stage": "Approach",
+      "stage": "Brand",
       "heading": "Mascot and icons",
       "body": [
         "Evocon's mascot also appears in the operator view, where it reacts to what's happening on the line. I animated its states and idle loops in After Effects. Product icons animate on hover, or on press on tablets. I exported both with Lottie so the web app could play them."
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "stage": "Approach",
+      "stage": "Brand",
       "heading": "Content marketing",
       "body": [
         "For Evocon's articles, I made illustrations and short animations that show how a production line runs, including what slow speed and a microstop look like."
