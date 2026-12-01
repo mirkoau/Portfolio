@@ -101,7 +101,7 @@
   line-height: 1.12; /* .case__toc offset assumes this */
   letter-spacing: -0.025em;
 }
-.case__text { max-width: 64ch; }
+.case__text { max-width: 700px; }
 .case__text p { margin-top: var(--space-sm); color: var(--ink-2); }
 
 .case__pull {
