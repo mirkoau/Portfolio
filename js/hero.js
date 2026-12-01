@@ -214,11 +214,15 @@ function glyphLefts(title) {
   return out;
 }
 
+// Rest of the page (nav, sections, footer) is held hidden until the headline lands
+const root = document.documentElement;
+const introDone = () => root.classList.add('is-intro-done');
+
 async function revealHeadline(title) {
   const { gsap, SplitText } = window;
-  if (reduceMotion.matches || !gsap || !SplitText) return title.classList.add('is-ready');
+  if (reduceMotion.matches || !gsap || !SplitText) return title.classList.add('is-ready'), introDone();
   // JS arrived after the CSS fallback already showed the headline: leave it at rest
-  if (getComputedStyle(title).opacity !== '0') return title.classList.add('is-ready');
+  if (getComputedStyle(title).opacity !== '0') return title.classList.add('is-ready'), introDone();
   // Take over from the CSS fallback: stay hidden until the headline font is in, however long
   title.classList.add('is-waiting');
   gsap.registerPlugin(SplitText);
@@ -265,7 +269,7 @@ async function revealHeadline(title) {
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
-  const tl = gsap.timeline({ delay: 0.35, onComplete: () => split.revert() });
+  const tl = gsap.timeline({ delay: 0.35, onComplete: () => { split.revert(); introDone(); } });
   steps.forEach((st) => {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };
@@ -277,5 +281,9 @@ async function revealHeadline(title) {
 
 export function initHero() {
   const title = document.querySelector('.hero__title');
-  if (title) revealHeadline(title);
+  // Deep link to a case study: no hero on screen, nothing to wait for
+  const onIndex = !document.getElementById('index-view')?.hidden && !/^#\/work\//.test(location.hash);
+  if (!title || !onIndex) return introDone();
+  root.classList.add('is-intro'); // cancels the CSS fallback timer
+  revealHeadline(title);
 }
