@@ -54,7 +54,7 @@ export function initMotion() {
 }
 
 // Footer bleed: near the end of the page the black card grows out to the viewport's sides
-// and bottom (its top edge stays put). Only a background layer (.footer__bg) changes: it
+// and bottom, and RISE px up (top edge stays near the card). Only a background layer (.footer__bg) changes: it
 // spans the viewport's width down to the page end, and every frame its clip-path is set to
 // a rect lerped from the card's to the screen's edges, in screen coordinates, so it lands
 // exactly whatever the smoother is doing. The footer content never moves.
@@ -70,6 +70,7 @@ function bleedFooter() {
 
   const LEAD = 160;  // full screen lands this many px of scroll before the end
   const RANGE = 360; // scroll over which it opens
+  const RISE = 80;   // px the top edge grows up (matches .footer__bg's top inset in CSS)
   const state = { p: 0 };
   let drawn = -1;
 
@@ -95,7 +96,7 @@ function bleedFooter() {
     const lerp = (a, b) => a + (b - a) * p;
     const l = lerp(f.left, 0), r = lerp(f.right, vw), b = lerp(f.bottom, vh);
     const px = (v) => `${Math.max(0, v).toFixed(1)}px`;
-    bg.style.clipPath = `inset(${px(f.top - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
+    bg.style.clipPath = `inset(${px(f.top - RISE * p - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
   };
   gsap.ticker.add(draw);
 
