@@ -67,51 +67,25 @@
   margin-top: var(--space-2xl);
 }
 
-/* Editorial contents: ruled head, small Geist stage labels, numbered serif entries
-   (numbers run through the whole case, hairlines between entries) */
+/* Contents: small head over an ink rule, then a plain list of section links */
 .case__toc {
   align-self: start; /* static: scrolls away with the page */
   font-size: var(--text-sm);
-  counter-reset: toc;
 }
 .case__toc-title {
   padding-bottom: var(--space-xs);
   border-bottom: 1px solid var(--ink);
-  font-size: var(--text-xs);
   font-weight: 500;
-  color: var(--ink);
 }
-.case__toc-stage {
-  margin-top: var(--space-md);
-  font-size: var(--text-xs);
-  color: var(--ink-3);
-}
-.case__toc-title + .case__toc-stage { margin-top: var(--space-sm); }
-.case__toc ol { list-style: none; margin-top: 4px; }
-.case__toc li + li { border-top: 1px solid var(--line); }
+.case__toc ol { list-style: none; margin-top: var(--space-xs); }
 .case__toc a {
-  display: grid;
-  grid-template-columns: 2.4em minmax(0, 1fr);
-  align-items: baseline;
-  padding: 8px 0;
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  display: block;
+  padding: 5px 0;
+  line-height: 1.35;
+  color: var(--ink-2);
   text-decoration: none;
 }
-.case__toc a::before {
-  counter-increment: toc;
-  content: counter(toc, decimal-leading-zero);
-  font-family: var(--font);
-  font-size: var(--text-xs);
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-3);
-  transition: color var(--duration-base) ease;
-}
-.case__toc a.is-current::before { color: var(--accent-ink); }
+.case__toc a.is-current { color: var(--ink); }
 
 @media (max-width: 1024px) {
   .case__pull::before { position: static; margin-right: 0.04em; }
