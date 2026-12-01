@@ -117,10 +117,10 @@ function render(p) {
         </div>
       </div>
       ${next ? `
-      <a class="case__next" href="#/work/${next.id}" data-project="${next.id}" data-draw-trigger>
+      <a class="case__next" href="#/work/${next.id}" data-project="${next.id}">
         <div>
           <p class="case__next-label">Next case study</p>
-          <p class="section-title case__next-title"><span data-draw-line>${next.title}</span></p>
+          <p class="section-title case__next-title"><span class="case__next-text">${next.title}</span></p>
         </div>
         ${frameMedia(next.cover)}
       </a>` : ''}

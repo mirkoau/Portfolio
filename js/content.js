@@ -150,9 +150,9 @@ function projectCard(p) {
   const href = p.comingSoon ? '' : ` href="#/work/${p.id}" data-project="${p.id}" aria-label="${p.title} case study"`;
   const cta = p.comingSoon
     ? '<span class="project-card__cta project-card__cta--soon">Case study coming soon</span>'
-    : `<span class="project-card__cta"><span class="project-card__cta-label" data-draw-line>Read case study</span> ${arrow()}</span>`;
+    : `<span class="project-card__cta"><span class="project-card__cta-label">Read case study</span> ${arrow()}</span>`;
   return `
-    <${tag} class="project-card${p.comingSoon ? ' project-card--wip' : ''}"${href}${p.comingSoon ? '' : ' data-draw-trigger'}>
+    <${tag} class="project-card${p.comingSoon ? ' project-card--wip' : ''}"${href}>
       <div class="frame">${frameMedia(p.cover)}</div>
       <div class="project-card__text">
         <p class="project-card__meta">${p.role}, ${p.period}</p>

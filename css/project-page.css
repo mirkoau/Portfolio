@@ -295,7 +295,7 @@
 }
 .case__next-label { font-size: var(--text-sm); color: var(--ink-2); }
 .case__next-title { margin-top: 4px; }
-.case__next-title [data-draw-line] { display: inline-block; } /* underline spans the title, not the column */
+.case__next-text { display: inline-block; transform-origin: left center; } /* scales as a word, not the column */
 .case__next .frame__media { aspect-ratio: 16 / 9; }
 
 @media (max-width: 640px) { .case__next { grid-template-columns: 1fr; } }
