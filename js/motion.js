@@ -144,21 +144,6 @@ export function prune() {
   ScrollTrigger.getAll().forEach((t) => { if (t.trigger && !t.trigger.isConnected) t.kill(); });
 }
 
-// position: sticky can't work inside the smoother's transformed content, so pin instead.
-// Returns a cleanup function.
-export function pin(el, within) {
-  if (!enabled || !el) return () => {};
-  const t = ScrollTrigger.create({
-    trigger: el,
-    start: `top ${NAV_OFFSET}px`,
-    endTrigger: within,
-    end: () => `bottom ${NAV_OFFSET + el.offsetHeight}px`,
-    pin: true,
-    pinSpacing: false,
-  });
-  return () => t.kill();
-}
-
 // "All work": starts in the page (at the placeholder's spot) and travels up with it; when
 // it reaches the nav row it docks there instead of sliding under the bar. In the last
 // stretch before docking, the name slides right to make room. Scroll-driven both ways.

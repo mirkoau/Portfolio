@@ -68,9 +68,7 @@
 }
 
 .case__toc {
-  position: sticky;
-  top: var(--sticky-top);
-  align-self: start;
+  align-self: start; /* static: scrolls away with the page */
   font-size: var(--text-sm);
 }
 .case__toc-stage { color: var(--ink-3); margin-top: var(--space-md); }
@@ -103,7 +101,6 @@
 }
 
 .case__section + .case__section { margin-top: var(--space-2xl); }
-.case__stage { margin-bottom: 6px; font-size: var(--text-xs); color: color-mix(in oklab, var(--ink-3) 60%, var(--paper)); }
 .case__heading {
   max-width: 28ch;
   font-size: clamp(1.75rem, 1.1rem + 1.9vw, 2.75rem);
