@@ -235,13 +235,55 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   /* align with the centered content column */
   --nav-pad: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   padding-inline: var(--nav-pad);
-  background: transparent; /* the blur alone separates it from content */
-  backdrop-filter: saturate(1.4) blur(16px);
-  -webkit-backdrop-filter: saturate(1.4) blur(16px);
+  background: transparent; /* .nav__blur separates it from content */
   border-bottom: 1px solid transparent;
   transition: border-color var(--duration-base) ease, opacity var(--duration-base) ease;
   view-transition-name: nav; /* out of the page crossfade: stays put across view swaps */
 }
+
+/* Progressive blur (iOS-style): stacked backdrop layers, each stronger blur masked to a
+   shorter band from the top, so blur ramps down to nothing past the bar's bottom edge.
+   A paper tint fades out with it; swaps to an ink tint over the dark footer.
+   Lives on a child, not .nav: a backdrop-filter on .nav would become the children's backdrop root. */
+.nav__blur {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--nav-height) + 32px);
+  z-index: -1;
+  pointer-events: none;
+}
+.nav__blur > i,
+.nav__blur::before,
+.nav__blur::after { position: absolute; inset: 0; }
+.nav__blur > i:nth-child(1) {
+  backdrop-filter: saturate(1.4) blur(2px);
+  -webkit-backdrop-filter: saturate(1.4) blur(2px);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.nav__blur > i:nth-child(2) {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(#000 40%, transparent 80%);
+}
+.nav__blur > i:nth-child(3) {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(#000 20%, transparent 60%);
+}
+.nav__blur::before,
+.nav__blur::after {
+  content: '';
+  transition: opacity var(--duration-base) ease;
+}
+.nav__blur::before {
+  background: linear-gradient(color-mix(in srgb, var(--paper) 72%, transparent), color-mix(in srgb, var(--paper) 30%, transparent) 50%, transparent);
+}
+.nav__blur::after {
+  background: linear-gradient(color-mix(in srgb, var(--ink) 55%, transparent), transparent);
+  opacity: 0;
+}
+.nav.is-on-dark .nav__blur::before { opacity: 0; }
+.nav.is-on-dark .nav__blur::after { opacity: 1; }
 
 /* Back link: project view only. Lives in the fixed nav layer at the content's left edge;
    motion.js (dockBack) starts it down in the page and docks it as you scroll. */
@@ -443,6 +485,14 @@ body.is-project .nav__links { visibility: hidden; }
   .hero__title { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .hero__title.is-waiting { animation: none; }
   .hero__title.is-ready { opacity: 1; animation: none; }
+
+  /* Rest of the page waits for the headline to land (hero.js: .is-intro → .is-intro-done),
+     then fades in. Same 3s fallback if JS never runs */
+  :is(.nav, #index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro :is(.nav, #index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
+  .is-intro-done :is(.nav, #index-view > :not(.hero), .footer) {
+    opacity: 1; animation: none; pointer-events: auto; transition: opacity 240ms var(--ease-out);
+  }
 }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
