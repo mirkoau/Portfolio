@@ -269,7 +269,7 @@ async function revealHeadline(title) {
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
-  const tl = gsap.timeline({ delay: 0.35, onComplete: () => { split.revert(); introDone(); } });
+  const tl = gsap.timeline({ delay: 0.35, onComplete: () => split.revert() });
   steps.forEach((st) => {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };
@@ -277,6 +277,8 @@ async function revealHeadline(title) {
     tl.to(st.letters, { ...axis1, duration: st.d1, ease: 'power3.out' }, st.at)
       .to(st.letters, { ...axis2, duration: st.d2, ease: 'power3.inOut' }, st.at + st.d1 + st.gap);
   });
+  // Page fades in 400ms before the headline lands, overlapping its settle
+  tl.call(introDone, null, Math.max(0, tl.duration() - 0.4));
 }
 
 export function initHero() {
