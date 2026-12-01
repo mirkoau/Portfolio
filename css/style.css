@@ -363,29 +363,27 @@ body.is-project .nav__links { visibility: hidden; }
   .nav__cta { margin-left: auto; }
 }
 
-/* Press feedback on text buttons: hover dims the colour + lifts to 1.05, press snaps to 0.9
+/* Text buttons: hover/focus only dims the colour (no size change); press shrinks to 0.95
    and springs back. Uses the `scale` property (not transform) so GSAP reveal/dock transforms
    on the same elements stay untouched; scale never affects layout. */
-.nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text {
-  transition: color 0.2s ease, scale 0.32s var(--ease-spring);
+.nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text, .case__toc a {
+  transition: color 0.2s ease, scale 0.3s var(--ease-spring);
 }
-.nav__link:hover, .nav__cta:hover, .nav__back:hover, .footer__email:hover,
+.nav__link:hover, .nav__cta:hover, .nav__back:hover, .footer__email:hover, .case__toc a:hover,
 a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
 .nav__link:focus-visible, .nav__cta:focus-visible, .nav__back:focus-visible, .footer__email:focus-visible,
-a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case__next-text {
+.case__toc a:focus-visible, a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case__next-text {
   color: color-mix(in oklab, currentColor 60%, transparent);
-  scale: 1.05;
 }
-.nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active,
+.nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active, .case__toc a:active,
 a.project-card:active .project-card__cta, .case__next:active .case__next-text {
-  scale: 0.9;
-  transition-duration: 0.2s, 0.09s;
+  scale: 0.95;
+  transition-duration: 0.2s, 0.08s;
   transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
 }
-.project-card__cta { transform-origin: left center; }
-.footer__email { transform-origin: left center; }
+.project-card__cta, .footer__email, .case__toc a { transform-origin: left center; }
 @media (prefers-reduced-motion: reduce) {
-  .nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text { scale: none !important; }
+  .nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text, .case__toc a { scale: none !important; }
 }
 
 /* ── Layout helpers ────────────────────────────────── */
@@ -836,7 +834,7 @@ a.project-card:hover .project-card__summary { color: var(--ink); }
   overflow-wrap: anywhere;
   color: var(--on-ink);
 }
-.footer__email:focus-visible { outline: none; } /* dim + scale + Copy label show focus */
+.footer__email:focus-visible { outline: none; } /* dim + Copy label show focus */
 .footer__email-text { position: relative; }
 .footer__tag-icon { flex: none; }
 .footer__tag { font-family: var(--font); } /* the email above is serif; UI labels stay Geist */
