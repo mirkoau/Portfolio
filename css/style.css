@@ -129,6 +129,22 @@
   .todo { color: #f3d27a; background: #2b2410; border-color: #8a6d12; }
 }
 
+/* Wide gamut: on P3 displays the ember accent pushes past sRGB (same oklch
+   lightness + hue, ~80% toward the P3 edge, so AA contrast holds). Neutrals
+   are already in gamut; sRGB screens keep the hex values above. */
+@media (color-gamut: p3) {
+  :root {
+    --accent: color(display-p3 0.883 0.213 0.080);
+    --accent-ink: color(display-p3 0.712 0.159 0.049);
+  }
+}
+@media (color-gamut: p3) and (prefers-color-scheme: dark) {
+  :root {
+    --accent: color(display-p3 0.931 0.221 0.102);
+    --accent-ink: color(display-p3 0.979 0.424 0.307);
+  }
+}
+
 /* ── Base ──────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -277,10 +293,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: opacity var(--duration-base) ease;
 }
 .nav__blur::before {
-  background: linear-gradient(color-mix(in srgb, var(--paper) 72%, transparent), color-mix(in srgb, var(--paper) 30%, transparent) 50%, transparent);
+  background: linear-gradient(color-mix(in oklab, var(--paper) 72%, transparent), color-mix(in oklab, var(--paper) 30%, transparent) 50%, transparent);
 }
 .nav__blur::after {
-  background: linear-gradient(color-mix(in srgb, var(--ink) 55%, transparent), transparent);
+  background: linear-gradient(color-mix(in oklab, var(--ink) 55%, transparent), transparent);
   opacity: 0;
 }
 .nav.is-on-dark .nav__blur::before { opacity: 0; }
@@ -532,7 +548,7 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
 a.project-card:hover,
 a.project-card:focus-visible {
   border-color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 5%, var(--surface)); /* barely-there grey */
+  background: color-mix(in oklab, var(--ink) 5%, var(--surface)); /* barely-there grey */
 }
 .project-card .frame__media { border-radius: 0; } /* sets the card height; the text panel stretches to match */
 .project-card__text {
