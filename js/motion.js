@@ -53,10 +53,12 @@ export function initMotion() {
   bleedFooter();
 }
 
-// Footer bleed: over the last stretch of scroll the black card grows to fill the whole
-// screen. Only a background layer (.footer__bg) moves: it's sized to the viewport as it is
-// at max scroll, and a clip-path opens from the card's rect to the full layer. The footer
-// content never moves. Desktop is scrubbed; mobile plays once on arrival (scrub lags on iOS).
+// Footer bleed: near the end of the page the black card grows to fill the screen (the
+// viewport only, nothing beyond). Only a background layer (.footer__bg) changes: it spans
+// generously around the footer, and every frame its clip-path is set to a rect lerped
+// from the card's to the viewport's, in screen coordinates, so it lands exactly on the
+// screen whatever the smoother is doing. The footer content never moves.
+// Desktop is scrubbed; mobile plays once on arrival (scrub lags on iOS).
 function bleedFooter() {
   const footer = document.querySelector('.footer');
   const nav = document.querySelector('.nav');
@@ -67,33 +69,40 @@ function bleedFooter() {
   footer.prepend(bg);
   footer.classList.add('has-bleed');
 
-  // Full screen lands LEAD px before the very end; the layer reaches LEAD px higher so it
-  // still covers the screen from there on. RANGE = scroll over which it opens.
-  const LEAD = 160;
-  const RANGE = 360;
-  const content = document.getElementById('smooth-content') || document.body;
-  let top = 0; // px between the viewport top and the footer where the bleed completes
+  const LEAD = 160;  // full screen lands this many px of scroll before the end
+  const RANGE = 360; // scroll over which it opens
+  const state = { p: 0 };
+  let drawn = -1;
+
+  // Layer reaches the viewport's sides and the page end (not past it: no extra scroll height)
   const measure = () => {
-    const r = footer.getBoundingClientRect();
-    const max = ScrollTrigger.maxScroll(window);
-    // Relative to the content, not rect + scrollY: the smoother's eased transform lags the
-    // scroll target, and refreshes fire mid-scroll (images loading), which under-measured
-    const docTop = r.top - content.getBoundingClientRect().top;
-    top = Math.max(0, docTop - Math.max(0, max - LEAD));
-    const px = (v) => `${Math.max(0, Math.round(v))}px`;
-    bg.style.setProperty('--t', px(top));
-    bg.style.setProperty('--r', px(document.documentElement.clientWidth - r.right));
-    bg.style.setProperty('--b', px(max + innerHeight - docTop - footer.offsetHeight));
-    bg.style.setProperty('--l', px(r.left));
+    const content = document.getElementById('smooth-content') || document.body;
+    const f = footer.getBoundingClientRect();
+    const c = content.getBoundingClientRect();
+    bg.style.setProperty('--l', `${Math.max(0, Math.round(f.left))}px`);
+    bg.style.setProperty('--r', `${Math.max(0, Math.round(document.documentElement.clientWidth - f.right))}px`);
+    bg.style.setProperty('--b', `${Math.max(0, Math.round(c.bottom - f.bottom))}px`);
+    drawn = -1;
   };
-  // Nav text flips light once the black reaches it (main.js's IO only sees the card itself)
-  const navCheck = () => {
-    const p = parseFloat(gsap.getProperty(bg, '--p')) || 0;
-    nav?.classList.toggle('is-on-bleed', p > 0 && footer.getBoundingClientRect().top - top * p < nav.offsetHeight / 2);
+
+  const draw = () => {
+    const p = state.p;
+    if (p === 0 && drawn === 0) return;
+    drawn = p;
+    const f = footer.getBoundingClientRect();
+    const L = bg.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = innerHeight;
+    const lerp = (a, b) => a + (b - a) * p;
+    const t = lerp(f.top, 0), l = lerp(f.left, 0), r = lerp(f.right, vw), b = lerp(f.bottom, vh);
+    const px = (v) => `${Math.max(0, v).toFixed(1)}px`;
+    bg.style.clipPath = `inset(${px(t - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
+    // Nav text flips light once the black is under it (main.js's IO only sees the card)
+    nav?.classList.toggle('is-on-bleed', p > 0 && t < nav.offsetHeight / 2);
   };
-  const tween = gsap.fromTo(bg, { '--p': 0 }, {
-    '--p': 1, duration: 0.7, ease: small ? 'power2.inOut' : 'none', paused: true, onUpdate: navCheck,
-  });
+  gsap.ticker.add(draw);
+
+  const tween = gsap.to(state, { p: 1, duration: 0.7, ease: small ? 'power2.inOut' : 'none', paused: true });
   ScrollTrigger.create({
     trigger: footer,
     start: () => ScrollTrigger.maxScroll(window) - LEAD - RANGE,
