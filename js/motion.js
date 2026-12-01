@@ -67,12 +67,19 @@ function bleedFooter() {
   footer.prepend(bg);
   footer.classList.add('has-bleed');
 
-  let top = 0; // px between the viewport top and the footer at max scroll
+  // Full screen lands LEAD px before the very end; the layer reaches LEAD px higher so it
+  // still covers the screen from there on. RANGE = scroll over which it opens.
+  const LEAD = 160;
+  const RANGE = 360;
+  const content = document.getElementById('smooth-content') || document.body;
+  let top = 0; // px between the viewport top and the footer where the bleed completes
   const measure = () => {
     const r = footer.getBoundingClientRect();
     const max = ScrollTrigger.maxScroll(window);
-    const docTop = r.top + getScrollY();
-    top = Math.max(0, docTop - max);
+    // Relative to the content, not rect + scrollY: the smoother's eased transform lags the
+    // scroll target, and refreshes fire mid-scroll (images loading), which under-measured
+    const docTop = r.top - content.getBoundingClientRect().top;
+    top = Math.max(0, docTop - Math.max(0, max - LEAD));
     const px = (v) => `${Math.max(0, Math.round(v))}px`;
     bg.style.setProperty('--t', px(top));
     bg.style.setProperty('--r', px(document.documentElement.clientWidth - r.right));
@@ -89,8 +96,8 @@ function bleedFooter() {
   });
   ScrollTrigger.create({
     trigger: footer,
-    start: 'bottom bottom+=240', // footer bottom 240px below the fold → 360px of scroll to the end
-    end: 'max',
+    start: () => ScrollTrigger.maxScroll(window) - LEAD - RANGE,
+    end: () => ScrollTrigger.maxScroll(window) - LEAD,
     animation: tween,
     ...(small ? { toggleActions: 'play none none reverse' } : { scrub: true }),
     onRefresh: measure,
