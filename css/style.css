@@ -365,18 +365,23 @@ body.is-project .nav__links { visibility: hidden; }
   .nav__cta { margin-left: auto; }
 }
 
-/* Hand-drawn hover underline (js/drawline.js): sits just under the text, ember orange */
+/* Hover underline (js/drawline.js): hairline in the text colour, struck left→right,
+   exits forward (origin flips to the right while it collapses) */
 [data-draw-line] { position: relative; }
 .draw-line {
   position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: -0.45em;
-  height: 0.5em;
-  color: var(--accent);
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: max(1px, 0.055em);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s var(--ease-out);
   pointer-events: none;
 }
-.draw-line svg { display: block; overflow: visible; }
+.draw-line.is-on { transform: scaleX(1); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .draw-line { transition: none; } }
 .project-card__cta-label { display: inline-block; }
 
 /* ── Layout helpers ────────────────────────────────── */
@@ -827,9 +832,9 @@ a.project-card:hover .project-card__summary { color: var(--ink); }
   overflow-wrap: anywhere;
   color: var(--on-ink);
 }
-.footer__email:focus-visible { outline: none; } /* the drawn line + Copy label show focus */
+.footer__email:focus-visible { outline: none; } /* the underline + Copy label show focus */
 .footer__email-text { position: relative; }
-.footer__email .draw-line { bottom: -0.04em; height: 0.16em; }
+.footer__email .draw-line { bottom: 0.02em; }
 .footer__tag-icon { flex: none; }
 .footer__tag { font-family: var(--font); } /* the email above is serif; UI labels stay Geist */
 
