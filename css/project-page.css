@@ -105,7 +105,7 @@
 }
 
 .case__section + .case__section { margin-top: var(--space-2xl); }
-.case__stage { margin-bottom: 6px; font-size: var(--text-xs); color: color-mix(in srgb, var(--ink-3) 60%, var(--paper)); }
+.case__stage { margin-bottom: 6px; font-size: var(--text-xs); color: color-mix(in oklab, var(--ink-3) 60%, var(--paper)); }
 .case__heading {
   max-width: 28ch;
   font-size: clamp(1.75rem, 1.1rem + 1.9vw, 2.75rem);
@@ -291,7 +291,7 @@
 .case__next:hover,
 .case__next:focus-visible {
   border-color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  background: color-mix(in oklab, var(--ink) 5%, var(--surface));
 }
 .case__next-label { font-size: var(--text-sm); color: var(--ink-2); }
 .case__next-title { margin-top: 4px; }
