@@ -95,6 +95,7 @@
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-editorial: cubic-bezier(0.45, 0, 0.15, 1); /* unhurried start, long quiet settle */
   --duration-fast: 160ms;
   --duration-base: 280ms;
   --duration-slow: 600ms;
@@ -488,10 +489,10 @@ body.is-project .nav__links { visibility: hidden; }
 
   /* Rest of the page waits for the headline to land (hero.js: .is-intro → .is-intro-done),
      then fades in. Same 3s fallback if JS never runs */
-  :is(.nav, #index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
-  .is-intro :is(.nav, #index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
-  .is-intro-done :is(.nav, #index-view > :not(.hero), .footer) {
-    opacity: 1; animation: none; pointer-events: auto; transition: opacity 240ms var(--ease-out);
+  :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
+  .is-intro-done :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) {
+    opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial);
   }
 }
 
