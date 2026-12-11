@@ -53,7 +53,7 @@
       "stage": "Product",
       "heading": "Manager dashboards",
       "body": [
-        "Operator input feeds the dashboards: the live state of every line and where production loses time. Improvements tracks whether a change, like a shorter machine reset, holds up over the following weeks."
+        "Operator input feeds the dashboards. Managers build their own from widgets, like OEE, scrap and downtime by reason, and a live overview color-codes every station, so stopped lines stand out."
       ],
       "media": [
         { "src": "assets/images/evocon-6-1920.webp", "alt": "Office dashboard with OEE, scrap, quantity and downtime charts", "caption": "Manager dashboard" },
