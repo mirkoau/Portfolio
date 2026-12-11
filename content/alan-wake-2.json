@@ -60,7 +60,7 @@
       "stage": "Features",
       "heading": "Maps",
       "body": [
-        "One map has to work for a whole forest and a single house. I designed its navigation and camera controls, and everything it shows, from item pickups to mission markers."
+        "One map has to work for a whole forest and a single house. I designed its navigation, camera controls and everything it shows, from item pickups to mission markers. Icons clumped in a tight space spread apart on hover, so each one is easy to target."
       ],
       "media": [
         { "src": "assets/images/aw2-maps-1920.webp", "alt": "Map screen", "caption": "Map" }
