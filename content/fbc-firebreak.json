@@ -49,9 +49,6 @@
       "heading": "Mission flow",
       "body": [
         "I pushed for a mission tracker that always shows the next big goal, and cut the mission texts and made-up jargon. Understanding of the objectives rose from 17% to 63%. I didn't aim for 100%: working out what to do is part of the fun."
-      ],
-      "media": [
-        { "src": "assets/images/fbc-containment-board-1920.webp", "alt": "Containment mission board", "caption": "Mission case board" }
       ]
     },
     {
@@ -89,8 +86,11 @@
       "stage": "Outcome",
       "heading": "Results",
       "body": [
-        "We playtested throughout, with 9 to 1,400 players per test. 70% to 93% found the major UI features easy to use, and players rating overall satisfaction 8 to 10 out of 10 rose from 31% to 51%.",
+        "We playtested throughout, with 9 to 1,400 players per test. 70% to 93% found the major UI features easy to use, like the mission case board where every match starts, and players rating overall satisfaction 8 to 10 out of 10 rose from 31% to 51%.",
         "The game didn't find the commercial success we hoped for, but the UI shipped complete and working, on a very tight schedule."
+      ],
+      "media": [
+        { "src": "assets/images/fbc-containment-board-1920.webp", "alt": "Containment mission board", "caption": "Mission case board" }
       ]
     },
     {
