@@ -17,8 +17,7 @@
       "stage": "Context",
       "heading": "Role",
       "body": [
-        "I led UI/UX on FBC: Firebreak, a three-player co-op shooter set in the world of Control. A UI artist and I designed all of the UI, with three UI programmers building it.",
-        "I also worked with art direction, game design, audio and VFX, and helped shape the mission design and gameplay loop."
+        "I led UI/UX on FBC: Firebreak, a three-player co-op shooter set in the world of Control. A UI artist and I designed all of the UI and three UI programmers built it. With art direction, game design, audio and VFX, I also helped shape the mission design and gameplay loop."
       ],
       "media": [
         { "src": "assets/images/fbc-character-select-1920.webp", "alt": "Character select screen", "caption": "Character select" }
@@ -28,8 +27,7 @@
       "stage": "Challenge",
       "heading": "Early playtests",
       "body": [
-        "Players couldn't read the game. Only 17% understood the mission objectives, and teammate visibility scored 1 out of 10.",
-        "A confusing gameplay loop was the root. The HUD made it worse: every feature asked for its own on-screen feedback, and in a co-op fight it piled up."
+        "Players couldn't read the game: only 17% understood the mission objectives, and teammate visibility scored 1 out of 10. The gameplay loop was confusing, and the HUD made it worse, with every feature adding its own feedback until a co-op fight was buried in it."
       ],
       "media": [
         { "src": "assets/images/fbc-anomaly-interaction-1920.webp", "alt": "In-game HUD during an anomaly interaction", "caption": "In-game HUD" }
@@ -37,9 +35,10 @@
     },
     {
       "stage": "Readability",
-      "heading": "HUD",
+      "heading": "Less on screen",
       "body": [
-        "I argued against on-screen feedback players didn't need. When they did need it, I moved it into the world with VFX, animation or other diegetic cues."
+        "I argued against on-screen feedback players didn't need, and moved what they did need into the world with VFX, animation and other diegetic cues.",
+        "Teammates got a colored silhouette that shows through all terrain and meshes. Visibility rose from 1 to 7 out of 10, and players who found it easy went from 11% to 72%."
       ],
       "media": [
         { "src": "assets/images/fbc-frost-anomalies-1920.webp", "alt": "In-game HUD in a frost anomaly mission", "caption": "HUD in a live mission" }
@@ -49,33 +48,25 @@
       "stage": "Readability",
       "heading": "Mission flow",
       "body": [
-        "I pushed for a mission tracker that always shows the next big goal, and cut the mission texts down, with less made-up jargon. Understanding of the objectives rose from 17% to 63%.",
-        "I didn't aim for 100%. Working out what to do is part of the fun."
+        "I pushed for a mission tracker that always shows the next big goal, and cut the mission texts and made-up jargon. Understanding of the objectives rose from 17% to 63%. I didn't aim for 100%: working out what to do is part of the fun."
       ],
       "media": [
         { "src": "assets/images/fbc-containment-board-1920.webp", "alt": "Containment mission board", "caption": "Mission case board" }
       ]
     },
     {
-      "stage": "Readability",
-      "heading": "Teammate visibility",
-      "body": [
-        "I designed a colored silhouette for each player that shows through all terrain and meshes. Visibility rose from 1 to 7 out of 10, and players who found it easy went from 11% to 72%."
-      ]
-    },
-    {
       "stage": "Scope",
-      "heading": "Amount of UI",
+      "heading": "Planning the build",
       "body": [
-        "A multiplayer game needs far more UI than its gameplay suggests: onboarding, metagame, loadouts, cosmetics, matchmaking, parties and the HUD. Two of us designed it all, on a schedule with little room for rework."
+        "A multiplayer game needs far more UI than its gameplay suggests: onboarding, metagame, loadouts, cosmetics, matchmaking, parties and the HUD. Two of us designed all of it.",
+        "I owned the UI plan. The UI programming lead and I scheduled it in Jira, sprint by sprint: screens that were safe to build went first, and screens that shared components were grouped, so each piece was built once."
       ]
     },
     {
       "stage": "Scope",
       "heading": "3D main menu",
       "body": [
-        "With the art director, I designed Remedy's first main menu set inside a 3D environment. It was new to the studio and met early pushback, so I worked out the technical approach that made it possible.",
-        "The player's gear sits in the world as real game meshes. Each menu item has its own corner of the space, and the camera glides there on selection. The same setup supports seasonal environments."
+        "With the art director, I designed Remedy's first main menu set inside a 3D environment, and worked out the technical approach after early pushback. Each menu item has its own corner of the space, the player's gear sits there as real game meshes, and the same setup supports seasonal environments."
       ],
       "pull": "Your loadout is the gear on the table in front of you.",
       "media": [
@@ -87,7 +78,7 @@
       "stage": "Scope",
       "heading": "Matchmaking",
       "body": [
-        "I made matchmaking modular, so players can swap equipment and cosmetics while they queue. I also designed the metagame onboarding."
+        "I made matchmaking modular, so players can swap equipment and cosmetics while they queue, and designed the metagame onboarding."
       ],
       "media": [
         { "src": "assets/images/fbc-party-1920.webp", "alt": "Party and matchmaking flow", "caption": "Party and matchmaking" },
@@ -95,33 +86,18 @@
       ]
     },
     {
-      "stage": "Scope",
-      "heading": "Production planning",
-      "body": [
-        "With that much UI and two designers, I owned the UI plan. The UI programming lead and I built the schedule in Jira, sprint by sprint and screen by screen.",
-        "Screens that were safe to build went first, and screens that shared components were grouped, so each piece was built once."
-      ]
-    },
-    {
       "stage": "Outcome",
-      "heading": "Playtest results",
+      "heading": "Results",
       "body": [
-        "We playtested throughout development, with 9 to 1,400 players per test. 70% to 93% of players found the major UI features easy to use: the mission case board, upgrades and progression.",
-        "Players rating overall satisfaction 8 to 10 out of 10 rose from 31% to 51%, partly thanks to the added feedback and teammate visibility."
-      ]
-    },
-    {
-      "stage": "Outcome",
-      "heading": "Launch",
-      "body": [
-        "The game didn't find the commercial success we hoped for, and the craft team didn't hit every goal. The UI still shipped complete and working, on a very tight schedule."
+        "We playtested throughout, with 9 to 1,400 players per test. 70% to 93% found the major UI features easy to use, and players rating overall satisfaction 8 to 10 out of 10 rose from 31% to 51%.",
+        "The game didn't find the commercial success we hoped for, but the UI shipped complete and working, on a very tight schedule."
       ]
     },
     {
       "stage": "Outcome",
       "heading": "What I'd do differently",
       "body": [
-        "It was my first time leading at this scale. More than once I let a feature through despite a gut feeling it wouldn't work. Next time I'd trust that instinct sooner and push harder for the design I think works best."
+        "It was my first time leading at this scale. More than once I let a feature through despite a gut feeling it wouldn't work. Next time I'd trust that instinct sooner and push harder for the design I believe in."
       ]
     }
   ],
