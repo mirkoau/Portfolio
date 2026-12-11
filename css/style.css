@@ -324,7 +324,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   align-items: center;
   gap: 6px;
   height: 20px;
-  font-size: var(--text-sm);
   font-weight: 500;
   text-decoration: none;
 }
