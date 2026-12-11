@@ -12,9 +12,30 @@
   ],
   "hero": { "src": "assets/images/evocon-cover.webp", "alt": "Evocon production dashboard" },
   "sections": [
-    { "stage": "Context", "heading": "Evocon", "body": ["Evocon's software tracks factory production so manufacturers waste less time and material. I was its in-house designer, for both product and brand."] },
-    { "stage": "Challenge", "heading": "Two kinds of users", "body": ["Managers work through tables and charts on desktop and mobile. Operators stand at the line and need to log events in as few taps as possible.", "Customers also needed the ideas behind the numbers explained, like OEE or slow speed versus a microstop."] },
-    { "stage": "Product", "heading": "From customers to backlog", "body": ["Alongside design, I did the product work: client interviews, user stories with acceptance criteria, and the backlog.", "Interviews showed that office staff didn't understand the dashboards and statistics they were reading. That became the Improvements feature, which puts the numbers in context and shows whether production gets better over time, or doesn't.", "For the operator app, we observed operators on site and interviewed them about how they used it."] },
+    {
+      "stage": "Context",
+      "heading": "Evocon",
+      "body": [
+        "Evocon's software tracks factory production so manufacturers waste less time and material. I was its in-house designer, for both product and brand."
+      ]
+    },
+    {
+      "stage": "Challenge",
+      "heading": "Two kinds of users",
+      "body": [
+        "Managers work through tables and charts on desktop and mobile. Operators stand at the line and need to log events in as few taps as possible.",
+        "Customers also needed the ideas behind the numbers explained, like OEE or slow speed versus a microstop."
+      ]
+    },
+    {
+      "stage": "Product",
+      "heading": "From customers to backlog",
+      "body": [
+        "Alongside design, I did the product work: client interviews, user stories with acceptance criteria, and the backlog.",
+        "Interviews showed that office staff didn't understand the dashboards and statistics they were reading. That became the Improvements feature, which puts the numbers in context and shows whether production gets better over time, or doesn't.",
+        "For the operator app, we observed operators on site and interviewed them about how they used it."
+      ]
+    },
     {
       "stage": "Product",
       "heading": "Operator tablet app",
@@ -72,7 +93,13 @@
         { "alt": "Animation of the Evocon character on a line with a microstop", "caption": "Microstop", "video": "assets/images/evocon-microstop-speed-animation.mp4", "poster": "assets/images/evocon-microstop-speed-animation-poster.webp" }
       ]
     },
-    { "stage": "Outcome", "heading": "Outcome", "body": ["The Improvements feature shipped in the dashboards, and in 2019 the product won EAS Best Design Implementation."] }
+    {
+      "stage": "Outcome",
+      "heading": "Outcome",
+      "body": [
+        "The Improvements feature shipped in the dashboards, and in 2019 the product won EAS Best Design Implementation."
+      ]
+    }
   ],
   "results": [
     { "title": "EAS Best Design Implementation", "detail": "Awarded to the Evocon product in 2019." },
