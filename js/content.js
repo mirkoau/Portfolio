@@ -165,7 +165,7 @@ function projectCard(p) {
     <${tag} class="project-card${p.comingSoon ? ' project-card--wip' : ''}"${href}>
       <div class="frame">${frameMedia(p.cover, CARD_SIZES)}</div>
       <div class="project-card__text">
-        <p class="project-card__meta">${p.role}, ${p.period}</p>
+        <p class="project-card__meta">${p.role}${p.period ? `, ${p.period}` : ''}</p>
         <h4 class="project-card__title">${p.title}</h4>
         <p class="project-card__summary">${p.summary}</p>
         ${cta}
