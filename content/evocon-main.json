@@ -46,8 +46,7 @@
         "The tablet sits next to the line. Its bottom bar has a button for each event an operator reports, like downtime, a changeover or scrap, and color-coded station states make a stop or slowdown stand out."
       ],
       "media": [
-        { "src": "assets/images/evocon-operator.webp", "alt": "Operator view of a production line during a live shift, with an hourly timeline of run, slow and stop states and buttons to log downtime and scrap", "caption": "Operator view, live shift" },
-        { "src": "assets/images/evocon-5.webp", "alt": "Tablet overview of every station, color-coded by status", "caption": "Operator view, all shifts" }
+        { "src": "assets/images/evocon-operator.webp", "alt": "Operator view of a production line during a live shift, with an hourly timeline of run, slow and stop states and buttons to log downtime and scrap", "caption": "Operator view, live shift" }
       ]
     },
     {
@@ -57,7 +56,8 @@
         "Operator input feeds the dashboards: the live state of every line and where production loses time. Improvements tracks whether a change, like a shorter machine reset, holds up over the following weeks."
       ],
       "media": [
-        { "src": "assets/images/evocon-6-1920.webp", "alt": "Office dashboard with OEE, scrap, quantity and downtime charts", "caption": "Manager dashboard" }
+        { "src": "assets/images/evocon-6-1920.webp", "alt": "Office dashboard with OEE, scrap, quantity and downtime charts", "caption": "Manager dashboard" },
+        { "src": "assets/images/evocon-5.webp", "alt": "Tablet overview of every station, color-coded by status", "caption": "Operator view, all shifts" }
       ]
     },
     {
