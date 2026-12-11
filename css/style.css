@@ -329,7 +329,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 body.is-project .nav__back { display: inline-flex; }
 /* Without GSAP: no scroll dock, so keep it in the bar and move the name over */
-html:not(.has-smoother) body.is-project .nav__brand { margin-left: 104px; }
+html:not(.has-smoother) body.is-project .nav__brand { margin-left: 116px; }
 
 
 .nav__brand {
