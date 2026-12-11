@@ -36,13 +36,6 @@
       ]
     },
     {
-      "stage": "Challenge",
-      "heading": "Amount of UI",
-      "body": [
-        "A multiplayer game needs far more UI than its gameplay suggests: onboarding, metagame, loadouts, cosmetics, matchmaking, parties and the HUD. Two of us designed it all, on a schedule with little room for rework."
-      ]
-    },
-    {
       "stage": "Readability",
       "heading": "HUD",
       "body": [
@@ -68,6 +61,13 @@
       "heading": "Teammate visibility",
       "body": [
         "I designed a colored silhouette for each player that shows through all terrain and meshes. Visibility rose from 1 to 7 out of 10, and players who found it easy went from 11% to 72%."
+      ]
+    },
+    {
+      "stage": "Scope",
+      "heading": "Amount of UI",
+      "body": [
+        "A multiplayer game needs far more UI than its gameplay suggests: onboarding, metagame, loadouts, cosmetics, matchmaking, parties and the HUD. Two of us designed it all, on a schedule with little room for rework."
       ]
     },
     {
