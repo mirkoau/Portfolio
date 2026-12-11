@@ -344,7 +344,6 @@ html:not(.has-smoother) body.is-project .nav__brand { margin-left: 104px; }
 
 .nav__link {
   position: relative;
-  font-size: var(--text-sm);
   color: var(--ink-2);
   text-decoration: none;
   transition: color var(--duration-fast) ease;
@@ -361,7 +360,6 @@ body.is-project .nav__links { visibility: hidden; }
 
 /* Contact: editorial text link, not a pill */
 .nav__cta {
-  font-size: var(--text-sm);
   position: relative;
   font-weight: 500;
   text-decoration: none;
@@ -428,7 +426,7 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   border: 1px solid var(--line); margin: 0 -1px -1px 0;
 }
 .stats__item dd { margin: 0; font-size: var(--text-base); font-weight: 500; font-variant-numeric: tabular-nums; }
-.stats__item dt { order: 1; font-size: var(--text-sm); color: var(--ink-3); }
+.stats__item dt { order: 1; color: var(--ink-3); } /* same size as the number (base) */
 @media (max-width: 700px) { .stats__list { grid-template-columns: 1fr 1fr; } .stats__item { padding: var(--space-sm); } }
 
 .section-head { margin-bottom: var(--space-xl); }
