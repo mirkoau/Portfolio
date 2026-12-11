@@ -82,7 +82,7 @@ function render(p) {
       <span class="case__dock" aria-hidden="true"></span>
       <div class="case__intro">
         <header class="case__head">
-          <p class="case__company">${p.company}, ${p.period}</p>
+          <p class="case__company">${p.company} <span class="case__company-period">${p.period}</span></p>
           <h1 class="case__title">${p.title}</h1>
           <p class="case__summary">${p.summary}</p>
         </header>
