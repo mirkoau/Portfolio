@@ -23,8 +23,7 @@
       "stage": "Challenge",
       "heading": "Two kinds of users",
       "body": [
-        "Managers work through tables and charts on desktop and mobile. Operators stand at the line and need to log events in as few taps as possible.",
-        "Customers also needed the ideas behind the numbers explained, like OEE or slow speed versus a microstop."
+        "Managers work through tables and charts on desktop and mobile. Operators stand at the line and need to log events in as few taps as possible."
       ]
     },
     {
@@ -64,7 +63,7 @@
       "stage": "Brand",
       "heading": "Rebrand",
       "body": [
-        "To explain those ideas, I led the rebrand with a UX designer and a researcher. Illustration and motion carry the new brand, and the website uses them to explain production concepts. Drag the slider to compare the old and new site."
+        "Customers also needed the ideas behind the numbers explained, like OEE, or the difference between slow speed and a microstop. I led a rebrand with a UX designer and a researcher, built on illustration and motion, and the website uses both to explain those concepts. Drag the slider to compare the old and new site."
       ],
       "compare": {
         "before": { "src": "assets/images/evocon-kodukas-vana.webp", "alt": "Evocon website before the rebrand" },
