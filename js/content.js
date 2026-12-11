@@ -85,10 +85,21 @@ const ARROW_PATHS = { right: 'M4 9h10M10 5l4 4-4 4', left: 'M14 9H4M8 5L4 9l4 4'
 export const arrow = (dir = 'right') =>
   `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="${ARROW_PATHS[dir]}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-export const img = (m, attrs = '') =>
-  `<img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async" data-fade ${attrs}/>`;
+// Responsive: `widths` lists the sizes on disk, largest = src itself; smaller ones are
+// src with its -{max} suffix (if any) swapped for -{w} (alanwake-cover-800.webp)
+// Card image column (7fr of --max); keep in step with .project-card in CSS
+const CARD_SIZES = '(max-width: 900px) 100vw, min(58vw, 750px)';
+function srcset({ src, widths }, sizes = '100vw') {
+  if (!widths) return '';
+  const max = Math.max(...widths);
+  const file = (w) => (w === max ? src : src.replace(new RegExp(`(-${max})?\\.webp$`), `-${w}.webp`));
+  return ` srcset="${widths.map((w) => `${file(w)} ${w}w`).join(', ')}" sizes="${sizes}"`;
+}
 
-// Lazy images often arrive after their frame has already been revealed (mobile, fast scroll)
+export const img = (m, attrs = '', sizes) =>
+  `<img src="${m.src}"${srcset(m, sizes)} alt="${m.alt}" loading="lazy" decoding="async" data-fade ${attrs}/>`;
+
+// Lazy images often arrive after their frame has already been revealed (fast scroll)
 // and popped in at full strength. Hidden until loaded, then faded in (css: img[data-fade]).
 // Capture phase: load doesn't bubble. Registered before anything renders.
 const loaded = (e) => { if (e.target.matches?.('img[data-fade]')) e.target.classList.add('is-loaded'); };
@@ -131,7 +142,6 @@ export async function initContent() {
   if (!res.ok) throw new Error(`data.json ${res.status}`);
   data = await res.json();
   renderWork(data.work);
-  renderApproach(data.approach);
   renderToolkit(data.toolkit);
   renderFreelance(data.freelance);
   renderAbout(data.about);
@@ -143,7 +153,7 @@ export async function initContent() {
 export const caseStudies = () =>
   data?.work.flatMap(c => c.projects.filter(p => !p.comingSoon)) ?? [];
 
-export const frameMedia = (m) => `<span class="frame__media" data-vt="media">${img(m)}</span>`;
+export const frameMedia = (m, sizes) => `<span class="frame__media" data-vt="media">${img(m, '', sizes)}</span>`;
 
 function projectCard(p) {
   const tag = p.comingSoon ? 'div' : 'a';
@@ -153,7 +163,7 @@ function projectCard(p) {
     : `<span class="project-card__cta"><span class="project-card__cta-label">Read case study</span> ${arrow()}</span>`;
   return `
     <${tag} class="project-card${p.comingSoon ? ' project-card--wip' : ''}"${href}>
-      <div class="frame">${frameMedia(p.cover)}</div>
+      <div class="frame">${frameMedia(p.cover, CARD_SIZES)}</div>
       <div class="project-card__text">
         <p class="project-card__meta">${p.role}, ${p.period}</p>
         <h4 class="project-card__title">${p.title}</h4>
@@ -170,26 +180,11 @@ function renderWork(work) {
         <article class="work__company" id="${c.id}">
           <header class="work__company-head">
             <h3 class="work__company-name">${c.company}</h3>
-            <p class="work__company-meta">${c.period}. ${c.about}</p>
+            <p class="work__company-meta">${c.period}</p>
           </header>
           <div class="work__projects">${c.projects.map(projectCard).join('')}</div>
         </article>`).join('')}
     </div>`;
-}
-
-function renderApproach(items) {
-  $('[data-approach]').innerHTML = items.map(i => `
-    <div class="approach__row">
-      <h3 class="approach__title">${i.title}</h3>
-      <p class="approach__body">${i.body}</p>
-      <div class="approach__proof">
-        <p class="approach__proof-label">Seen in</p>
-        <ul>${i.proof.map(pr => `<li>${pr.href
-          ? `<a class="approach__link" href="${pr.href}">${pr.label}</a>`
-          : `<span>${pr.label}</span>`}${pr.note
-          ? `<span class="approach__note">${pr.note}</span>` : ''}</li>`).join('')}</ul>
-      </div>
-    </div>`).join('');
 }
 
 // Tools as big serif words, brand logo(s) after the name; skills flow the same way, small

@@ -214,7 +214,7 @@ function glyphLefts(title) {
   return out;
 }
 
-// Rest of the page (nav, sections, footer) is held hidden until the headline lands
+// Rest of the page (sections, footer) is held hidden until the headline lands
 const root = document.documentElement;
 const introDone = () => root.classList.add('is-intro-done');
 
@@ -227,8 +227,8 @@ async function revealHeadline(title) {
   title.classList.add('is-waiting');
   gsap.registerPlugin(SplitText);
   // Quoted: unquoted Serif is the generic family and would resolve instantly
-  await document.fonts.load('1em "Serif"', title.textContent).catch(() => {});
-  await document.fonts.ready;
+  // Only the 400 the headline uses: fonts.ready would also wait on the 500 (section titles)
+  await document.fonts.load('400 1em "Serif"', title.textContent).catch(() => {});
 
   const plain = glyphLefts(title);
   const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'hero__word', charsClass: 'hero__char' });
@@ -269,7 +269,7 @@ async function revealHeadline(title) {
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
-  const tl = gsap.timeline({ delay: 0.35, onComplete: () => split.revert() });
+  const tl = gsap.timeline({ onComplete: () => split.revert() });
   steps.forEach((st) => {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };

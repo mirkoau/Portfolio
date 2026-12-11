@@ -11,28 +11,25 @@ const NAV_OFFSET = 88; // px: nav height + breathing room, where scroll targets 
 
 // Units that move in/out with the scroll: leaf-level, never nested inside each other, so
 // nothing double-moves. Strokes travel with the element that owns them (rules are borders
-// on these units). Hero headline, dateline, fixed nav and pinned TOC are left out.
+// on these units). Hero headline and fixed nav are left out.
 const REVEAL = [
   // index
   '.section-title', '.section-sub', '.work__company-head', '.stats__item',
   // cards: each part moves on its own; the card frame stays put
   '.project-card .frame', '.project-card__meta', '.project-card__title', '.project-card__summary',
   '.project-card__cta',
-  '.approach__row', '.toolkit__tools', '.toolkit__skills', '.freelance__strip', '.freelance__bar', '.about__frame', '.about__text > *',
+  '.toolkit__tools', '.toolkit__skills', '.freelance__strip', '.freelance__bar', '.about__frame', '.about__text > *',
   '.footer__pitch', '.footer__email', '.footer__links', '.footer__copy',
   // case study (.case__hero arrives via the morph)
   '.case__head > *', '.case__inspect > div',
   '.case__section > *', '.case__results', '.case__next',
 ].join(', ');
-// Reveal units that are mostly picture
-const MEDIA = '.project-card .frame, .freelance__strip, .about__frame, .case__media, .compare, .case__next';
+const SHIFT = 30;   // px of travel at the very edge
+const EDGE = 0.12; // share of the viewport over which a unit enters / leaves
 
-// Mobile (< 900px) is gentler: shorter travel over a thinner band, or tall units on a short
-// screen spend most of their time half-faded and drifting
+// Mobile (< 900px): no scroll in/out. Content is just there (faster, no stutter: touch
+// scroll runs on the compositor, scrubbed tweens on the main thread trailed behind it)
 const small = matchMedia('(max-width: 899px)').matches;
-const SHIFT = small ? 12 : 30;    // px of travel at the very edge
-const EDGE = small ? 0.06 : 0.12; // share of the viewport over which a unit enters / leaves
-const MOBILE_LEAD = 0.05; // mobile: entrance starts this share of the viewport before the unit enters
 
 let smoother = null;
 
@@ -50,66 +47,6 @@ export function initMotion() {
     effects: false,
     wholePixels: true,  // round the content's translate: no sub-pixel text shimmer while it eases to rest
   });
-  bleedFooter();
-}
-
-// Footer bleed: near the end of the page the black card grows out to the viewport's sides
-// and bottom, and RISE px up (top edge stays near the card). Only a background layer (.footer__bg) changes: it
-// spans the viewport's width down to the page end, and every frame its clip-path is set to
-// a rect lerped from the card's to the screen's edges, in screen coordinates, so it lands
-// exactly whatever the smoother is doing. The footer content never moves.
-// Desktop is scrubbed; mobile plays once on arrival (scrub lags on iOS).
-function bleedFooter() {
-  const footer = document.querySelector('.footer');
-  if (!footer) return;
-  const bg = document.createElement('div');
-  bg.className = 'footer__bg';
-  bg.setAttribute('aria-hidden', 'true');
-  footer.prepend(bg);
-  footer.classList.add('has-bleed');
-
-  const LEAD = 160;  // full screen lands this many px of scroll before the end
-  const RANGE = 360; // scroll over which it opens
-  const RISE = 80;   // px the top edge grows up (matches .footer__bg's top inset in CSS)
-  const state = { p: 0 };
-  let drawn = -1;
-
-  // Layer reaches the viewport's sides and the page end (not past it: no extra scroll height)
-  const measure = () => {
-    const content = document.getElementById('smooth-content') || document.body;
-    const f = footer.getBoundingClientRect();
-    const c = content.getBoundingClientRect();
-    bg.style.setProperty('--l', `${Math.max(0, Math.round(f.left))}px`);
-    bg.style.setProperty('--r', `${Math.max(0, Math.round(document.documentElement.clientWidth - f.right))}px`);
-    bg.style.setProperty('--b', `${Math.max(0, Math.round(c.bottom - f.bottom))}px`);
-    drawn = -1;
-  };
-
-  const draw = () => {
-    const p = state.p;
-    if (p === 0 && drawn === 0) return;
-    drawn = p;
-    const f = footer.getBoundingClientRect();
-    const L = bg.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth;
-    const vh = innerHeight;
-    const lerp = (a, b) => a + (b - a) * p;
-    const l = lerp(f.left, 0), r = lerp(f.right, vw), b = lerp(f.bottom, vh);
-    const px = (v) => `${Math.max(0, v).toFixed(1)}px`;
-    bg.style.clipPath = `inset(${px(f.top - RISE * p - L.top)} ${px(L.right - r)} ${px(L.bottom - b)} ${px(l - L.left)})`;
-  };
-  gsap.ticker.add(draw);
-
-  const tween = gsap.to(state, { p: 1, duration: 0.7, ease: small ? 'power2.inOut' : 'none', paused: true });
-  ScrollTrigger.create({
-    trigger: footer,
-    start: () => ScrollTrigger.maxScroll(window) - LEAD - RANGE,
-    end: () => ScrollTrigger.maxScroll(window) - LEAD,
-    animation: tween,
-    ...(small ? { toggleActions: 'play none none reverse' } : { scrub: true }),
-    onRefresh: measure,
-  });
-  measure();
 }
 
 // ── Scroll helpers (work with or without the smoother) ──
@@ -149,7 +86,7 @@ export const refresh = () => { if (enabled) ScrollTrigger.refresh(); };
 // the bottom EDGE of the viewport, and drifts SHIFT px up and fades out while it crosses
 // the top EDGE. It moves exactly as much as you scroll, both directions.
 export function reveal(root = document) {
-  if (!enabled) return;
+  if (!enabled || small) return;
   const els = [...root.querySelectorAll(REVEAL)].filter((el) => !el.dataset.reveal);
   // Entrances are clamp()ed so units at the very end of the page still finish arriving at
   // max scroll (the footer's last lines stayed half-faded otherwise). Exits are NOT clamped:
@@ -163,21 +100,6 @@ export function reveal(root = document) {
     // Already in view at scroll 0 (case study intro): nothing to enter. Its entrance range would
     // clamp to a zero-length span at scroll 0, which leaves it stuck hidden until you scroll.
     const pageTop = el.getBoundingClientRect().top + getScrollY();
-    // Mobile: touch scroll runs on the compositor while scrubbed tweens update on the main
-    // thread, so scroll-linked units trail and stutter (iPhone). Timed entrance instead, played
-    // once the unit crosses the edge band (reversed if you scroll back); no exits.
-    if (small) {
-      if (pageTop < innerHeight * (1 - EDGE)) return;
-      // Fires just BEFORE the unit enters (top still MOBILE_LEAD below the screen), so it's
-      // mostly in place by the time it's seen; reverses only once it's back off screen
-      // Big image blocks need longer than text: a whole-width picture fading in 240ms flashes
-      const big = el.matches(MEDIA);
-      gsap.fromTo(el, { y: SHIFT, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: big ? 0.36 : 0.24, ease: big ? 'sine.out' : 'power2.out',
-        scrollTrigger: { trigger: el, start: `top ${(1 + MOBILE_LEAD) * 100}%`, toggleActions: 'play none none reverse' },
-      });
-      return;
-    }
     if (pageTop >= innerHeight * (1 - EDGE)) {
       gsap.fromTo(el, { y: SHIFT, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, ease: 'power1.out', snap: { y: 1 },

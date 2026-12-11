@@ -21,7 +21,8 @@
           ],
           "cover": {
             "src": "assets/images/fbc-cover-1920.webp",
-            "alt": "FBC: Firebreak main menu inside a 3D environment"
+            "alt": "FBC: Firebreak main menu inside a 3D environment",
+            "widths": [800, 1280, 1920]
           }
         },
         {
@@ -37,7 +38,8 @@
           ],
           "cover": {
             "src": "assets/images/alanwake-cover.webp",
-            "alt": "Alan Wake 2 case board"
+            "alt": "Alan Wake 2 case board",
+            "widths": [800, 1280, 1920]
           }
         },
         {
@@ -54,7 +56,8 @@
           ],
           "cover": {
             "src": "assets/images/control-resonant_cover.webp",
-            "alt": "Control Resonant key art"
+            "alt": "Control Resonant key art",
+            "widths": [800, 1280, 1920]
           }
         }
       ]
@@ -79,7 +82,8 @@
           ],
           "cover": {
             "src": "assets/images/cleveron-cover.webp",
-            "alt": "Cleveron parcel locker interfaces"
+            "alt": "Cleveron parcel locker interfaces",
+            "widths": [800, 1280, 1920]
           }
         }
       ]
@@ -104,58 +108,9 @@
           ],
           "cover": {
             "src": "assets/images/evocon-cover.webp",
-            "alt": "Evocon production dashboard"
+            "alt": "Evocon production dashboard",
+            "widths": [800, 1280, 1920]
           }
-        }
-      ]
-    }
-  ],
-  "approach": [
-    {
-      "title": "Too much on screen",
-      "body": "On FBC: Firebreak, every new feature asked for its own HUD feedback. I argued against what players didn't need and looked for ways to show the rest in the game world.",
-      "proof": [
-        {
-          "label": "FBC: Firebreak HUD",
-          "note": "Teammate visibility easy for 72% of players, up from 11%",
-          "href": "#/work/fbc-firebreak"
-        },
-        {
-          "label": "Alan Wake 2 case board",
-          "note": "Evidence players arrange by hand, inside the game world",
-          "href": "#/work/alan-wake-2"
-        }
-      ]
-    },
-    {
-      "title": "Hard to follow",
-      "body": "Players missed FBC's mission objectives, and Cleveron's office software came with a 40-page manual. Both got shorter text and a structure built around the task.",
-      "proof": [
-        {
-          "label": "FBC: Firebreak missions",
-          "note": "Objectives understood by 63% of players, up from 17%",
-          "href": "#/work/fbc-firebreak"
-        },
-        {
-          "label": "Cleveron office software",
-          "note": "Rebuilt around slot allocation and other daily tasks",
-          "href": "#/work/cleveron-main"
-        }
-      ]
-    },
-    {
-      "title": "A lot of UI, a small team",
-      "body": "Two of us designed FBC's whole UI, and I planned the build with the UI programming lead around shared components. At Cleveron I set up the team's first component library.",
-      "proof": [
-        {
-          "label": "FBC: Firebreak production plan",
-          "note": "UI shipped complete at launch",
-          "href": "#/work/fbc-firebreak"
-        },
-        {
-          "label": "Cleveron component library",
-          "note": "Hundreds of components, built from scratch in Figma",
-          "href": "#/work/cleveron-main"
         }
       ]
     }
@@ -166,7 +121,6 @@
       { "name": "Claude AI", "logos": ["claude"] },
       { "name": "Photoshop", "logos": ["adobephotoshop"] },
       { "name": "After Effects", "logos": ["adobeaftereffects"] },
-      { "name": "Lottie", "logos": ["lottiefiles"] },
       { "name": "HTML/CSS/JS", "logos": ["html5", "css", "javascript"] },
       { "name": "Jira", "logos": ["jira"] },
       { "name": "Confluence", "logos": ["confluence"] },

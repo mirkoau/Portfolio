@@ -6,7 +6,6 @@ import { showProject, hideProject, loadProject, heroEl } from './project-page.js
 import { initMotion, reveal, refresh, prune, settleVisible, dockBack, getScrollY, scrollToY, scrollToEl, focusQuietly } from './motion.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const NAV_SCROLLED_AT = 8;
 
 // Deep link to a case study: start its fetch in parallel with data.json
 const initial = parseHash(location.hash);
@@ -87,10 +86,6 @@ function initCopyEmail() {
 // ── Nav ─────────────────────────────────────────────────
 function initNavState() {
   const nav = document.querySelector('[data-nav]');
-  const onScroll = () => nav.classList.toggle('is-scrolled', getScrollY() > NAV_SCROLLED_AT);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   // Footer under the nav band → light nav text (nav has no fill of its own)
   const footer = document.querySelector('.footer');
   new IntersectionObserver(([e]) => nav.classList.toggle('is-on-dark', e.isIntersecting), {
@@ -195,7 +190,7 @@ document.querySelector('[data-home]').addEventListener('click', (e) => {
   scrollToY(0, true);
 });
 
-// In-page anchors (#work, #about, skip link, case TOC) scroll through the eased scroller
+// In-page anchors (#work, #about, skip link) scroll through the eased scroller
 // without touching location.hash (it holds the route). Route links (#/work/…) are left to
 // the router. preventDefault also cancels the browser's focus move, so do it by hand:
 // keyboard users land on the target (skip link must actually skip).
