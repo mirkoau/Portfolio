@@ -13,7 +13,7 @@
   display: grid;
   grid-template-columns: 7fr 4fr;
   gap: var(--space-xl);
-  align-items: end;
+  align-items: start; /* head and inspect panel share a top edge */
   margin-top: var(--space-xl);
 }
 .case__head { min-width: 0; }
