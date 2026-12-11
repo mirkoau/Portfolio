@@ -15,17 +15,25 @@
 }
 
 /* Headlines use --font-display: hero, section/case titles, case headings, pull quotes,
-   card titles, results, approach titles, tools list, footer email */
+   card titles, results, tools list, footer email */
 :is(.hero__title, .section-title, .case__title, .case__heading, .case__pull,
-    .project-card__title, .case__result strong, .approach__title, .toolkit__tools, .footer__email) {
+    .project-card__title, .case__result strong, .toolkit__tools, .footer__email) {
   font-family: var(--font-display);
 }
 
-/* Headline serif (licensed), variable weight */
+/* Headline serif (licensed). Static 400 + 500 instances of serif-variable.woff (the source,
+   not loaded), Latin subset, WOFF2: only these two weights are used. 400 is preloaded (hero) */
 @font-face {
   font-family: 'Serif';
-  src: url('../assets/fonts/serif/serif-variable.woff') format('woff');
-  font-weight: 100 900;
+  src: url('../assets/fonts/serif/serif-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Serif';
+  src: url('../assets/fonts/serif/serif-500.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -107,24 +115,24 @@
 /* Dark: graphite paper, same ink family inverted; footer stays the darkest well */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #17191e;
-    --surface: #1d2026;
-    --canvas: #17191e;
+    --paper: #0a0b0d;
+    --surface: #111317;
+    --canvas: #0a0b0d;
     --ink: #eceef2;
     --ink-2: #aeb4bf;
     --ink-3: #8d93a0;
-    --line: #2c3038;
-    --line-strong: #3d424c;
-    --track: #3d424c; /* --line nearly vanishes on dark paper: thumb read as a stray line */
+    --line: #23262c;
+    --line-strong: #353940;
+    --track: #353940; /* --line nearly vanishes on dark paper: thumb read as a stray line */
     --accent: #e8513a;
     --accent-ink: #f37a63; /* AA on dark paper */
     --ink-hover: #ffffff;
-    --paper-veil: rgba(23, 25, 30, 0.97);
-    --footer-bg: #0d0e11;
+    --paper-veil: rgba(10, 11, 13, 0.97);
+    --footer-bg: #000000;
     --img-edge: rgba(255, 255, 255, 0.07);
     --shadow: rgba(0, 0, 0, 0.6);
     --hover-wash: rgba(255, 255, 255, 0.05);
-    --tag-bg: rgba(23, 25, 30, 0.88);
+    --tag-bg: rgba(10, 11, 13, 0.88);
   }
   .todo { color: #f3d27a; background: #2b2410; border-color: #8a6d12; }
 }
@@ -367,24 +375,24 @@ body.is-project .nav__links { visibility: hidden; }
 /* Text buttons: hover/focus only dims the colour (no size change); press shrinks to 0.95
    and springs back. Uses the `scale` property (not transform) so it composes with GSAP reveal/dock
    transforms; scale never affects layout. */
-.nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text, .case__toc a {
+.nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text {
   transition: color 0.2s ease, scale 0.3s var(--ease-spring);
 }
-.nav__link:hover, .nav__cta:hover, .nav__back:hover, .footer__email:hover, .case__toc a:hover,
+.nav__link:hover, .nav__cta:hover, .nav__back:hover, .footer__email:hover,
 a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
 .nav__link:focus-visible, .nav__cta:focus-visible, .nav__back:focus-visible, .footer__email:focus-visible,
-.case__toc a:focus-visible, a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case__next-text {
+a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case__next-text {
   color: color-mix(in oklab, currentColor 60%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active, .case__toc a:active,
+  .nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active,
   a.project-card:active .project-card__cta, .case__next:active .case__next-text {
     scale: 0.95 !important; /* GSAP writes inline scale: none on reveal/dock targets (footer email, card CTA, back link) */
     transition-duration: 0.2s, 0.08s;
     transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
   }
 }
-.project-card__cta, .footer__email, .case__toc a { transform-origin: left center; }
+.project-card__cta, .footer__email { transform-origin: left center; }
 
 /* ── Layout helpers ────────────────────────────────── */
 /* The folio: one centred container on a plain white page */
@@ -400,13 +408,13 @@ a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
    100vw includes the scrollbar, so the bleed overshoots slightly */
 #smooth-content { overflow-x: clip; }
 
-.hero, .stats, .work, .approach, .toolkit, .freelance, .about, .footer__inner {
+.hero, .stats, .work, .toolkit, .freelance, .about, .footer__inner {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.stats, .work, .approach, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
+.stats, .work, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
 .stats { padding-top: var(--space-lg); }
 .stats + .work { padding-top: var(--space-2xl); }
 
@@ -445,38 +453,27 @@ a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
   color: var(--ink-2);
 }
 
-/* Mobile: one 40px gap below every section title to whatever follows it.
-   Was 64 (work, freelance, tools) / 40 (approach) / 24 (about) / 8 (freelance title → intro) */
+/* Mobile: one 40px gap below every section title to whatever follows it. */
 @media (max-width: 899px) {
   .section-head { margin-bottom: var(--space-lg); }
   .section-head .section-sub { margin-top: var(--space-lg); }
   /* the strip's 6px top padding (hover-lift room) would add to the gap */
   .freelance .section-head { margin-bottom: calc(var(--space-lg) - 6px); }
-  .approach .approach__rows { margin-top: var(--space-lg); }
   .toolkit .toolkit__body { padding-top: var(--space-lg); }
   .about .about__text p:first-of-type { margin-top: var(--space-lg); }
 }
 
-/* ── Hero: dateline + headline, whitespace does the rest ── */
+/* ── Hero: headline only, sat at the bottom of the first screen; whitespace does the rest ── */
 .hero {
   position: relative;
   isolation: isolate; /* blend group for the mesh canvas: opaque paper behind it */
   background: var(--paper);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   min-height: calc(100svh - var(--nav-height));
   padding-bottom: var(--space-xl);
   container-type: inline-size; /* headline sizes to the measure (cqi) */
-}
-
-.hero__dateline {
-  display: flex;
-  justify-content: space-between;
-  padding-top: var(--space-md);
-  font-size: var(--text-sm);
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Two set lines; line 2 spans the measure at any width. Wraps freely below 900px */
@@ -498,10 +495,10 @@ a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
 }
 
 @media (max-width: 1023px) {
-  .hero { min-height: auto; gap: clamp(96px, 18vh, 200px); }
+  .hero { min-height: auto; padding-top: clamp(96px, 18vh, 200px); }
 }
 
-/* Load: headline words unscramble (hero.js, GSAP SplitText); dateline is static */
+/* Load: headline words unscramble (hero.js, GSAP SplitText) */
 @media (prefers-reduced-motion: no-preference) {
 
   /* Hidden until fonts are in and the split is set up. 3s fallback only if JS never runs:
@@ -510,11 +507,11 @@ a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
   .hero__title.is-waiting { animation: none; }
   .hero__title.is-ready { opacity: 1; animation: none; }
 
-  /* Rest of the page waits for the headline to land (hero.js: .is-intro → .is-intro-done),
-     then fades in. Same 3s fallback if JS never runs */
-  :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
-  .is-intro :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
-  .is-intro-done :is(.nav, .hero__dateline, #index-view > :not(.hero), .footer) {
+  /* Nav shows at once. Rest of the page waits for the headline to land
+     (hero.js: .is-intro → .is-intro-done), then fades in. Same 3s fallback if JS never runs */
+  :is(#index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro :is(#index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
+  .is-intro-done :is(#index-view > :not(.hero), .footer) {
     opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial);
   }
 }
@@ -537,8 +534,8 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
   gap: 4px var(--space-md);
   margin-bottom: var(--space-lg);
 }
-.work__company-name { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
-.work__company-meta { font-size: var(--text-sm); color: var(--ink-3); }
+:is(.work__company-name, .work__company-meta) { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
+.work__company-meta { font-variant-numeric: tabular-nums; }
 
 .work__projects { display: grid; gap: var(--space-md); }
 
@@ -608,9 +605,10 @@ a.project-card:focus-visible { outline: none; }
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
-.project-card__meta { margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.project-card__summary { margin-top: var(--space-sm); color: var(--ink-2); max-width: 44ch; transition: color var(--duration-base) ease; }
-a.project-card:hover .project-card__summary { color: var(--ink); }
+.project-card__meta { margin-bottom: var(--space-xs); font-variant-numeric: tabular-nums; }
+.project-card__summary { margin-top: var(--space-sm); max-width: 44ch; }
+:is(.project-card__meta, .project-card__summary) { color: var(--ink-2); transition: color var(--duration-base) ease; }
+a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: var(--ink); }
 
 .project-card__cta {
   display: inline-flex;
@@ -640,54 +638,16 @@ a.project-card:hover .project-card__summary { color: var(--ink); }
 }
 
 
-/* ── Approach: recurring problem → what I do → where, with the result ── */
-.approach__rows { margin-top: var(--space-lg); }
-.approach__row:first-child { border-top: 1px solid var(--ink); } /* rule moves with the row */
-.approach__row {
-  display: grid;
-  grid-template-columns: 4fr 5fr 4fr;
-  gap: var(--space-lg);
-  align-items: baseline;
-  padding-block: var(--space-lg);
-  border-bottom: 1px solid var(--line);
-}
-.approach__title {
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-.approach__body { color: var(--ink-2); max-width: 46ch; }
-.approach__proof { font-size: var(--text-sm); }
-.approach__proof-label { color: var(--ink-3); }
-.approach__proof ul { margin-top: 4px; list-style: none; }
-.approach__proof li { padding-block: 2px; }
-.approach__proof li + li { margin-top: var(--space-xs); }
-.approach__proof .approach__note { display: block; color: var(--ink-3); }
-.approach__link {
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-  transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
-}
-.approach__link:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
-.approach__proof span { color: var(--ink-2); }
-
-@media (max-width: 900px) {
-  .approach__row { grid-template-columns: 1fr; gap: var(--space-xs); }
-  .approach__proof { margin-top: var(--space-xs); }
-}
-
 /* ── Tools and skills: no rules, just air. Title left; tools set big in the serif from the
-   approach body column; skills flow the same way at body size, just below ── */
+   second column; skills flow the same way at body size, just below ── */
 .toolkit {
   display: grid;
-  grid-template-columns: 4fr 5fr 4fr; /* approach grid: tools line up with the approach bodies */
+  grid-template-columns: 4fr 9fr;
   column-gap: var(--space-lg);
   align-items: start;
   padding-bottom: var(--space-2xl);
 }
-.toolkit__body { grid-column: 2 / -1; }
+.toolkit__body { grid-column: 2; }
 .toolkit__tools {
   display: flex;
   flex-wrap: wrap;
@@ -812,18 +772,6 @@ a.project-card:hover .project-card__summary { color: var(--ink); }
   color: var(--on-ink);
 }
 .footer .footer__inner { padding-inline: var(--space-xl); }
-/* Bleed (motion.js bleedFooter): the black lives on .footer__bg, which reaches the
-   viewport sides, the page end and 80px above the card (RISE in JS); JS clips it per frame
-   from the card out to the sides and bottom of the screen, and up 80px. Initial clip = the card itself (also the no-JS-frame-yet state). */
-.footer.has-bleed { position: relative; isolation: isolate; background: none; }
-.footer__bg {
-  position: absolute;
-  inset: -80px calc(var(--r, 0px) * -1) calc(var(--b, 0px) * -1) calc(var(--l, 0px) * -1);
-  z-index: -1;
-  background: var(--footer-bg);
-  clip-path: inset(80px var(--r, 0px) var(--b, 0px) var(--l, 0px));
-  pointer-events: none;
-}
 @media (max-width: 720px) { .footer .footer__inner { padding-inline: var(--space-md); } }
 .footer__pitch {
   max-width: 24ch;

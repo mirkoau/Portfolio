@@ -17,6 +17,10 @@ export function loadProject(id) {
     cache.set(id, fetch(`content/${id}.json`).then(r => {
       if (!r.ok) throw new Error(`${id} ${r.status}`);
       return r.json();
+    }).then((p) => {
+      // Card shows a smaller cover (srcset): warm the full hero so the morph lands on a picture
+      if (p.hero?.src) new Image().src = p.hero.src;
+      return p;
     }).catch(err => { cache.delete(id); throw err; }));
   }
   return cache.get(id);
@@ -52,9 +56,8 @@ function render(p) {
   // One lightbox sequence across all zoomable images on the page
   const zoomables = [];
   let figNum = 0;
-  const ids = new Map(p.sections.map(s => [s, slug(s.heading)]));
   const sections = p.sections.map((s) => {
-    const id = ids.get(s);
+    const id = slug(s.heading);
     const media = (s.media || []).map(m => {
       figNum++;
       if (m.wide) return figure(m, null, figNum);
@@ -70,8 +73,6 @@ function render(p) {
         ${s.compare ? compare(s.compare) : ''}
       </section>`;
   }).join('');
-
-  const toc = `<ul>${p.sections.map(s => `<li><a href="#${ids.get(s)}" data-toc="${ids.get(s)}">${s.heading}</a></li>`).join('')}</ul>`;
 
   const all = caseStudies();
   const next = all[(all.findIndex(c => c.id === p.id) + 1) % all.length];
@@ -93,7 +94,6 @@ function render(p) {
         <img src="${p.hero.src}" alt="${p.hero.alt}" decoding="async" fetchpriority="high" />
       </div>
       <div class="case__body">
-        <nav class="case__toc" aria-label="On this page">${toc}</nav>
         <div class="case__content">
           ${sections}
           <section class="case__results" aria-labelledby="results-h">
@@ -110,7 +110,7 @@ function render(p) {
           <p class="case__next-label">Next case study</p>
           <p class="section-title case__next-title"><span class="case__next-text">${next.title}</span></p>
         </div>
-        ${frameMedia(next.cover)}
+        ${frameMedia(next.cover, '(max-width: 640px) 100vw, 380px')}
       </a>` : ''}
     </article>`;
 
@@ -154,20 +154,6 @@ function wire(zoomables) {
   });
 
   view.querySelectorAll('[data-pan]').forEach((el) => dragScroll(el));
-
-  // TOC clicks: main.js's in-page anchor handler scrolls + moves focus
-  const toc = view.querySelector('.case__toc');
-
-  const links = new Map([...toc.querySelectorAll('[data-toc]')].map(a => [a.dataset.toc, a]));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      links.forEach(a => a.classList.remove('is-current'));
-      links.get(en.target.id)?.classList.add('is-current');
-    });
-  }, { rootMargin: '-30% 0px -65% 0px' });
-  view.querySelectorAll('.case__section').forEach(s => io.observe(s));
-  cleanup.push(() => io.disconnect());
 }
 
 const NOT_FOUND = `
