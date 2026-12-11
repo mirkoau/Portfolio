@@ -46,6 +46,7 @@
   --ink: #16181d;
   --ink-2: #4a505c;
   --ink-3: #6b7180;
+  --ink-4: #8b919c; /* faintest text, large type only (3:1 on paper) */
   --line: #dfe2e7;
   --line-strong: #c9cdd5;
   --track: var(--line); /* freelance scrollbar track */
@@ -121,6 +122,7 @@
     --ink: #eceef2;
     --ink-2: #aeb4bf;
     --ink-3: #8d93a0;
+    --ink-4: #666b76;
     --line: #23262c;
     --line-strong: #353940;
     --track: #353940; /* --line nearly vanishes on dark paper: thumb read as a stray line */
@@ -535,7 +537,7 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
   margin-bottom: var(--space-lg);
 }
 :is(.work__company-name, .work__company-meta) { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
-.work__company-meta { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.work__company-meta { color: var(--ink-4); font-variant-numeric: tabular-nums; }
 
 .work__projects { display: grid; gap: var(--space-md); }
 
