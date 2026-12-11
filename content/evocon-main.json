@@ -3,162 +3,106 @@
   "title": "Production analytics",
   "company": "Evocon",
   "period": "2019–2020",
-  "summary": "Manufacturing analytics SaaS with two groups of users: managers working through production data, and operators logging what happens on the shop floor.",
+  "summary": "Manufacturing analytics SaaS with two kinds of users: managers reading production data, and operators logging the shop floor.",
   "meta": [
-    {
-      "label": "Role",
-      "value": "UI/UX and Visual Designer, in-house"
-    },
-    {
-      "label": "Timeline",
-      "value": "2019–2020"
-    },
-    {
-      "label": "Platforms",
-      "value": "Web on desktop and mobile, shop-floor tablet"
-    },
-    {
-      "label": "Scope",
-      "value": "Product UX and UI, rebrand, illustration, motion"
-    }
+    { "label": "Role", "value": "UI/UX and Visual Designer, in-house" },
+    { "label": "Timeline", "value": "2019–2020" },
+    { "label": "Platforms", "value": "Web on desktop and mobile, shop-floor tablet" },
+    { "label": "Scope", "value": "Product management, customer research, product UX and UI, rebrand, illustration, motion" }
   ],
-  "hero": {
-    "src": "assets/images/evocon-cover.webp",
-    "alt": "Evocon production dashboard"
-  },
+  "hero": { "src": "assets/images/evocon-cover.webp", "alt": "Evocon production dashboard" },
   "sections": [
     {
       "stage": "Context",
       "heading": "Evocon",
       "body": [
-        "Evocon is a startup whose software tracks factory production, so manufacturers can waste less time and material. I was its in-house designer and worked on both the product and the brand."
+        "Evocon's software tracks factory production so manufacturers waste less time and material. I was its in-house designer, for both product and brand."
       ]
     },
     {
       "stage": "Challenge",
       "heading": "Two kinds of users",
       "body": [
-        "Managers work through large volumes of data in tables and charts, on PC and mobile. Operators stand at the line and need to report what's happening in as few taps as possible.",
-        "The numbers also needed explaining. Evocon wanted customers to understand the ideas behind them, like OEE or the difference between slow speed and a microstop. That part of the work went into the brand and marketing."
+        "Managers work through tables and charts on desktop and mobile. Operators stand at the line and need to log events in as few taps as possible.",
+        "Customers also needed the ideas behind the numbers explained, like OEE or slow speed versus a microstop."
+      ]
+    },
+    {
+      "stage": "Product",
+      "heading": "From customers to backlog",
+      "body": [
+        "Alongside design, I did the product work. I interviewed clients to find what the dashboards needed next, wrote user stories with acceptance criteria, and owned the backlog.",
+        "For the operator app, we observed operators on site and interviewed them about how they used it."
       ]
     },
     {
       "stage": "Product",
       "heading": "Operator tablet app",
       "body": [
-        "The tablet sits next to the line. Its bottom bar has a button for each event an operator reports, like downtime, a product changeover or scrap. Station states are color-coded, so a stop or slowdown stands out."
+        "The tablet sits next to the line. Its bottom bar has a button for each event an operator reports, like downtime, a changeover or scrap, and color-coded station states make a stop or slowdown stand out."
       ],
       "media": [
-        {
-          "src": "assets/images/evocon-operator.webp",
-          "alt": "Operator view of a production line during a live shift, with an hourly timeline of run, slow and stop states and buttons to log downtime and scrap",
-          "caption": "Operator view, live shift"
-        },
-        {
-          "src": "assets/images/evocon-5.webp",
-          "alt": "Tablet overview of every station, color-coded by status",
-          "caption": "Operator view, all shifts"
-        }
+        { "src": "assets/images/evocon-operator.webp", "alt": "Operator view of a production line during a live shift, with an hourly timeline of run, slow and stop states and buttons to log downtime and scrap", "caption": "Operator view, live shift" },
+        { "src": "assets/images/evocon-5.webp", "alt": "Tablet overview of every station, color-coded by status", "caption": "Operator view, all shifts" }
       ]
     },
     {
       "stage": "Product",
       "heading": "Manager dashboards",
       "body": [
-        "Everything operators log feeds the manager dashboards. They show the live state of every line and where production loses time. The improvement view tracks whether a change, like a shorter machine reset, holds up over the following weeks."
+        "Operator input feeds the dashboards: the live state of every line and where production loses time. The improvement view shows whether a change, like a shorter machine reset, holds up over the following weeks."
       ],
       "media": [
-        {
-          "src": "assets/images/evocon-6-1920.webp",
-          "alt": "Office dashboard with OEE, scrap, quantity and downtime charts",
-          "caption": "Manager dashboard"
-        },
-        {
-          "src": "assets/images/evocon-4.webp",
-          "alt": "Improvement view for reducing machine reset time",
-          "caption": "Improvement tracking"
-        }
+        { "src": "assets/images/evocon-6-1920.webp", "alt": "Office dashboard with OEE, scrap, quantity and downtime charts", "caption": "Manager dashboard" },
+        { "src": "assets/images/evocon-4.webp", "alt": "Improvement view for reducing machine reset time", "caption": "Improvement tracking" }
       ]
     },
     {
       "stage": "Brand",
       "heading": "Rebrand",
       "body": [
-        "To explain those ideas, I led Evocon's rebrand with a UX designer and a researcher. The new brand uses illustration and motion, and the website uses both to explain production concepts. Drag the slider to compare the old and new site."
+        "To explain those ideas, I led the rebrand with a UX designer and a researcher. Illustration and motion carry the new brand, and the website uses them to explain production concepts. Drag the slider to compare the old and new site."
       ],
       "compare": {
-        "before": {
-          "src": "assets/images/evocon-kodukas-vana.webp",
-          "alt": "Evocon website before the rebrand"
-        },
-        "after": {
-          "src": "assets/images/evocon-kodukas-uus.webp",
-          "alt": "Evocon website after the rebrand"
-        }
+        "before": { "src": "assets/images/evocon-kodukas-vana.webp", "alt": "Evocon website before the rebrand" },
+        "after": { "src": "assets/images/evocon-kodukas-uus.webp", "alt": "Evocon website after the rebrand" }
       }
     },
     {
       "stage": "Brand",
       "heading": "Mascot and icons",
       "body": [
-        "Evocon's mascot also appears in the operator view, where it reacts to what's happening on the line. I animated its states and idle loops in After Effects. Product icons animate on hover, or on press on tablets. I exported both with Lottie so the web app could play them."
+        "The mascot lives in the operator view and reacts to what's happening on the line. I animated it and the product icons in After Effects and exported them with Lottie for the web app."
       ],
       "media": [
-        {
-          "alt": "Animated product icons for production, operators, speed comments and scrap",
-          "caption": "Animated icons",
-          "video": "assets/images/evocon_iconset-1.mp4",
-          "poster": "assets/images/evocon_iconset-1-poster.webp"
-        },
-        {
-          "alt": "Animated icon set",
-          "caption": "Animated icons",
-          "video": "assets/images/evocon_iconset-2.mp4",
-          "poster": "assets/images/evocon_iconset-2-poster.webp"
-        }
+        { "alt": "Animated product icons for production, operators, speed comments and scrap", "caption": "Animated icons", "video": "assets/images/evocon_iconset-1.mp4", "poster": "assets/images/evocon_iconset-1-poster.webp" },
+        { "alt": "Animated icon set", "caption": "Animated icons", "video": "assets/images/evocon_iconset-2.mp4", "poster": "assets/images/evocon_iconset-2-poster.webp" }
       ]
     },
     {
       "stage": "Brand",
       "heading": "Content marketing",
       "body": [
-        "For Evocon's articles, I made illustrations and short animations that show how a production line runs, including what slow speed and a microstop look like."
+        "For Evocon's articles, I made illustrations and short animations of a running production line, including what slow speed and a microstop look like."
       ],
       "media": [
-        {
-          "src": "assets/images/evocon-article_image_2.webp",
-          "alt": "Article illustration of an operator, a manager and the Evocon mascot holding a tablet in a bottling plant",
-          "caption": "Article illustration"
-        },
-        {
-          "alt": "Animation of the Evocon character on a line running at good speed",
-          "caption": "Good speed",
-          "video": "assets/images/evocon-good-speed-animation.mp4",
-          "poster": "assets/images/evocon-good-speed-animation-poster.webp"
-        },
-        {
-          "alt": "Animation of the Evocon character on a line running slow",
-          "caption": "Slow speed",
-          "video": "assets/images/evocon-slow-speed-animation.mp4",
-          "poster": "assets/images/evocon-slow-speed-animation-poster.webp"
-        },
-        {
-          "alt": "Animation of the Evocon character on a line with a microstop",
-          "caption": "Microstop",
-          "video": "assets/images/evocon-microstop-speed-animation.mp4",
-          "poster": "assets/images/evocon-microstop-speed-animation-poster.webp"
-        }
+        { "src": "assets/images/evocon-article_image_2.webp", "alt": "Article illustration of an operator, a manager and the Evocon mascot holding a tablet in a bottling plant", "caption": "Article illustration" },
+        { "alt": "Animation of the Evocon character on a line running at good speed", "caption": "Good speed", "video": "assets/images/evocon-good-speed-animation.mp4", "poster": "assets/images/evocon-good-speed-animation-poster.webp" },
+        { "alt": "Animation of the Evocon character on a line running slow", "caption": "Slow speed", "video": "assets/images/evocon-slow-speed-animation.mp4", "poster": "assets/images/evocon-slow-speed-animation-poster.webp" },
+        { "alt": "Animation of the Evocon character on a line with a microstop", "caption": "Microstop", "video": "assets/images/evocon-microstop-speed-animation.mp4", "poster": "assets/images/evocon-microstop-speed-animation-poster.webp" }
+      ]
+    },
+    {
+      "stage": "Outcome",
+      "heading": "Outcome",
+      "body": [
+        "Features from the client interviews shipped in the dashboards, and in 2019 the product won EAS Best Design Implementation."
       ]
     }
   ],
   "results": [
-    {
-      "title": "EAS Best Design Implementation",
-      "detail": "Awarded to Evocon in 2019."
-    },
-    {
-      "title": "Rebrand",
-      "detail": "Identity and website, with illustration and Lottie animation."
-    }
+    { "title": "EAS Best Design Implementation", "detail": "Awarded to the Evocon product in 2019." },
+    { "title": "Design and product", "detail": "Client interviews, user stories, acceptance criteria and backlog." },
+    { "title": "Rebrand", "detail": "Identity and website, with illustration and Lottie animation." }
   ]
 }
