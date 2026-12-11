@@ -3,7 +3,7 @@
   "title": "Alan Wake 2",
   "company": "Remedy Entertainment",
   "period": "2022–2023",
-  "summary": "Diegetic, minimal UX for the case board, maps, inventory and photo mode of a narrative survival-horror game.",
+  "summary": "Diegetic, minimal UX for the case board, maps, inventory and photo mode of a survival-horror game.",
   "meta": [
     { "label": "Role", "value": "UX Designer" },
     { "label": "Team", "value": "Game and narrative design, UI and game programmers" },
@@ -16,8 +16,8 @@
       "stage": "Context",
       "heading": "Role",
       "body": [
-        "Alan Wake 2 is Remedy's narrative survival-horror game. I joined as a UX designer, supporting the game and narrative design teams and working closely with UI and game programmers.",
-        "The UI direction was diegetic and minimal: interfaces should feel like part of the game world, and stay out of the way of the story."
+        "I joined Alan Wake 2 as a UX designer, supporting game and narrative design and working closely with UI and game programmers.",
+        "The UI direction was diegetic and minimal: part of the world, and out of the way of the story."
       ],
       "media": [
         { "src": "assets/images/aw2-intro-1920.webp", "alt": "Alan Wake 2 in-game UI", "caption": "In-game UI" }
@@ -27,7 +27,7 @@
       "stage": "Challenge",
       "heading": "UI inside the world",
       "body": [
-        "Every system I worked on had to follow that direction, and most standard game UI patterns don't. The hardest case was the case board, where players arrange evidence by hand to piece the plot together. It's an object in the game world, so there was no existing pattern to start from."
+        "Most standard game UI patterns break that rule. The hardest case was the case board, a physical object in the world where players arrange evidence to piece the plot together. There was no pattern to start from."
       ],
       "pull": "Almost everything about the case board had to be found by hand, through iteration.",
       "media": [
@@ -38,7 +38,7 @@
       "stage": "Features",
       "heading": "Case board",
       "body": [
-        "With the lead UI/UX designer I prototyped many setups and interactions. We tested how players laid out, connected and read their evidence, and kept iterating until players could use the board to follow the story and work out what happened."
+        "With the lead UI/UX designer, I prototyped many layouts and interactions, and tested how players placed, connected and read evidence until the board helped them follow the story."
       ],
       "media": [
         { "src": "assets/images/aw2-caseboard-clue-1920.webp", "alt": "Case board with a clue pinned to a question and Saga's thought beside it", "caption": "Case board. Built with the craft team and other teams on the project." }
@@ -48,8 +48,8 @@
       "stage": "Features",
       "heading": "Dioramas",
       "body": [
-        "Dioramas are camera close-ups of spaces that hold clues and evidence. I designed the icons, how players interact with the clues, and a way to show text that doesn't cover the scene. The player is the investigator here, so the UI only points at things and leaves the conclusions to them.",
-        "Some dioramas have PCs the player can use to read emails, look through images or type in passwords that unlock new paths. The fictional UI looks like a 90s PC, but I designed the controls controller first, so it feels natural to use with a gamepad."
+        "Dioramas are close-ups of spaces that hold clues. I designed the icons, the clue interactions and text that doesn't cover the scene. The UI only points; the player draws the conclusions.",
+        "Some dioramas have a 90s-style PC for reading emails, browsing images and typing passwords. I designed its controls controller first, so it feels natural on a gamepad."
       ],
       "media": [
         { "src": "assets/images/aw2-diorama-1920.webp", "alt": "Diorama close-up of a heart with a clue icon and a line of text", "caption": "Diorama" },
@@ -60,7 +60,7 @@
       "stage": "Features",
       "heading": "Maps",
       "body": [
-        "The same map has to work for a whole forest and a single house. I designed map navigation and camera controls, and worked through everything the map shows, from item pickups to mission markers."
+        "One map has to work for a whole forest and a single house. I designed its navigation and camera controls, and everything it shows, from item pickups to mission markers."
       ],
       "media": [
         { "src": "assets/images/aw2-maps-1920.webp", "alt": "Map screen", "caption": "Map" }
@@ -70,8 +70,8 @@
       "stage": "Features",
       "heading": "Inventory",
       "body": [
-        "Items take up physical space in the inventory, and that one rule drove every interaction: drop bullets on a matching stack and they combine, place a different item and the grid rearranges itself.",
-        "I also designed the weapon quick-select, a customizable HUD element where players arrange weapons and tools however they like, and the lore browsers for text, audio and video."
+        "Items take up physical space, and that rule drove every interaction: matching bullets combine, and other items make the grid rearrange.",
+        "I also designed the customizable weapon quick-select and the lore browsers for text, audio and video."
       ],
       "media": [
         { "src": "assets/images/aw2-inventory-grid-1920.webp", "alt": "Inventory grid over gameplay", "caption": "Inventory" },
@@ -83,8 +83,8 @@
       "stage": "Features",
       "heading": "Photo mode",
       "body": [
-        "The photo mode uses camera terms and values a photographer would recognize, plus tools only a game can offer, like an orbital camera that isn't tied to a physical lens position.",
-        "We built it with the lead UI/UX designer for virtual photographers, people who take and share screenshots of games as a hobby. I benchmarked other photo modes, studied feedback on the photo mode in one of Remedy's earlier games, gathered input from virtual photographers and prototyped the controls."
+        "Built for virtual photographers, a community that takes and shares game screenshots. I owned the research and the feature set; the lead UI/UX designer did the final UI.",
+        "I benchmarked other photo modes, gathered input from virtual photographers, studied feedback on an earlier Remedy photo mode and prototyped the controls. It uses real camera terms, plus tools only a game can offer, like an orbital camera not tied to a lens position."
       ],
       "media": [
         { "src": "assets/images/aw2-photomode-1920.webp", "alt": "Photo mode controls", "caption": "Photo mode" }
@@ -94,15 +94,12 @@
       "stage": "Outcome",
       "heading": "Launch",
       "body": [
-        "Alan Wake 2 shipped in October 2023 with all of the systems above. The next year, the photo mode won two awards at The Virtual Photography Awards."
+        "Alan Wake 2 shipped in October 2023 with all of the above. In 2024 the photo mode won two awards at The Virtual Photography Awards."
       ]
     }
   ],
   "results": [
     { "title": "Best Photo Mode", "detail": "The Virtual Photography Awards 2024." },
     { "title": "2nd place, Photo Mode UX", "detail": "The Virtual Photography Awards 2024." }
-  ],
-  "todo": [
-    "Add playtest findings that shaped the case board or inventory, if shareable."
   ]
 }
