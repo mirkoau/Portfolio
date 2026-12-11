@@ -535,7 +535,7 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
   margin-bottom: var(--space-lg);
 }
 :is(.work__company-name, .work__company-meta) { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
-.work__company-meta { font-variant-numeric: tabular-nums; }
+.work__company-meta { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 .work__projects { display: grid; gap: var(--space-md); }
 
