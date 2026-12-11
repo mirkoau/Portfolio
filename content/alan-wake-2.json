@@ -29,7 +29,7 @@
       "body": [
         "Most standard game UI patterns break that rule. The hardest case was the case board, a physical object in the world where players arrange evidence to piece the plot together. There was no pattern to start from."
       ],
-      "pull": "Almost everything about the case board had to be found by hand, through iteration.",
+      "pull": "There was no pattern to copy, so we prototyped until players could read the board.",
       "media": [
         { "src": "assets/images/aw2-caseboard-wide-1920.webp", "alt": "Saga picks up a manuscript page in the general store", "caption": "New evidence found in the world, which then goes on the case board" }
       ]
