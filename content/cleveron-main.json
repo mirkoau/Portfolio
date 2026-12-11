@@ -72,21 +72,11 @@
       "body": [
         "For Cleveron's home locker, a parcel locker for private houses, I designed an app built around one large lock and unlock button, with delivery notifications and a history of every parcel movement."
       ]
-    },
-    {
-      "stage": "Outcome",
-      "heading": "Status",
-      "body": [
-        "The office software redesign didn't ship: there weren't development resources to build it."
-      ]
     }
   ],
   "results": [
     { "title": "Component library", "detail": "Hundreds of components, thousands of variants." },
     { "title": "Office software redesigned", "detail": "Parcels, lockers, invoices and slot allocation, based on user interviews." },
     { "title": "Accessible locker screens", "detail": "New states and features, designed to ADA requirements." }
-  ],
-  "todo": [
-    "If the component library, courier app, home-locker app or touchscreen work shipped, say so in Status."
   ]
 }
