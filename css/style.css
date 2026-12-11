@@ -615,8 +615,12 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   align-items: center;
   gap: 6px;
   margin-top: var(--space-lg);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 500; /* body size, like the summary */
+}
+.project-card__cta-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .frame__media img { transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-base) ease; }
