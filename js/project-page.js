@@ -75,10 +75,12 @@ function render(p) {
   }).join('');
 
   const all = caseStudies();
-  const next = all[(all.findIndex(c => c.id === p.id) + 1) % all.length];
+  const at = all.findIndex(c => c.id === p.id);
+  const next = all[(at + 1) % all.length];
+  const prev = all[(at - 1 + all.length) % all.length]; // wraps, like next; Left arrow (main.js)
 
   view.innerHTML = `
-    <article class="case">
+    <article class="case"${prev && all.length > 1 ? ` data-prev="${prev.id}"` : ''}>
       <span class="case__dock" aria-hidden="true"></span>
       <div class="case__intro">
         <header class="case__head">

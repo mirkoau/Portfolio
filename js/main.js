@@ -218,7 +218,7 @@ document.addEventListener('pointerover', (e) => {
   if (card) loadProject(card.dataset.project).catch(() => {});
 });
 
-// Case study keys: Esc back to all work, Right arrow next case. Skips the lightbox, form
+// Case study keys: Esc back to all work, Right/Left arrow next/previous case. Skips the lightbox, form
 // controls (compare slider) and focusable scrollers (pan strips), which own the arrows.
 document.addEventListener('keydown', (e) => {
   if (!document.body.classList.contains('is-project') || e.defaultPrevented) return;
@@ -227,6 +227,10 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, textarea, select, [tabindex="0"], [contenteditable]')) return;
   if (e.key === 'Escape') document.querySelector('.nav__back')?.click();
   else if (e.key === 'ArrowRight') document.querySelector('.case__next')?.click();
+  else if (e.key === 'ArrowLeft') {
+    const id = document.querySelector('.case')?.dataset.prev;
+    if (id) location.hash = `#/work/${id}`;
+  }
 });
 
 // ── Views + view transitions ────────────────────────────
