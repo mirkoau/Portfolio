@@ -134,7 +134,11 @@
     --accent-ink: #f37a63; /* AA on dark paper */
     --ink-hover: #ffffff;
     --paper-veil: rgba(10, 11, 13, 0.97);
-    --footer-bg: #000000;
+    /* Footer reverses in dark: a light card with dark text (nav text follows via --on-ink while over it) */
+    --footer-bg: #eceef2;
+    --on-ink: #16181d;
+    --on-ink-2: #4a505c;
+    --on-ink-3: #5a606c;
     --img-edge: rgba(255, 255, 255, 0.07);
     --shadow: rgba(0, 0, 0, 0.6);
     --hover-wash: rgba(255, 255, 255, 0.05);

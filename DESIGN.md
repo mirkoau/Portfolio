@@ -16,7 +16,7 @@ colors:
   blush: "#f6c9bc"
   graphite-paper-dark: "#0a0b0d"
   graphite-surface-dark: "#111317"
-  footer-black: "#000000"
+  footer-light-dark-theme: "#eceef2"
   on-ink: "#ffffff"
   on-ink-soft: "#a9afba"
 typography:
@@ -133,13 +133,13 @@ A near-neutral graphite and white palette, with a single warm accent that appear
 - **Fog** (#6b7180): Metadata, labels, captions (AA on paper).
 - **Pewter** (#8b919c): The faintest tone; large type only (3:1).
 - **Hairline** (#dfe2e7) and **Hairline Strong** (#c9cdd5): Frame borders, dividers, the freelance scrollbar track.
-- **Footer Black** (#000000, dark theme) / **Ink Graphite** (light theme): the closing card.
+- **Ink Graphite** (light theme) / **Footer Light** (#eceef2, dark theme): the closing card. It reverses with the theme, so it is always the one strong contrast block.
 
 ### Parked
 - **Oxblood** (#7a1f1a), **Amber** (#f2a541) and **Blush** (#f6c9bc) are the ember gradient family, reserved for the parked hero mesh and not in current use.
 
 ### Dark theme
-Graphite paper (#0a0b0d), surface (#111317), ink inverted to #eceef2, ember lifted to #e8513a with a lighter ember-ink (#f37a63) for AA. The footer stays the darkest well.
+Graphite paper (#0a0b0d), surface (#111317), ink inverted to #eceef2, ember lifted to #e8513a with a lighter ember-ink (#f37a63) for AA. The footer card reverses: light (#eceef2) with graphite text (#16181d), secondary #4a505c and tertiary #5a606c.
 
 ### Named Rules
 **The One Ember Rule.** Ember is the only chroma on the page and appears on a few things only. Never add a second accent, never blue.
@@ -210,7 +210,7 @@ Tools set as large serif words with brand logos after the name; skills sit below
 A horizontal strip of artwork at a common height, bleeding to the screen edge, with a 3px custom scrollbar (graphite thumb, ember while dragging). Each tile carries a hairline edge so white-backed artwork stays visible. Items open the lightbox.
 
 ### Footer Card
-A floating black card inset by the gutter, with equal 120px white space above and below. The email is the copy button: a giant serif address that dims on hover and shows a "Copy" tag, swapping to "Copied".
+A floating card inset by the gutter (black in light theme, light in dark theme), with equal 120px white space above and below. The email is the copy button: a giant serif address that dims on hover and shows a "Copy" tag, swapping to "Copied".
 
 ### Case Study Parts
 - **Inspect table:** Role, Timeline, Platforms, Scope as label and value rows between hairlines, a graphite rule on top.
