@@ -218,6 +218,17 @@ document.addEventListener('pointerover', (e) => {
   if (card) loadProject(card.dataset.project).catch(() => {});
 });
 
+// Case study keys: Esc back to all work, Right arrow next case. Skips the lightbox, form
+// controls (compare slider) and focusable scrollers (pan strips), which own the arrows.
+document.addEventListener('keydown', (e) => {
+  if (!document.body.classList.contains('is-project') || e.defaultPrevented) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (e.target.closest?.('input, textarea, select, [tabindex="0"], [contenteditable]')) return;
+  if (e.key === 'Escape') document.querySelector('.nav__back')?.click();
+  else if (e.key === 'ArrowRight') document.querySelector('.case__next')?.click();
+});
+
 // ── Views + view transitions ────────────────────────────
 // The clicked card's image morphs into the case study hero (and back).
 let indexScroll = 0;
