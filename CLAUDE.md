@@ -44,6 +44,15 @@ Ultra-concise. Grammar optional. Examples:
 - `fix nav mobile breakpoint`
 - `perf: lazy load project imgs`
 
+## Design Skills (mandatory)
+Every design, UI, CSS, layout, typography, motion or visual task in this project goes through the design skills. No exceptions, including small tweaks.
+- **`/impeccable` + `/frontend-design`: invoke both via the Skill tool before touching any HTML/CSS/JS that affects how the site looks or behaves.** Load them at the start of the task, not after the first edit.
+- Pick the matching `/impeccable` command for the job: `critique` to review, `typeset` / `layout` / `colorize` for refinements, `animate` / `delight` for motion, `polish` before shipping, `audit` for a11y/perf/responsive, `clarify` for copy, `document` to refresh `DESIGN.md`. Redesigns and new surfaces go through `/impeccable` (new-work flow), never freehand.
+- `PRODUCT.md` (users, purpose, positioning) and `DESIGN.md` (tokens, components, visual rules) are the source of truth. Read them first; update `DESIGN.md` with `/impeccable document` after any durable visual change.
+- The Site Goals and rejected-idea lists in this file bind the skills: the skills never override them. Where a skill's default taste conflicts with this file or an explicit user pin, this file and the user win.
+- Verify visual work with a real browser render (desktop 1440, phone 390) before calling it done, using the skill's own capture step. Playwright (Firefox only) is installed.
+- Exceptions: pure content/JSON edits, git operations, and non-visual bug fixes with no style or layout impact.
+
 ## Claude Interaction Style
 - **Always load the `caveman` skill at the start of every conversation in this project.**
 - Short, direct responses
