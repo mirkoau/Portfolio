@@ -187,7 +187,7 @@ function renderWork(work) {
     </div>`;
 }
 
-// Tools as big serif words, brand logo(s) after the name; skills flow the same way, small
+// Tools as big serif words, brand logo(s) after the name; skills sit in four labelled groups, small
 function renderToolkit({ tools, skills }) {
   // Inline <svg><use>: drawn as vector like text, so no bitmap edge seams at fractional sizes
   const logo = id => `<svg class="toolkit__logo" aria-hidden="true" focusable="false"><use href="assets/logos/logos.svg#${id}"/></svg>`;
@@ -195,7 +195,8 @@ function renderToolkit({ tools, skills }) {
     : `${t.name}<span class="toolkit__logos">${t.logos.map(logo).join('')}</span>`;
   const list = (cls, label, items) =>
     `<ul class="${cls}" aria-label="${label}">${items.map(t => `<li>${item(t)}</li>`).join('')}</ul>`;
-  $('[data-toolkit]').innerHTML = list('toolkit__tools', 'Tools', tools) + list('toolkit__skills', 'Skills', skills);
+  const groups = skills.map(g => `<div class="toolkit__group"><h3 class="toolkit__group-title">${g.group}</h3>${list('toolkit__group-list', g.group, g.items)}</div>`).join('');
+  $('[data-toolkit]').innerHTML = list('toolkit__tools', 'Tools', tools) + `<div class="toolkit__skills" role="group" aria-label="Skills">${groups}</div>`;
 }
 
 function renderFreelance({ intro, items }) {

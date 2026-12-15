@@ -310,6 +310,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(color-mix(in oklab, var(--footer-bg) 55%, transparent), transparent);
   opacity: 0;
 }
+/* Phones: no side links, so content scrolls right under the name and Contact. Hold a firmer tint across the bar */
+@media (max-width: 899px) {
+  .nav__blur::before {
+    background: linear-gradient(color-mix(in oklab, var(--paper) 94%, transparent), color-mix(in oklab, var(--paper) 88%, transparent) calc(var(--nav-height) - 8px), transparent);
+  }
+}
 .nav.is-on-dark .nav__blur::before { opacity: 0; }
 .nav.is-on-dark .nav__blur::after { opacity: 1; }
 
@@ -407,26 +413,13 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
    100vw includes the scrollbar, so the bleed overshoots slightly */
 #smooth-content { overflow-x: clip; }
 
-.hero, .stats, .work, .toolkit, .freelance, .about, .footer__inner {
+.hero, .work, .toolkit, .freelance, .about, .footer__inner {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.stats, .work, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
-.stats { padding-top: var(--space-lg); }
-.stats + .work { padding-top: var(--space-2xl); }
-
-/* At a glance: four equal cells in one hairline grid (borders overlap by 1px, so shared edges stay single) */
-.stats__list { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0 1px 1px 0; }
-.stats__item {
-  display: flex; align-items: baseline; gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  border: 1px solid var(--line); margin: 0 -1px -1px 0;
-}
-.stats__item dd { margin: 0; font-size: var(--text-base); font-weight: 500; font-variant-numeric: tabular-nums; }
-.stats__item dt { order: 1; color: var(--ink-3); } /* same size as the number (base) */
-@media (max-width: 700px) { .stats__list { grid-template-columns: 1fr 1fr; } .stats__item { padding: var(--space-sm); } }
+.work, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
 
 .section-head { margin-bottom: var(--space-xl); }
 @media (min-width: 900px) {
@@ -485,6 +478,14 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 }
 @media (min-width: 900px) { .hero__line { display: block; white-space: nowrap; } }
 
+/* One quiet line of identity under the headline; arrives with the rest of the page */
+.hero__sub { margin-top: var(--space-md); font-size: var(--text-lg); line-height: 1.4; color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__sub { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro .hero__sub { animation: none; }
+  .is-intro-done .hero__sub { opacity: 1; animation: none; transition: opacity 400ms var(--ease-editorial); }
+}
+
 /* Mesh gradient canvas (hero.js): lighten-blended, so colour shows only on the dark letters */
 .hero__mesh {
   position: absolute;
@@ -534,7 +535,7 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
   margin-bottom: var(--space-lg);
 }
 :is(.work__company-name, .work__company-meta) { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
-.work__company-meta { color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.work__company-meta { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 .work__projects { display: grid; gap: var(--space-md); }
 
@@ -670,20 +671,21 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 }
 .toolkit__logo { width: 0.55em; height: 0.55em; fill: var(--ink); }
 .toolkit__skills {
-  display: flex; /* same flow as the tools, at body size */
-  flex-wrap: wrap;
-  gap: 0.5em 1.4em;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-lg);
   max-width: 40em;
-  margin-top: var(--space-lg);
-  list-style: none;
-  color: var(--ink-2);
+  margin-top: var(--space-xl);
 }
+.toolkit__group-title { font-size: var(--text-base); font-weight: 500; }
+.toolkit__group-list { margin-top: var(--space-xs); list-style: none; color: var(--ink-2); line-height: 1.6; }
 
 @media (max-width: 900px) {
   .toolkit { grid-template-columns: 1fr; padding-bottom: 0; }
   .toolkit__body { grid-column: auto; padding-top: var(--space-xl); }
-  .toolkit__skills { margin-top: var(--space-md); }
+  .toolkit__skills { margin-top: var(--space-lg); }
 }
+@media (max-width: 519px) { .toolkit__skills { grid-template-columns: 1fr; } }
 
 /* ── Freelance: natural aspect ratios, one height ─── */
 /* Bleeds past the content column to the screen edge, so cut-off items signal more.

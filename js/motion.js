@@ -14,7 +14,7 @@ const NAV_OFFSET = 88; // px: nav height + breathing room, where scroll targets 
 // on these units). Hero headline and fixed nav are left out.
 const REVEAL = [
   // index
-  '.section-title', '.section-sub', '.work__company-head', '.stats__item',
+  '.section-title', '.section-sub', '.work__company-head',
   // cards: each part moves on its own; the card frame stays put
   '.project-card .frame', '.project-card__meta', '.project-card__title', '.project-card__summary',
   '.project-card__cta',

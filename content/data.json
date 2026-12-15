@@ -125,26 +125,10 @@
       "Pen and paper"
     ],
     "skills": [
-      "Product design",
-      "Product management",
-      "User stories",
-      "Backlog management",
-      "Customer research",
-      "UX design",
-      "Interaction design",
-      "UI design",
-      "Information architecture",
-      "Prototyping",
-      "User research",
-      "Design systems",
-      "Accessibility",
-      "Data UX",
-      "Game design",
-      "Design leadership",
-      "Production planning",
-      "Branding",
-      "Illustration",
-      "Motion design"
+      { "group": "Product", "items": ["Product design", "Product management", "User stories", "Backlog management", "Production planning"] },
+      { "group": "Research", "items": ["Customer research", "User research", "Information architecture", "Accessibility", "Data UX"] },
+      { "group": "Interaction and UI", "items": ["UX design", "Interaction design", "UI design", "Prototyping", "Design systems", "Game design"] },
+      { "group": "Craft and leadership", "items": ["Design leadership", "Branding", "Illustration", "Motion design"] }
     ]
   },
   "freelance": {
