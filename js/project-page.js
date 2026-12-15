@@ -107,7 +107,7 @@ function render(p) {
       ${next ? `
       <a class="case__next" href="#/work/${next.id}" data-project="${next.id}">
         <div>
-          <p class="case__next-label">Next case study</p>
+          <p class="case__next-label">Next case study<span class="case__key" aria-hidden="true">→</span></p>
           <p class="section-title case__next-title"><span class="case__next-text">${next.title}</span></p>
         </div>
         ${frameMedia(next.cover, '(max-width: 640px) 100vw, 380px')}
