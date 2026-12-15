@@ -433,15 +433,6 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 @media (max-width: 700px) { .stats__list { grid-template-columns: 1fr 1fr; } .stats__item { padding: var(--space-sm); } }
 
 .section-head { margin-bottom: var(--space-xl); }
-@media (min-width: 900px) {
-  .section-head {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    column-gap: var(--space-xl);
-    align-items: end;
-  }
-  .section-head .section-sub { margin-top: 0; padding-bottom: 0.35em; justify-self: end; text-align: right; }
-}
 
 .section-title {
   font-size: var(--text-2xl);
@@ -451,15 +442,17 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 }
 
 .section-sub {
-  margin-top: var(--space-xs);
-  max-width: 60ch;
+  margin-top: var(--space-md);
+  max-width: 46ch;
+  font-size: var(--text-lg); /* same voice as the About text */
+  line-height: 1.5;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 /* Mobile: one 40px gap below every section title to whatever follows it. */
 @media (max-width: 899px) {
   .section-head { margin-bottom: var(--space-lg); }
-  .section-head .section-sub { margin-top: var(--space-lg); }
   /* the strip's 6px top padding (hover-lift room) would add to the gap */
   .freelance .section-head { margin-bottom: calc(var(--space-lg) - 6px); }
   .toolkit .toolkit__body { padding-top: var(--space-lg); }
@@ -758,6 +751,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .freelance__bar.is-dragging .freelance__thumb { background: var(--accent); }
 .freelance__bar.is-dragging .freelance__thumb { cursor: grabbing; }
 .freelance__item {
+  position: relative;
   flex: none;
   height: clamp(220px, 24vw, 320px);
   min-width: 120px;
@@ -767,6 +761,15 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   transition: transform var(--duration-base) var(--ease-out);
 }
 .freelance__item > img, .freelance__item > video { width: auto; height: 100%; }
+/* Hairline edge: white-backed artwork would otherwise melt into the white page */
+.freelance__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent);
+  pointer-events: none;
+}
 .freelance__item:hover { transform: translateY(-4px); }
 .freelance__item:focus-visible { outline-offset: 2px; }
 
