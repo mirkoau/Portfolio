@@ -148,9 +148,9 @@
   },
   "about": {
     "body": [
-      "I'm a product designer in Helsinki. For seven years I've made complex products with several kinds of users easy to use, across manufacturing SaaS, robotic logistics and AAA games.",
-      "I work across research, UX, UI and visual design, and I've done the product side too: client interviews, user stories and the backlog. I also animate and write front-end code, which helps me design things engineers can build.",
-      "I do my best work in-house, close to the product and the people building it. Outside work: playing and making video games, trading card games, museums, travel and cooking."
+      "I'm a product designer in Helsinki. For seven years I've made complex products easy to use across manufacturing SaaS, robotic logistics and AAA games.",
+      "I cover research, UX, UI and visual design, plus product work: client interviews, user stories and the backlog. I also animate and write front-end code, so what I design can be built. I work best in-house, close to the people building the product.",
+      "Outside work: playing and making video games, trading card games, museums, travel and cooking."
     ],
     "portrait": { "src": "assets/images/mirko_profile.webp", "alt": "Portrait of Mirko Aus" }
   }
