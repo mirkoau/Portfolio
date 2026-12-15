@@ -220,7 +220,7 @@ const introDone = () => root.classList.add('is-intro-done');
 
 // Sign-off: the full stop after "enjoy." hops when the pointer crosses it (or a finger taps it).
 // Wrapped after the intro, since split.revert() restores the original markup. Motion only.
-function armSignOff(title) {
+function armSignOff(title, drop = false) {
   if (reduceMotion.matches || title.querySelector('.hero__stop')) return;
   const lines = title.querySelectorAll('.hero__line');
   const walker = document.createTreeWalker(lines[lines.length - 1] ?? title, NodeFilter.SHOW_TEXT);
@@ -234,12 +234,32 @@ function armSignOff(title) {
   stop.textContent = '.';
   node.after(stop);
   const hop = () => {
-    if (stop.classList.contains('is-hop')) return;
+    if (stop.classList.contains('is-hop') || stop.classList.contains('is-dropping')) return;
     stop.classList.add('is-hop');
     stop.addEventListener('animationend', () => stop.classList.remove('is-hop'), { once: true });
   };
   stop.addEventListener('pointerenter', hop);
   stop.addEventListener('pointerdown', hop);
+  if (drop) dropStop(stop);
+}
+
+// Falls from the top of the screen, lands squashed, bounces three times, settles
+function dropStop(stop) {
+  const { gsap } = window;
+  if (!gsap) return;
+  const em = parseFloat(getComputedStyle(stop).fontSize);
+  const fall = stop.getBoundingClientRect().top + em; // starts above the viewport's top edge
+  stop.classList.add('is-dropping');
+  gsap.set(stop, { y: -fall, transformOrigin: '50% 85%' });
+  gsap.timeline({ onComplete: () => { gsap.set(stop, { clearProps: 'transform' }); stop.classList.remove('is-dropping'); } })
+    .to(stop, { y: 0, duration: 0.55, ease: 'power2.in' })
+    .to(stop, { scaleX: 1.3, scaleY: 0.68, duration: 0.06, ease: 'power1.out' })
+    .to(stop, { scaleX: 1, scaleY: 1, y: -em * 0.45, duration: 0.26, ease: 'power2.out' })
+    .to(stop, { y: 0, duration: 0.26, ease: 'power2.in' })
+    .to(stop, { scaleX: 1.14, scaleY: 0.84, duration: 0.05, ease: 'power1.out' })
+    .to(stop, { scaleX: 1, scaleY: 1, y: -em * 0.16, duration: 0.16, ease: 'power2.out' })
+    .to(stop, { y: 0, duration: 0.16, ease: 'power2.in' })
+    .to(stop, { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'elastic.out(1, 0.45)' });
 }
 
 async function revealHeadline(title) {
@@ -257,6 +277,9 @@ async function revealHeadline(title) {
   const plain = glyphLefts(title);
   const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'hero__word', charsClass: 'hero__char' });
   const { words, chars } = split;
+  // The full stop sits out the unscramble: it falls in last (dropStop), once the headline is whole
+  const dot = chars[chars.length - 1];
+  if (dot?.textContent === '.') dot.style.visibility = 'hidden';
   const em = parseFloat(getComputedStyle(title).fontSize);
   const lineH = words[0].getBoundingClientRect().height;
 
@@ -293,7 +316,7 @@ async function revealHeadline(title) {
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
-  const tl = gsap.timeline({ onComplete: () => { split.revert(); armSignOff(title); } });
+  const tl = gsap.timeline({ onComplete: () => { split.revert(); armSignOff(title, true); } });
   steps.forEach((st) => {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };
