@@ -14,7 +14,7 @@
   "sections": [
     {
       "stage": "Context",
-      "heading": "Evocon",
+      "heading": "Company and role",
       "body": [
         "Evocon's software tracks factory production so manufacturers waste less time and material. I was its in-house designer, for both product and brand."
       ]
@@ -56,7 +56,7 @@
       ],
       "media": [
         { "src": "assets/images/evocon-6-1920.webp", "alt": "Office dashboard with OEE, scrap, quantity and downtime charts", "caption": "Manager dashboard" },
-        { "src": "assets/images/evocon-5.webp", "alt": "Tablet overview of every station, color-coded by status", "caption": "Operator view, all shifts" }
+        { "src": "assets/images/evocon-5.webp", "alt": "Live overview of every station, color-coded by status", "caption": "Live overview, all stations" }
       ]
     },
     {
