@@ -218,11 +218,35 @@ function glyphLefts(title) {
 const root = document.documentElement;
 const introDone = () => root.classList.add('is-intro-done');
 
+// Sign-off: the full stop after "enjoy." hops when the pointer crosses it (or a finger taps it).
+// Wrapped after the intro, since split.revert() restores the original markup. Motion only.
+function armSignOff(title) {
+  if (reduceMotion.matches || title.querySelector('.hero__stop')) return;
+  const lines = title.querySelectorAll('.hero__line');
+  const walker = document.createTreeWalker(lines[lines.length - 1] ?? title, NodeFilter.SHOW_TEXT);
+  let node = null;
+  while (walker.nextNode()) node = walker.currentNode;
+  if (!node || !node.textContent.endsWith('.')) return;
+  // Word joiner keeps the (inline-block) stop from wrapping onto its own line
+  node.textContent = node.textContent.slice(0, -1) + '\u2060';
+  const stop = document.createElement('span');
+  stop.className = 'hero__stop';
+  stop.textContent = '.';
+  node.after(stop);
+  const hop = () => {
+    if (stop.classList.contains('is-hop')) return;
+    stop.classList.add('is-hop');
+    stop.addEventListener('animationend', () => stop.classList.remove('is-hop'), { once: true });
+  };
+  stop.addEventListener('pointerenter', hop);
+  stop.addEventListener('pointerdown', hop);
+}
+
 async function revealHeadline(title) {
   const { gsap, SplitText } = window;
-  if (reduceMotion.matches || !gsap || !SplitText) return title.classList.add('is-ready'), introDone();
+  if (reduceMotion.matches || !gsap || !SplitText) return title.classList.add('is-ready'), introDone(), armSignOff(title);
   // JS arrived after the CSS fallback already showed the headline: leave it at rest
-  if (getComputedStyle(title).opacity !== '0') return title.classList.add('is-ready'), introDone();
+  if (getComputedStyle(title).opacity !== '0') return title.classList.add('is-ready'), introDone(), armSignOff(title);
   // Take over from the CSS fallback: stay hidden until the headline font is in, however long
   title.classList.add('is-waiting');
   gsap.registerPlugin(SplitText);
@@ -269,7 +293,7 @@ async function revealHeadline(title) {
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
-  const tl = gsap.timeline({ onComplete: () => split.revert() });
+  const tl = gsap.timeline({ onComplete: () => { split.revert(); armSignOff(title); } });
   steps.forEach((st) => {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };

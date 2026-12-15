@@ -497,6 +497,20 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .is-intro-done .hero__sub { opacity: 1; animation: none; transition: opacity 400ms var(--ease-editorial); }
 }
 
+/* Sign-off (hero.js armSignOff): the full stop after "enjoy." hops once per pointer visit.
+   Padding grows the hit area; the negative margin cancels it so layout is untouched */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__stop { display: inline-block; padding: 0.25em 0.3em; margin: -0.25em -0.3em; transform-origin: 50% 80%; }
+  .hero__stop.is-hop { animation: stop-hop 0.7s var(--ease-out); }
+}
+@keyframes stop-hop {
+  0%   { transform: none; }
+  30%  { transform: translateY(-0.22em) scale(0.92, 1.12); }
+  55%  { transform: translateY(0) scale(1.14, 0.82); }
+  78%  { transform: translateY(-0.05em) scale(0.97, 1.04); }
+  100% { transform: none; }
+}
+
 /* Mesh gradient canvas (hero.js): lighten-blended, so colour shows only on the dark letters */
 .hero__mesh {
   position: absolute;
