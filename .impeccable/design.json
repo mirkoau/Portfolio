@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T18:30:36Z",
+  "title": "Design System: Mirko Aus Portfolio v2",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "purpose": "Page and every surface.",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "ink-graphite": {
+        "role": "neutral",
+        "displayName": "Ink Graphite",
+        "canonical": "#16181d",
+        "purpose": "Headlines, hover borders, footer card.",
+        "tonalRamp": [
+          "#232529",
+          "#3a3f4d",
+          "#535b6e",
+          "#6c768f",
+          "#8d95a9",
+          "#aeb4c2",
+          "#cfd3db",
+          "#f1f2f3"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#4a505c",
+        "purpose": "Body copy and summaries.",
+        "tonalRamp": [
+          "#242529",
+          "#3c414b",
+          "#565d6b",
+          "#70798b",
+          "#9097a6",
+          "#b0b5c0",
+          "#d1d4da",
+          "#f1f2f3"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#6b7180",
+        "purpose": "Metadata, labels, captions.",
+        "tonalRamp": [
+          "#242528",
+          "#3d4149",
+          "#585d69",
+          "#727989",
+          "#9297a4",
+          "#b2b5be",
+          "#d1d4d9",
+          "#f2f2f3"
+        ]
+      },
+      "pewter": {
+        "role": "neutral",
+        "displayName": "Pewter",
+        "canonical": "#8b919c",
+        "purpose": "Faintest tone, large type only.",
+        "tonalRamp": [
+          "#252628",
+          "#3e4249",
+          "#595e68",
+          "#747b88",
+          "#9398a3",
+          "#b2b6be",
+          "#d2d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe2e7",
+        "purpose": "Frames, dividers, scrollbar track.",
+        "tonalRamp": [
+          "#232529",
+          "#3a414d",
+          "#535d6e",
+          "#6c7990",
+          "#8d97a9",
+          "#aeb5c2",
+          "#cfd4db",
+          "#f1f2f3"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#c9cdd5",
+        "purpose": "Ghost button borders.",
+        "tonalRamp": [
+          "#242529",
+          "#3b414c",
+          "#545d6d",
+          "#6e788d",
+          "#8e97a7",
+          "#afb5c1",
+          "#d0d3da",
+          "#f1f2f3"
+        ]
+      },
+      "ember": {
+        "role": "accent",
+        "displayName": "Ember",
+        "canonical": "#e2452b",
+        "purpose": "The one accent: fills, rules, large text, focus.",
+        "tonalRamp": [
+          "#361b16",
+          "#771f10",
+          "#aa2c17",
+          "#dd391e",
+          "#e7644f",
+          "#ee9182",
+          "#f5beb5",
+          "#f8eeed"
+        ]
+      },
+      "ember-ink": {
+        "role": "accent",
+        "displayName": "Ember Ink",
+        "canonical": "#b8321c",
+        "purpose": "Accent at small text sizes (AA).",
+        "tonalRamp": [
+          "#361b17",
+          "#752012",
+          "#a82e19",
+          "#da3b21",
+          "#e56651",
+          "#ec9284",
+          "#f4bfb6",
+          "#f7efed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero statement only; line two spans the measure."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and case headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, tools list, results."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "About text, intros, summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text under 75 characters."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta rows and captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lightbox-lift",
+        "value": "0 30px 80px -30px rgba(22,24,29,0.35)",
+        "purpose": "Enlarged lightbox image over its veil; the only shadow in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default entrance and settle."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Press release on text buttons."
+      },
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.45, 0, 0.15, 1)",
+        "purpose": "Page fade-in after the hero statement; unhurried start, long quiet settle."
+      },
+      {
+        "name": "duration-fast",
+        "value": "160ms",
+        "purpose": "Hover colour and border changes."
+      },
+      {
+        "name": "duration-base",
+        "value": "280ms",
+        "purpose": "Card and nav transitions."
+      },
+      {
+        "name": "duration-slow",
+        "value": "600ms",
+        "purpose": "Image zoom on card hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "560px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1023px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Quiet text link in the nav; darkens on hover, dims to 60%.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link\">Work</a><a class=\"ds-nav__link ds-nav__link--on\">About</a><a class=\"ds-nav__cta\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;font:400 17px/1.6 Geist,system-ui,sans-serif}.ds-nav a{text-decoration:none;color:#4a505c;transition:color .2s ease}.ds-nav__link--on{color:#16181d}.ds-nav a:hover,.ds-nav a:focus-visible{color:color-mix(in oklab,currentColor 60%,transparent)}.ds-nav__cta{margin-left:16px;color:#16181d;font-weight:500}.ds-nav a:focus-visible{outline:2px solid #e2452b;outline-offset:3px}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Hairline frame with image left and compact text panel right.",
+      "html": "<a class=\"ds-card\"><div class=\"ds-card__img\"></div><div class=\"ds-card__text\"><p class=\"ds-card__meta\">Lead UI/UX Designer, 2023–2026</p><h4 class=\"ds-card__title\">FBC: Firebreak</h4><p class=\"ds-card__sum\">Led the UI from preproduction to post-launch.</p><span class=\"ds-card__cta\"><span class=\"ds-card__label\">Read case study</span> <svg width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 9h10M10 5l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div></a>",
+      "css": ".ds-card{display:grid;grid-template-columns:7fr 5fr;max-width:640px;background:#fff;border:1px solid #dfe2e7;text-decoration:none;color:#4a505c;font:400 17px/1.6 Geist,system-ui,sans-serif;transition:border-color .28s ease,background-color .28s ease}.ds-card:hover,.ds-card:focus-visible{border-color:#16181d;background:#f3f3f4}.ds-card__img{min-height:200px;background:linear-gradient(135deg,#c9cdd5,#dfe2e7)}.ds-card__text{display:flex;flex-direction:column;padding:24px 40px 24px 24px;border-left:1px solid #dfe2e7}.ds-card__meta{margin-bottom:8px}.ds-card__title{font:500 28px/1.1 Serif,Geist,serif;letter-spacing:-.025em;color:#16181d}.ds-card__sum{margin-top:16px}.ds-card__cta{display:inline-flex;gap:6px;align-items:center;margin-top:auto;padding-top:24px;font-weight:500;color:#16181d}.ds-card__label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}"
+    },
+    {
+      "name": "Stat Cell",
+      "kind": "custom",
+      "refersTo": "stat-cell",
+      "description": "One of four cells in the hairline at-a-glance grid.",
+      "html": "<dl class=\"ds-stats\"><div class=\"ds-stat\"><dd>7</dd><dt>Years in product design</dt></div><div class=\"ds-stat\"><dd>3</dd><dt>Design awards</dt></div></dl>",
+      "css": ".ds-stats{display:grid;grid-template-columns:1fr 1fr;margin:0;font:400 17px/1.6 Geist,system-ui,sans-serif}.ds-stat{display:flex;align-items:baseline;gap:8px;padding:16px 24px;border:1px solid #dfe2e7;margin:0 -1px -1px 0}.ds-stat dd{margin:0;font-weight:500;color:#16181d;font-variant-numeric:tabular-nums}.ds-stat dt{color:#6b7180}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline button used in the lightbox; square, darkens border on hover, presses to 0.97.",
+      "html": "<button class=\"ds-btn\">Close</button>",
+      "css": ".ds-btn{height:40px;padding:0 18px;font:500 14px Geist,system-ui,sans-serif;color:#16181d;background:#fff;border:1px solid #c9cdd5;border-radius:0;cursor:pointer;transition:border-color .16s ease,transform .16s cubic-bezier(.22,1,.36,1)}.ds-btn:hover{border-color:#16181d}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #e2452b;outline-offset:3px}"
+    },
+    {
+      "name": "Inspect Row",
+      "kind": "custom",
+      "refersTo": "inspect-row",
+      "description": "Case study metadata as label and value between hairlines.",
+      "html": "<dl class=\"ds-inspect\"><div><dt>Role</dt><dd>UI/UX and Visual Designer, in-house</dd></div><div><dt>Timeline</dt><dd>2019–2020</dd></div></dl>",
+      "css": ".ds-inspect{font:400 14px Geist,system-ui,sans-serif;margin:0}.ds-inspect>div{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid #dfe2e7}.ds-inspect>div:first-child{border-top:1px solid #16181d}.ds-inspect dt{color:#6b7180}.ds-inspect dd{margin:0;font-weight:500;line-height:1.45;color:#16181d}"
+    },
+    {
+      "name": "Footer Email",
+      "kind": "custom",
+      "refersTo": "footer-card",
+      "description": "The email address is the copy button on the black closing card.",
+      "html": "<div class=\"ds-foot\"><p class=\"ds-foot__pitch\">Hiring a product designer?<br>Let's talk.</p><button class=\"ds-foot__email\">mirko.aus@proton.me</button></div>",
+      "css": ".ds-foot{background:#16181d;color:#fff;padding:64px;font:400 17px/1.6 Geist,system-ui,sans-serif}.ds-foot__pitch{font-size:26px;line-height:1.3;color:#a9afba;max-width:24ch}.ds-foot__email{display:block;margin-top:40px;font:500 44px/1.05 Serif,Geist,serif;letter-spacing:-.045em;color:#fff;background:none;border:0;cursor:pointer;transition:color .2s ease}.ds-foot__email:hover{color:color-mix(in oklab,#fff 60%,transparent)}"
+    },
+    {
+      "name": "Figure Caption",
+      "kind": "custom",
+      "description": "Numbered figure with an italic caption.",
+      "html": "<figure class=\"ds-fig\"><div class=\"ds-fig__img\"></div><figcaption><span class=\"ds-fig__n\">Fig. 1</span> Improvement tracking</figcaption></figure>",
+      "css": ".ds-fig{margin:0;font:400 14px Geist,system-ui,sans-serif}.ds-fig__img{height:140px;background:linear-gradient(135deg,#c9cdd5,#dfe2e7)}.ds-fig figcaption{display:flex;gap:16px;margin-top:8px;font-style:italic;color:#4a505c}.ds-fig__n{font-style:normal;color:#6b7180;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Confident Folio",
+    "overview": "A senior product designer who is sure of the work and does not need to decorate it. The page is one white sheet; the projects, figures and a few large words carry everything. Nothing is there to impress on its own: type is big because it is clear, motion happens once because once is enough, and the single warm accent is spent where a reader needs to look.\n\nIt reads as editorial and product-minded, not as software marketing. The serif speaks in headlines, pull quotes, card titles and the email address; Geist does the working. Figures are numbered like a spec, captions are italic, and metadata sits in an inspect-style table beside the title.\n\nIt explicitly rejects the SaaS-landing look (pills, gradient washes, glass, floating shadows), the portfolio-template look (rotating hero imagery, dot grids, bounding-box overlays), and anything that performs cleverness at the cost of the work.",
+    "keyCharacteristics": [
+      "One white sheet, one centred column, no boxed backgrounds",
+      "Square corners, hairline frames, no shadows",
+      "Big serif headlines paired with a plain grotesque body",
+      "Ember as the only chroma; no blue",
+      "One hero moment, then restraint"
+    ],
+    "rules": [
+      {
+        "name": "The One Ember Rule",
+        "body": "Ember is the only chroma on the page and appears on a few things only. Never add a second accent, never blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Large-Only Pewter Rule",
+        "body": "The faintest grey (#8b919c) is 3:1 and belongs to large type only. Small text uses Fog or darker.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "The serif speaks (headlines, pull quotes, card titles, results, tools, the email). Geist works (body, UI, labels). Never swap them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Line Rule",
+        "body": "Headings use `text-wrap: balance`, prose uses `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Rule",
+        "body": "No card, button or panel casts a shadow. If something needs lifting, use a hairline or a tint.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Rule",
+        "body": "No pills, no rounded cards. Round shapes are reserved for the compare handle.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep one white sheet, 1280px maximum, 40px gutter.",
+      "**Do** set headlines in the serif and everything else in Geist.",
+      "**Do** use ember for fills, rules, large text and focus only; use Ember Ink (#b8321c) for small accent text.",
+      "**Do** use 1px hairlines (#dfe2e7) for frames and let hover darken them to graphite.",
+      "**Do** number figures (\"Fig. 1\") and caption them in italic.",
+      "**Do** keep motion to one hero moment plus scroll-linked reveals, all off under `prefers-reduced-motion`.",
+      "**Do** keep scroll reveals off below 900px."
+    ],
+    "donts": [
+      "**Don't** add shadows, pills, rounded cards, glass or gradient washes.",
+      "**Don't** introduce blue or a second accent.",
+      "**Don't** reintroduce the removed ideas: Figma bounding box, dot grid, game input prompts, rotating hero images, per-letter animation, the byline index block, the dateline, the Approach section, footnote markers, the Work year timeline.",
+      "**Don't** add a table of contents to case studies.",
+      "**Don't** use generic stage names such as \"Approach\"; name stages for their contents.",
+      "**Don't** set body text in the serif or headlines in Geist."
+    ]
+  }
+}
