@@ -21,6 +21,10 @@
   font-family: var(--font-display);
 }
 
+/* Line breaks: headings balance, prose avoids lone last words (both progressive) */
+:is(h1, h2, h3, .case__pull) { text-wrap: balance; }
+:is(p, li, dd, figcaption) { text-wrap: pretty; }
+
 /* Headline serif (licensed). Static 400 + 500 instances of serif-variable.woff (the source,
    not loaded), Latin subset, WOFF2: only these two weights are used. 400 is preloaded (hero) */
 @font-face {

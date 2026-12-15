@@ -36,7 +36,7 @@
 
 /* Same as the index company head (.work__company-name / -meta) */
 .case__company { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-md); font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
-.case__company-period { color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.case__company-period { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .case__title {
   margin-top: var(--space-xs);
   font-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
@@ -85,7 +85,7 @@
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
-.case__text { max-width: 700px; }
+.case__text { max-width: 50ch; } /* about 72 characters of Geist at body size; was 700px, about 88 */
 .case__text p { margin-top: var(--space-sm); color: var(--ink-2); }
 
 .case__pull {
@@ -201,7 +201,7 @@
   position: absolute;
   top: var(--space-sm);
   padding: 3px 10px;
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   border-radius: var(--radius-tag);
   background: var(--tag-bg);
   pointer-events: none;
