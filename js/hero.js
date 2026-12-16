@@ -216,7 +216,14 @@ function glyphLefts(title) {
 
 // Rest of the page (sections, footer) is held hidden until the headline lands
 const root = document.documentElement;
-const introDone = () => root.classList.add('is-booted', 'is-intro-done'); // is-booted: fonts in, nav + headline start together
+// is-booted: fonts in, the load fades start. is-settled: they have all played (longest: 1s delay + 400ms),
+// so the CSS drops the animations and returning to the index view can't replay them
+const boot = () => {
+  if (root.classList.contains('is-booted')) return;
+  root.classList.add('is-booted');
+  setTimeout(() => root.classList.add('is-settled'), 1600);
+};
+const introDone = () => { boot(); root.classList.add('is-intro-done'); };
 
 // Sign-off: the full stop after "enjoy." hops when the pointer crosses it (or a finger taps it).
 // Wrapped after the intro, since split.revert() restores the original markup. Motion only.
@@ -317,7 +324,7 @@ async function revealHeadline(title) {
 
   steps.forEach((st) => gsap.set(st.letters, { x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0 }));
   title.classList.add('is-ready');
-  root.classList.add('is-booted'); // nav fades in as the first pieces start moving
+  boot(); // nav, sub line and stats fade in on their delay as the first pieces start moving
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)
