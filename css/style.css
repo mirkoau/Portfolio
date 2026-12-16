@@ -491,7 +491,8 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 @media (prefers-reduced-motion: no-preference) {
   .hero__sub { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro .hero__sub { animation: none; }
-  .is-booted .hero__sub { opacity: 1; animation: var(--boot-fade); } /* with the nav */
+  .is-booted .hero__sub { opacity: 1; animation: none; } /* with the nav */
+  .is-booted:not(.is-settled) .hero__sub { animation: var(--boot-fade); }
 }
 
 /* Sign-off (hero.js armSignOff): the full stop after "enjoy." hops once per pointer visit.
@@ -533,16 +534,20 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
      starts moving. Same 3s fallback if JS never runs */
   .nav, .stats { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro .stats { animation: none; pointer-events: none; }
-  .is-booted .nav { opacity: 1; animation: var(--boot-fade); }
-  .is-booted .stats { opacity: 1; pointer-events: auto; animation: var(--boot-fade); }
+  .is-booted :is(.nav, .stats) { opacity: 1; animation: none; }
+  .is-booted .stats { pointer-events: auto; }
+  /* The fade plays once per page load: after .is-settled (hero.js) nothing replays when the index
+     view is shown again (display none to block restarts CSS animations) */
+  .is-booted:not(.is-settled) :is(.nav, .stats) { animation: var(--boot-fade); }
   /* nav, sub line and stats strip arrive together; the rest follows at 1s */
 
   /* Work, tools, freelance, about and footer fade in 1s after boot, while the headline is still
      settling. Same 3s fallback if JS never runs */
   :is(#index-view > :not(.hero, .stats), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro :is(#index-view > :not(.hero, .stats), .footer) { animation: none; pointer-events: none; }
-  .is-booted :is(#index-view > :not(.hero, .stats), .footer) {
-    opacity: 1; pointer-events: auto; animation: fade-in-boot 400ms var(--ease-editorial) 1s backwards;
+  .is-booted :is(#index-view > :not(.hero, .stats), .footer) { opacity: 1; pointer-events: auto; animation: none; }
+  .is-booted:not(.is-settled) :is(#index-view > :not(.hero, .stats), .footer) {
+    animation: fade-in-boot 400ms var(--ease-editorial) 1s backwards;
   }
 }
 
