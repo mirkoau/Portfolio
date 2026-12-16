@@ -698,7 +698,6 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   grid-template-columns: 4fr 9fr;
   column-gap: var(--space-lg);
   align-items: start;
-  padding-bottom: var(--space-2xl);
 }
 .toolkit__body { grid-column: 2; }
 .toolkit__tools {
@@ -730,7 +729,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .toolkit__group-list { margin-top: var(--space-xs); list-style: none; color: var(--ink-2); line-height: 1.6; }
 
 @media (max-width: 900px) {
-  .toolkit { grid-template-columns: 1fr; padding-bottom: 0; }
+  .toolkit { grid-template-columns: 1fr; }
   .toolkit__body { grid-column: auto; padding-top: var(--space-xl); }
   .toolkit__skills { margin-top: var(--space-lg); }
 }
