@@ -535,14 +535,14 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .is-intro .stats { animation: none; pointer-events: none; }
   .is-booted .nav { opacity: 1; animation: var(--boot-fade); }
   .is-booted .stats { opacity: 1; pointer-events: auto; animation: var(--boot-fade); }
-  /* nav, sub line and stats strip arrive together; the rest waits for the headline to land */
+  /* nav, sub line and stats strip arrive together; the rest follows at 1s */
 
-  /* Rest of the page waits for the headline to land
-     (hero.js: .is-intro → .is-intro-done), then fades in. Same 3s fallback if JS never runs */
+  /* Work, tools, freelance, about and footer fade in 1s after boot, while the headline is still
+     settling. Same 3s fallback if JS never runs */
   :is(#index-view > :not(.hero, .stats), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro :is(#index-view > :not(.hero, .stats), .footer) { animation: none; pointer-events: none; }
-  .is-intro-done :is(#index-view > :not(.hero, .stats), .footer) {
-    opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial);
+  .is-booted :is(#index-view > :not(.hero, .stats), .footer) {
+    opacity: 1; pointer-events: auto; animation: fade-in-boot 400ms var(--ease-editorial) 1s backwards;
   }
 }
 
