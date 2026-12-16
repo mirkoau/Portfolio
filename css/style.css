@@ -547,9 +547,9 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-/* Nav, hero sub line and stats: fade in 640ms after boot. Fill is 'backwards' only, so the nav's
+/* Nav, hero sub line and stats: fade in 720ms after boot. Fill is 'backwards' only, so the nav's
    own opacity rules (lightbox open) still win once it has run */
-:root { --boot-fade: fade-in-boot 400ms var(--ease-editorial) 640ms backwards; }
+:root { --boot-fade: fade-in-boot 400ms var(--ease-editorial) 720ms backwards; }
 @keyframes fade-in-boot { from { opacity: 0; } to { opacity: 1; } }
 
 /* Lazy images (content.js img()): hidden until loaded, then fade in rather than pop.
