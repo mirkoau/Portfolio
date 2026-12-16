@@ -491,7 +491,7 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 @media (prefers-reduced-motion: no-preference) {
   .hero__sub { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro .hero__sub { animation: none; }
-  .is-booted .hero__sub { opacity: 1; animation: none; transition: opacity 400ms var(--ease-editorial); } /* with the nav */
+  .is-booted .hero__sub { opacity: 1; animation: var(--boot-fade); } /* with the nav */
 }
 
 /* Sign-off (hero.js armSignOff): the full stop after "enjoy." hops once per pointer visit.
@@ -533,11 +533,8 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
      starts moving. Same 3s fallback if JS never runs */
   .nav, .stats { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro .stats { animation: none; pointer-events: none; }
-  .is-booted .nav {
-    opacity: 1; animation: none;
-    transition: opacity 400ms var(--ease-editorial), border-color var(--duration-base) ease, color var(--duration-base) ease;
-  }
-  .is-booted .stats { opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial); }
+  .is-booted .nav { opacity: 1; animation: var(--boot-fade); }
+  .is-booted .stats { opacity: 1; pointer-events: auto; animation: var(--boot-fade); }
   /* nav, sub line and stats strip arrive together; the rest waits for the headline to land */
 
   /* Rest of the page waits for the headline to land
@@ -550,6 +547,10 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* Nav, hero sub line and stats: fade in 560ms after boot. Fill is 'backwards' only, so the nav's
+   own opacity rules (lightbox open) still win once it has run */
+:root { --boot-fade: fade-in-boot 400ms var(--ease-editorial) 560ms backwards; }
+@keyframes fade-in-boot { from { opacity: 0; } to { opacity: 1; } }
 
 /* Lazy images (content.js img()): hidden until loaded, then fade in rather than pop.
    An animation, not a transition, so it doesn't clobber the hover-zoom transitions */
