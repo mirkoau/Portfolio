@@ -216,7 +216,7 @@ function glyphLefts(title) {
 
 // Rest of the page (sections, footer) is held hidden until the headline lands
 const root = document.documentElement;
-const introDone = () => root.classList.add('is-intro-done');
+const introDone = () => root.classList.add('is-booted', 'is-intro-done'); // is-booted: fonts in, nav + headline start together
 
 // Sign-off: the full stop after "enjoy." hops when the pointer crosses it (or a finger taps it).
 // Wrapped after the intro, since split.revert() restores the original markup. Motion only.
@@ -271,8 +271,12 @@ async function revealHeadline(title) {
   title.classList.add('is-waiting');
   gsap.registerPlugin(SplitText);
   // Quoted: unquoted Serif is the generic family and would resolve instantly
-  // Only the 400 the headline uses: fonts.ready would also wait on the 500 (section titles)
-  await document.fonts.load('400 1em "Serif"', title.textContent).catch(() => {});
+  // Only the 400 the headline uses: fonts.ready would also wait on the 500 (section titles).
+  // Geist too: the nav shows with the headline, so neither may swap fonts on screen
+  await Promise.all([
+    document.fonts.load('400 1em "Serif"', title.textContent),
+    document.fonts.load('400 1em Geist'),
+  ]).catch(() => {});
 
   const plain = glyphLefts(title);
   const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'hero__word', charsClass: 'hero__char' });
@@ -313,6 +317,7 @@ async function revealHeadline(title) {
 
   steps.forEach((st) => gsap.set(st.letters, { x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0 }));
   title.classList.add('is-ready');
+  root.classList.add('is-booted'); // nav fades in as the first pieces start moving
   if (MESH) startMesh(title.closest('.hero'), title);
 
   // Step 1 resolves one axis (decisive), step 2 the other (soft landing)

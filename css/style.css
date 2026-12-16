@@ -529,7 +529,15 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .hero__title.is-waiting { animation: none; }
   .hero__title.is-ready { opacity: 1; animation: none; }
 
-  /* Nav shows at once. Rest of the page waits for the headline to land
+  /* Blank paper until fonts are in (hero.js: .is-booted), then the nav fades in as the headline
+     starts moving. Same 3s fallback if JS never runs */
+  .nav { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-booted .nav {
+    opacity: 1; animation: none;
+    transition: opacity 400ms var(--ease-editorial), border-color var(--duration-base) ease, color var(--duration-base) ease;
+  }
+
+  /* Rest of the page waits for the headline to land
      (hero.js: .is-intro → .is-intro-done), then fades in. Same 3s fallback if JS never runs */
   :is(#index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro :is(#index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
