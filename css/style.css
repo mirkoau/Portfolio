@@ -662,6 +662,15 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 @media (max-width: 900px) {
   .project-card--wip .project-card__text { border-left: 0; border-top: 1px dashed var(--line-strong); }
 }
+/* Phone: tighter card text panel and work rhythm (tablet keeps the roomier values above) */
+@media (max-width: 560px) {
+  .work__company { padding-bottom: var(--space-lg); }
+  .work__company-head { margin-bottom: var(--space-md); }
+  .work__projects { gap: var(--space-sm); }
+  .project-card__text { padding: var(--space-sm); }
+  .project-card__text .project-card__cta { padding-top: var(--space-sm); }
+  .project-card__summary { margin-top: var(--space-xs); }
+}
 
 
 /* ── Tools and skills: no rules, just air. Title left; tools set big in the serif from the
