@@ -114,8 +114,8 @@
   --duration-slow: 600ms;
 }
 
-@media (max-width: 900px) { :root { --gutter: 24px; --space-2xl: 88px; } }
-@media (max-width: 560px) { :root { --gutter: 20px; --space-2xl: 72px; } }
+@media (max-width: 900px) { :root { --gutter: 24px; --space-2xl: 88px; --space-3xl: 120px; } }
+@media (max-width: 560px) { :root { --gutter: 20px; --space-2xl: 72px; --space-3xl: 96px; } }
 
 /* Dark: graphite paper, same ink family inverted; footer stays the darkest well */
 @media (prefers-color-scheme: dark) {
@@ -547,6 +547,7 @@ img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
 
 /* ── Work: company groups ──────────────────────────── */
 .work__company { padding-bottom: var(--space-xl); }
+.work__company:last-child { padding-bottom: 0; } /* the next section's own top air is the only gap */
 .work__company-head {
   padding-top: var(--space-md);
   border-top: 1px solid var(--ink); /* the company rule moves with its head */

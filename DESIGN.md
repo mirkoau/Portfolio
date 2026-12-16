@@ -166,7 +166,7 @@ The serif gives the page its confidence; Geist keeps instructions and metadata o
 
 ## Layout
 
-One centred sheet at 1280px maximum with a 40px gutter (24px under 900px, 20px under 560px), on a white page. Sections are separated by generous vertical air (clamp 140–240px) instead of rules. Spacing is an 8px scale: 8, 16, 24, 40, 64, 120.
+One centred sheet at 1280px maximum with a 40px gutter (24px under 900px, 20px under 560px), on a white page. Sections are separated by generous vertical air (clamp 140–240px; 120px under 900px, 96px under 560px) instead of rules; the last company group adds none of its own, so that air is the only gap before the next section. Spacing is an 8px scale: 8, 16, 24, 40, 64, 120.
 
 Section heads put the title on top and the intro beneath it, left-aligned. Case studies use a 3fr / 9fr body grid with content in the right column and the left column empty. A project card is a 7fr image and a 5fr text panel. Breakpoints sit at 640, 700, 800, 900 and 1023px; the hero and cards go single-column at 900px.
 
