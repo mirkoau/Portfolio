@@ -114,8 +114,8 @@
   --duration-slow: 600ms;
 }
 
-@media (max-width: 900px) { :root { --gutter: 24px; --space-2xl: 88px; --space-3xl: 120px; } }
-@media (max-width: 560px) { :root { --gutter: 20px; --space-2xl: 72px; --space-3xl: 96px; } }
+@media (max-width: 900px) { :root { --gutter: 24px; --space-2xl: 88px; } }
+@media (max-width: 560px) { :root { --gutter: 20px; --space-2xl: 72px; } }
 
 /* Dark: graphite paper, same ink family inverted; footer stays the darkest well */
 @media (prefers-color-scheme: dark) {
