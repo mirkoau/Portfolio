@@ -94,7 +94,7 @@
   --space-lg: 40px;
   --space-xl: 64px;
   --space-2xl: 120px;
-  --space-3xl: clamp(140px, 15vw, 240px); /* between index sections */
+  --space-3xl: clamp(96px, 11vw, 160px); /* between index sections */
 
   /* Layout */
   --max: 1280px;
