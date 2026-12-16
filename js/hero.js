@@ -311,7 +311,7 @@ async function revealHeadline(title) {
     return { ...step, letters, x, y };
   }).filter(Boolean);
 
-  steps.forEach((st) => gsap.set(st.letters, { x: (k, c) => rest.get(c) + st.x, y: st.y }));
+  steps.forEach((st) => gsap.set(st.letters, { x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0 }));
   title.classList.add('is-ready');
   if (MESH) startMesh(title.closest('.hero'), title);
 
@@ -321,7 +321,8 @@ async function revealHeadline(title) {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };
     const axis2 = st.first === 'x' ? { y: 0 } : { x: home.x };
-    tl.to(st.letters, { ...axis1, duration: st.d1, ease: 'power3.out' }, st.at)
+    tl.to(st.letters, { opacity: 1, duration: 0.25, ease: 'power1.out' }, st.at) // short fade as the move starts
+      .to(st.letters, { ...axis1, duration: st.d1, ease: 'power3.out' }, st.at)
       .to(st.letters, { ...axis2, duration: st.d2, ease: 'power3.inOut' }, st.at + st.d1 + st.gap);
   });
   // Page fades in 400ms before the headline lands, overlapping its settle
