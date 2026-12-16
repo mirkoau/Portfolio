@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T18:30:36Z",
+  "generatedAt": "2026-12-16T12:00:00Z",
   "title": "Design System: Mirko Aus Portfolio v2",
   "extensions": {
     "colorMeta": {
@@ -246,9 +246,9 @@
       "name": "Project Card",
       "kind": "card",
       "refersTo": "project-card",
-      "description": "Hairline frame with image left and compact text panel right.",
+      "description": "Hairline frame with image left and compact text panel right; stacks under 900px, tighter padding under 560px.",
       "html": "<a class=\"ds-card\"><div class=\"ds-card__img\"></div><div class=\"ds-card__text\"><p class=\"ds-card__meta\">Lead UI/UX Designer, 2023–2026</p><h4 class=\"ds-card__title\">FBC: Firebreak</h4><p class=\"ds-card__sum\">Led the UI from preproduction to post-launch.</p><span class=\"ds-card__cta\"><span class=\"ds-card__label\">Read case study</span> <svg width=\"16\" height=\"16\" viewBox=\"0 0 18 18\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 9h10M10 5l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div></a>",
-      "css": ".ds-card{display:grid;grid-template-columns:7fr 5fr;max-width:640px;background:#fff;border:1px solid #dfe2e7;text-decoration:none;color:#4a505c;font:400 17px/1.6 Geist,system-ui,sans-serif;transition:border-color .28s ease,background-color .28s ease}.ds-card:hover,.ds-card:focus-visible{border-color:#16181d;background:#f3f3f4}.ds-card__img{min-height:200px;background:linear-gradient(135deg,#c9cdd5,#dfe2e7)}.ds-card__text{display:flex;flex-direction:column;padding:24px 40px 24px 24px;border-left:1px solid #dfe2e7}.ds-card__meta{margin-bottom:8px}.ds-card__title{font:500 28px/1.1 Serif,Geist,serif;letter-spacing:-.025em;color:#16181d}.ds-card__sum{margin-top:16px}.ds-card__cta{display:inline-flex;gap:6px;align-items:center;margin-top:auto;padding-top:24px;font-weight:500;color:#16181d}.ds-card__label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}"
+      "css": ".ds-card{display:grid;grid-template-columns:7fr 5fr;max-width:640px;background:#fff;border:1px solid #dfe2e7;text-decoration:none;color:#4a505c;font:400 17px/1.6 Geist,system-ui,sans-serif;transition:border-color .28s ease,background-color .28s ease}.ds-card:hover,.ds-card:focus-visible{border-color:#16181d;background:#f3f3f4}.ds-card__img{min-height:200px;background:linear-gradient(135deg,#c9cdd5,#dfe2e7)}.ds-card__text{display:flex;flex-direction:column;padding:24px 40px 24px 24px;border-left:1px solid #dfe2e7}.ds-card__meta{margin-bottom:8px}.ds-card__title{font:500 28px/1.1 Serif,Geist,serif;letter-spacing:-.025em;color:#16181d}.ds-card__sum{margin-top:16px}.ds-card__cta{display:inline-flex;gap:6px;align-items:center;margin-top:auto;padding-top:24px;font-weight:500;color:#16181d}.ds-card__label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}@media(max-width:560px){.ds-card{grid-template-columns:1fr}.ds-card__text{padding:16px;border-left:0;border-top:1px solid #dfe2e7}.ds-card__sum{margin-top:8px}.ds-card__cta{padding-top:16px}}"
     },
     {
       "name": "Stat Cell",

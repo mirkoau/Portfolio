@@ -170,7 +170,7 @@ One centred sheet at 1280px maximum with a 40px gutter (24px under 900px, 20px u
 
 Section heads put the title on top and the intro beneath it, left-aligned. Case studies use a 3fr / 9fr body grid with content in the right column and the left column empty. A project card is a 7fr image and a 5fr text panel. Breakpoints sit at 640, 700, 800, 900 and 1023px; the hero and cards go single-column at 900px.
 
-On phones there are no scroll reveals: content is simply there.
+On phones there are no scroll reveals: content is simply there. Under 560px the work list tightens: cards sit 16px apart (24px from 561px up), a company head sits 24px above its first card (40px) and each company group ends 40px below its last card (64px).
 
 ## Elevation & Depth
 
@@ -195,7 +195,7 @@ Square. Frames, images, buttons and the footer card have 0 radius; tags use 2px.
 Transparent with progressive backdrop blur and a faint paper tint, brand left, links right, Contact as plain text. Over the dark footer it flips to light text. In a case study the name moves right to make room for the "← All work" link. No fill and no border.
 
 ### Project Card
-A hairline frame: image edge to edge on the left, a compact text panel on the right with a hairline divider. Role and years, title, summary at the top; a 2px-underlined "Read case study" with an arrow pinned to the bottom. Hover darkens the frame and tints the background 5%, and nudges the image 2.5%. Coming-soon cards are non-links with a dashed frame and a greyed cover.
+A hairline frame: image edge to edge on the left, a compact text panel on the right with a hairline divider. Role and years, title, summary at the top; a 2px-underlined "Read case study" with an arrow pinned to the bottom. Hover darkens the frame and tints the background 5%, and nudges the image 2.5%. Under 900px the card stacks (image above text, hairline between); under 560px its text panel pads 16px on all sides, the summary sits 8px under the title and the CTA 16px under the summary. Coming-soon cards are non-links with a dashed frame and a greyed cover.
 
 ### Stats Strip
 Four equal cells in one hairline grid with number and label at body size.
