@@ -491,7 +491,7 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 @media (prefers-reduced-motion: no-preference) {
   .hero__sub { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
   .is-intro .hero__sub { animation: none; }
-  .is-intro-done .hero__sub { opacity: 1; animation: none; transition: opacity 400ms var(--ease-editorial); }
+  .is-booted .hero__sub { opacity: 1; animation: none; transition: opacity 400ms var(--ease-editorial); } /* with the nav */
 }
 
 /* Sign-off (hero.js armSignOff): the full stop after "enjoy." hops once per pointer visit.
@@ -531,17 +531,20 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
 
   /* Blank paper until fonts are in (hero.js: .is-booted), then the nav fades in as the headline
      starts moving. Same 3s fallback if JS never runs */
-  .nav { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .nav, .stats { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro .stats { animation: none; pointer-events: none; }
   .is-booted .nav {
     opacity: 1; animation: none;
     transition: opacity 400ms var(--ease-editorial), border-color var(--duration-base) ease, color var(--duration-base) ease;
   }
+  .is-booted .stats { opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial); }
+  /* nav, sub line and stats strip arrive together; the rest waits for the headline to land */
 
   /* Rest of the page waits for the headline to land
      (hero.js: .is-intro → .is-intro-done), then fades in. Same 3s fallback if JS never runs */
-  :is(#index-view > :not(.hero), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
-  .is-intro :is(#index-view > :not(.hero), .footer) { animation: none; pointer-events: none; }
-  .is-intro-done :is(#index-view > :not(.hero), .footer) {
+  :is(#index-view > :not(.hero, .stats), .footer) { opacity: 0; animation: fade-in 1ms linear 3s forwards; }
+  .is-intro :is(#index-view > :not(.hero, .stats), .footer) { animation: none; pointer-events: none; }
+  .is-intro-done :is(#index-view > :not(.hero, .stats), .footer) {
     opacity: 1; animation: none; pointer-events: auto; transition: opacity 400ms var(--ease-editorial);
   }
 }
