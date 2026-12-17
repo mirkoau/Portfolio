@@ -21,35 +21,35 @@ colors:
   on-ink-soft: "#a9afba"
 typography:
   display:
-    fontFamily: "Serif, Geist, system-ui, sans-serif"
+    fontFamily: "Serif, Aus Sans, system-ui, sans-serif"
     fontSize: "max(2.75rem, 7.64cqi)"
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Serif, Geist, system-ui, sans-serif"
+    fontFamily: "Serif, Aus Sans, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 1.1rem + 3.6vw, 4.25rem)"
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "-0.04em"
   title:
-    fontFamily: "Serif, Geist, system-ui, sans-serif"
+    fontFamily: "Serif, Aus Sans, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 1.2rem + 1.2vw, 2.375rem)"
     fontWeight: 500
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   lead:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "Aus Sans, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.5
   body:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "Aus Sans, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Geist, system-ui, sans-serif"
+    fontFamily: "Aus Sans, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.45
@@ -107,7 +107,7 @@ components:
 
 A senior product designer who is sure of the work and does not need to decorate it. The page is one white sheet; the projects, figures and a few large words carry everything. Nothing is there to impress on its own: type is big because it is clear, motion happens once because once is enough, and the single warm accent is spent where a reader needs to look.
 
-It reads as editorial and product-minded, not as software marketing. The serif speaks in headlines, pull quotes, card titles and the email address; Geist does the working. Figures are numbered like a spec, captions are italic, and metadata sits in an inspect-style table beside the title.
+It reads as editorial and product-minded, not as software marketing. The serif speaks in headlines, pull quotes, card titles and the email address; Aus Sans does the working. Figures are numbered like a spec, captions are italic, and metadata sits in an inspect-style table beside the title.
 
 It explicitly rejects the SaaS-landing look (pills, gradient washes, glass, floating shadows), the portfolio-template look (rotating hero imagery, dot grids, bounding-box overlays), and anything that performs cleverness at the cost of the work.
 
@@ -147,10 +147,10 @@ Graphite paper (#0a0b0d), surface (#111317), ink inverted to #eceef2, ember lift
 
 ## Typography
 
-**Display / Headline Font:** a licensed serif (served as `Serif`, static 400 and 500, Latin subset, WOFF2), with Geist as fallback.
-**Body / UI Font:** Geist (Vercel, OFL), variable 100–900 with a true italic, self-hosted.
+**Display / Headline Font:** a licensed serif (served as `Serif`, static 400 and 500, Latin subset, WOFF2), with Aus Sans as fallback.
+**Body / UI Font:** Aus Sans (Mirko's own typeface, OFL), static Regular 400 + Bold 700 with true italics, self-hosted WOFF2. No medium: weight 500 rules render in the 400 face.
 
-The serif gives the page its confidence; Geist keeps instructions and metadata out of its way. Only two serif weights exist on purpose: add a weight by building another instance.
+The serif gives the page its confidence; Aus Sans keeps instructions and metadata out of its way. Only two serif weights exist on purpose: add a weight by building another instance.
 
 ### Hierarchy
 - **Display** (400, max(2.75rem, 7.64cqi), 1.0, -0.03em): The hero statement only; sized so line two spans the measure exactly.
