@@ -1,15 +1,30 @@
-/* ── Fonts: Geist (Vercel, OFL — assets/fonts/geist/OFL.txt), variable weight ── */
+/* ── Fonts: Aus Sans (Mirko's own, OFL — assets/fonts/aus-sans/OFL.txt), static 400/700 + italics.
+   No medium: weight 500 falls back to the 400 face by design. ── */
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist/geist-variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Aus Sans';
+  src: url('../assets/fonts/aus-sans/AusSans-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist/geist-italic-variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Aus Sans';
+  src: url('../assets/fonts/aus-sans/AusSans-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Aus Sans';
+  src: url('../assets/fonts/aus-sans/AusSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Aus Sans';
+  src: url('../assets/fonts/aus-sans/AusSans-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
@@ -74,8 +89,8 @@
   color-scheme: light dark;
 
   /* Type */
-  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Headline serif (quoted name, not the generic keyword); body stays Geist */
+  --font: 'Aus Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headline serif (quoted name, not the generic keyword); body stays Aus Sans */
   --font-display: 'Serif', var(--font);
   --text-2xs: 0.75rem;   /* 12, frame labels */
   --text-xs: 0.8125rem;  /* 13 */
@@ -860,7 +875,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .footer__email:focus-visible { outline: none; } /* dim + Copy label show focus */
 .footer__email-text { position: relative; }
 .footer__tag-icon { flex: none; }
-.footer__tag { font-family: var(--font); } /* the email above is serif; UI labels stay Geist */
+.footer__tag { font-family: var(--font); } /* the email above is serif; UI labels stay Aus Sans */
 
 .footer__tag {
   position: absolute;

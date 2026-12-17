@@ -85,7 +85,7 @@
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
-.case__text { max-width: 47ch; } /* longest line ~70 characters of Geist at body size (was 700px, ~88) */
+.case__text { max-width: 47ch; } /* longest line ~70 characters of Aus Sans at body size (was 700px, ~88) */
 .case__text p { margin-top: var(--space-sm); color: var(--ink-2); }
 
 .case__pull {

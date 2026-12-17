@@ -279,10 +279,10 @@ async function revealHeadline(title) {
   gsap.registerPlugin(SplitText);
   // Quoted: unquoted Serif is the generic family and would resolve instantly
   // Only the 400 the headline uses: fonts.ready would also wait on the 500 (section titles).
-  // Geist too: the nav shows with the headline, so neither may swap fonts on screen
+  // Aus Sans too: the nav shows with the headline, so neither may swap fonts on screen
   await Promise.all([
     document.fonts.load('400 1em "Serif"', title.textContent),
-    document.fonts.load('400 1em Geist'),
+    document.fonts.load('400 1em "Aus Sans"'),
   ]).catch(() => {});
 
   const plain = glyphLefts(title);
