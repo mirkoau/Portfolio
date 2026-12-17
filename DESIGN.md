@@ -156,12 +156,12 @@ The serif gives the page its confidence; Aus Sans keeps instructions and metadat
 - **Display** (400, max(2.75rem, 7.64cqi), 1.0, -0.03em): The hero statement only; sized so line two spans the measure exactly.
 - **Headline** (500, clamp(2.25rem to 4.25rem), 1.0, -0.04em): Section titles and case headings.
 - **Title** (500, clamp(1.75rem to 2.375rem), 1.1, -0.025em): Project card titles, tools list, results.
-- **Lead** (Geist 400, 1.25rem, 1.5): About text, section intros, case summaries.
-- **Body** (Geist 400, 1.0625rem, 1.6, measure under 75 characters): Running text. Case body is capped at 47ch.
-- **Label** (Geist 500, 0.875rem): Meta rows, captions, chips of information. Italic Geist for figure captions.
+- **Lead** (Aus Sans 400, 1.25rem, 1.5): About text, section intros, case summaries.
+- **Body** (Aus Sans 400, 1.0625rem, 1.6, measure under 75 characters): Running text. Case body is capped at 47ch.
+- **Label** (Aus Sans 500 → renders 400, 0.875rem): Meta rows, captions, chips of information. Italic Aus Sans for figure captions.
 
 ### Named Rules
-**The Two-Voice Rule.** The serif speaks (headlines, pull quotes, card titles, results, tools, the email). Geist works (body, UI, labels). Never swap them.
+**The Two-Voice Rule.** The serif speaks (headlines, pull quotes, card titles, results, tools, the email). Aus Sans works (body, UI, labels). Never swap them.
 **The Balanced Line Rule.** Headings use `text-wrap: balance`, prose uses `text-wrap: pretty`.
 
 ## Layout
@@ -226,7 +226,7 @@ Ghost buttons (lightbox) are 40px high with a hairline border that darkens on ho
 
 ### Do:
 - **Do** keep one white sheet, 1280px maximum, 40px gutter.
-- **Do** set headlines in the serif and everything else in Geist.
+- **Do** set headlines in the serif and everything else in Aus Sans.
 - **Do** use ember for fills, rules, large text and focus only; use Ember Ink (#b8321c) for small accent text.
 - **Do** use 1px hairlines (#dfe2e7) for frames and let hover darken them to graphite.
 - **Do** number figures ("Fig. 1") and caption them in italic.
@@ -239,4 +239,4 @@ Ghost buttons (lightbox) are 40px high with a hairline border that darkens on ho
 - **Don't** reintroduce the removed ideas: Figma bounding box, dot grid, game input prompts, rotating hero images, per-letter animation, the byline index block, the dateline, the Approach section, footnote markers, the Work year timeline.
 - **Don't** add a table of contents to case studies.
 - **Don't** use generic stage names such as "Approach"; name stages for their contents.
-- **Don't** set body text in the serif or headlines in Geist.
+- **Don't** set body text in the serif or headlines in Aus Sans.
