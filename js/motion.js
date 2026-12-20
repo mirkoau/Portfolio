@@ -24,7 +24,7 @@ const REVEAL = [
   '.case__head > *', '.case__inspect > div',
   '.case__section > *', '.case__results', '.case__next',
 ].join(', ');
-const SHIFT = 30;   // px of travel at the very edge
+const SHIFT = 15;   // px of travel at the very edge
 const EDGE = 0.12; // share of the viewport over which a unit enters / leaves
 
 // Mobile (< 900px): no scroll in/out. Content is just there (faster, no stutter: touch
