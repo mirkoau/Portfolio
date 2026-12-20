@@ -217,12 +217,12 @@ function glyphLefts(title) {
 
 // Rest of the page (sections, footer) is held hidden until the headline lands
 const root = document.documentElement;
-// is-booted: fonts in, the load fades start. is-settled: they have all played (longest: 1.1s delay + 500ms),
+// is-booted: fonts in, the load fades start. is-settled: they have all played (longest: 1.2s delay + 500ms),
 // so the CSS drops the animations and returning to the index view can't replay them
 const boot = () => {
   if (root.classList.contains('is-booted')) return;
   root.classList.add('is-booted');
-  setTimeout(() => root.classList.add('is-settled'), 1700);
+  setTimeout(() => root.classList.add('is-settled'), 1800);
 };
 const introDone = () => { boot(); root.classList.add('is-intro-done'); };
 
