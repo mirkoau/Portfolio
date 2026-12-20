@@ -154,11 +154,12 @@ function startMesh(hero, title) {
 // sit next to each other on one line, so sideways starts collided); "that" slides in from
 // the left as one piece (stays on screen); "under" and "enjoy." rise from below the screen
 // (edge: 'left' | 'bottom').
-// No fades: all text is visible throughout.
+// Each piece pops in (blur, scale, small overshoot) as its move starts: see POP.
 //
 // No end jitter: splitting into letters drops the font's kerning, so the split text sits a
 // few px off the real text. We measure every glyph in the real text first and make the
 // split letters land exactly there, so reverting to plain text changes nothing visible.
+const POP = { from: 0.7, peak: 1.03, stagger: 0.02 }; // pop-in: start scale, overshoot, per-letter offset (s)
 const MESH = false; // ember mesh fill (startMesh): parked for now, flip to bring it back
 
 // word: which word; from: first char of a slice (omit = whole word)
@@ -322,7 +323,13 @@ async function revealHeadline(title) {
     return { ...step, letters, x, y };
   }).filter(Boolean);
 
-  steps.forEach((st) => gsap.set(st.letters, { x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0 }));
+  // Pop-in (after transitions.dev 'Number pop-in'): each letter starts small and blurred, sharpens
+  // as it grows, overshoots a hair, settles. Letters within a piece pop a beat apart; the move stays one piece
+  const blur = Math.max(0.067 * em, 0.171 * em - 2.1);
+  steps.forEach((st) => gsap.set(st.letters, {
+    x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0,
+    scale: POP.from, filter: `blur(${blur}px)`, transformOrigin: '50% 70%',
+  }));
   title.classList.add('is-ready');
   boot(); // nav, sub line and stats fade in on their delay as the first pieces start moving
   if (MESH) startMesh(title.closest('.hero'), title);
@@ -333,7 +340,11 @@ async function revealHeadline(title) {
     const home = { x: (k, c) => rest.get(c), y: 0 };
     const axis1 = st.first === 'x' ? { x: home.x } : { y: 0 };
     const axis2 = st.first === 'x' ? { y: 0 } : { x: home.x };
-    tl.to(st.letters, { opacity: 1, duration: 0.25, ease: 'power1.out' }, st.at) // short fade as the move starts
+    const each = POP.stagger;
+    tl.to(st.letters, { opacity: 1, duration: 0.15, ease: 'power1.out', stagger: each }, st.at) // pop starts with the move
+      .to(st.letters, { filter: 'blur(0px)', duration: 0.3, ease: 'power2.out', stagger: each, clearProps: 'filter' }, st.at)
+      .to(st.letters, { scale: POP.peak, duration: 0.15, ease: 'power2.out', stagger: each }, st.at + 0.09)
+      .to(st.letters, { scale: 1, duration: 0.36, ease: 'power2.inOut', stagger: each }, st.at + 0.24)
       .to(st.letters, { ...axis1, duration: st.d1, ease: 'power3.out' }, st.at)
       .to(st.letters, { ...axis2, duration: st.d2, ease: 'power3.inOut' }, st.at + st.d1 + st.gap);
   });

@@ -124,9 +124,12 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-editorial: cubic-bezier(0.45, 0, 0.15, 1); /* unhurried start, long quiet settle */
-  --duration-fast: 160ms;
-  --duration-base: 280ms;
-  --duration-slow: 600ms;
+  --duration-press: 80ms;   /* press-in on text buttons */
+  --duration-fast: 160ms;   /* hover colour, small state changes */
+  --duration-base: 280ms;   /* hover scale, crossfades */
+  --duration-reveal: 400ms; /* load fades, image fade, lightbox zoom */
+  --duration-morph: 520ms;  /* view-transition morphs */
+  --duration-slow: 600ms;   /* image hover zoom, sign-off hop */
 }
 
 @media (max-width: 900px) { :root { --gutter: 24px; --space-2xl: 88px; } }
@@ -398,7 +401,7 @@ body.is-project .nav__links { visibility: hidden; }
    and springs back. Uses the `scale` property (not transform) so it composes with GSAP reveal/dock
    transforms; scale never affects layout. */
 .nav__link, .nav__cta, .nav__back, .footer__email, .project-card__cta, .case__next-text {
-  transition: color 0.2s ease, scale 0.3s var(--ease-spring);
+  transition: color var(--duration-fast) ease, scale var(--duration-base) var(--ease-spring);
 }
 .nav__link:hover, .nav__cta:hover, .nav__back:hover, .footer__email:hover,
 a.project-card:hover .project-card__cta, .case__next:hover .case__next-text,
@@ -410,7 +413,7 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .nav__link:active, .nav__cta:active, .nav__back:active, .footer__email:active,
   a.project-card:active .project-card__cta, .case__next:active .case__next-text {
     scale: 0.95 !important; /* GSAP writes inline scale: none on reveal/dock targets (footer email, card CTA, back link) */
-    transition-duration: 0.2s, 0.08s;
+    transition-duration: var(--duration-fast), var(--duration-press);
     transition-timing-function: ease, cubic-bezier(0.2, 0, 0, 1);
   }
 }
@@ -514,7 +517,7 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
    Padding grows the hit area; the negative margin cancels it so layout is untouched */
 @media (prefers-reduced-motion: no-preference) {
   .hero__stop { display: inline-block; padding: 0.25em 0.3em; margin: -0.25em -0.3em; transform-origin: 50% 80%; }
-  .hero__stop.is-hop { animation: stop-hop 0.7s var(--ease-out); }
+  .hero__stop.is-hop { animation: stop-hop var(--duration-slow) var(--ease-out); }
 }
 @keyframes stop-hop {
   0%   { transform: none; }
@@ -562,20 +565,20 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .is-intro :is(#index-view > :not(.hero, .stats), .footer) { animation: none; pointer-events: none; }
   .is-booted :is(#index-view > :not(.hero, .stats), .footer) { opacity: 1; pointer-events: auto; animation: none; }
   .is-booted:not(.is-settled) :is(#index-view > :not(.hero, .stats), .footer) {
-    animation: fade-in-boot 400ms var(--ease-editorial) 1s backwards;
+    animation: fade-in-boot var(--duration-reveal) var(--ease-editorial) 1s backwards;
   }
 }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 /* Nav, hero sub line and stats: fade in 800ms after boot. Fill is 'backwards' only, so the nav's
    own opacity rules (lightbox open) still win once it has run */
-:root { --boot-fade: fade-in-boot 400ms var(--ease-editorial) 800ms backwards; }
+:root { --boot-fade: fade-in-boot var(--duration-reveal) var(--ease-editorial) 800ms backwards; }
 @keyframes fade-in-boot { from { opacity: 0; } to { opacity: 1; } }
 
 /* Lazy images (content.js img()): hidden until loaded, then fade in rather than pop.
    An animation, not a transition, so it doesn't clobber the hover-zoom transitions */
 img[data-fade]:not(.is-loaded) { opacity: 0; }
-img[data-fade].is-loaded { animation: fade-in 360ms ease-out; }
+img[data-fade].is-loaded { animation: fade-in var(--duration-reveal) var(--ease-out); }
 
 /* ── Work: company groups ──────────────────────────── */
 .work__company { padding-bottom: var(--space-xl); }
@@ -772,17 +775,18 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   position: relative;
   height: 3px;
   margin-top: var(--space-md);
-  background: var(--track);
   cursor: grab;
   isolation: isolate;
   touch-action: none;
-  transition: height var(--duration-fast) var(--ease-out), margin var(--duration-fast) var(--ease-out);
 }
 /* Hit area (arrow cursor): same distance on all four sides, so the grow zone is easy to find */
 .freelance__bar::before { content: ''; position: absolute; inset: -20px; z-index: -1; cursor: default; } /* behind the bar: line itself keeps the drag cursor */
-/* Grows from the centre; half-growth margins keep layout around it from shifting */
-.freelance__bar:hover,
-.freelance__bar.is-dragging { height: 8px; margin-block: calc(var(--space-md) - 2.5px) -2.5px; }
+/* Track on its own layer, so hover can grow it with scale (3px to 8px, from the centre) and
+   nothing around it moves */
+.freelance__bar::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--track); }
+.freelance__bar::after { transition: scale var(--duration-fast) var(--ease-out); }
+.freelance__bar:hover::after, .freelance__bar.is-dragging::after,
+.freelance__bar:hover .freelance__thumb, .freelance__bar.is-dragging .freelance__thumb { scale: 1 calc(8 / 3); }
 .freelance__thumb {
   position: absolute;
   inset: 0 auto 0 0;
@@ -790,7 +794,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   background: var(--ink);
   transform: translateX(var(--thumb-x, 0px));
   cursor: grab;
-  transition: background-color var(--duration-fast) ease;
+  transition: background-color var(--duration-fast) ease, scale var(--duration-fast) var(--ease-out);
 }
 .freelance__bar:hover .freelance__thumb,
 .freelance__bar.is-dragging .freelance__thumb { background: var(--accent); }
@@ -968,7 +972,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   color: var(--ink);
   display: grid;
   place-items: center;
-  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 /* Arrow = currentColor through an SVG mask, so it follows --ink in both themes */
 .lightbox__nav::before {
@@ -989,8 +993,8 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
    handles the veil. Without view-transition support, fall back to fade + zoom */
 @supports not (view-transition-name: none) {
   @media (prefers-reduced-motion: no-preference) {
-    .lightbox[open] { animation: fade-in var(--duration-base) ease; }
-    .lightbox[open] .lightbox__img { animation: zoom-in 420ms var(--ease-out); }
+    .lightbox[open] { animation: fade-in var(--duration-base) var(--ease-out); }
+    .lightbox[open] .lightbox__img { animation: zoom-in var(--duration-reveal) var(--ease-out); }
   }
 }
 @keyframes zoom-in { from { transform: scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -1008,9 +1012,9 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 body.is-project #index-view { display: none; }
 
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 320ms; }
+::view-transition-new(root) { animation-duration: var(--duration-base); }
 ::view-transition-group(project-media),
-::view-transition-group(lightbox-media) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-group(lightbox-media) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 /* Nav stays constant across view swaps: during a transition the page is replaced by snapshots,
    which don't carry backdrop-filter, so the blur is re-applied live on the nav's own group */
 ::view-transition-group(nav) {
@@ -1019,11 +1023,11 @@ body.is-project #index-view { display: none; }
   -webkit-backdrop-filter: saturate(1.4) blur(16px);
 }
 /* Nav: name glides back when leaving a project with "All work" docked */
-::view-transition-group(nav-brand) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+::view-transition-group(nav-brand) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 /* Lightbox: nav is hidden while it's open, so the transition's default crossfade fades it out
    on open and back in on close; same duration/ease as the image morph (data-lbvt set in gallery.js) */
 html:has(.lightbox[open]) :is(.nav, .nav__brand) { opacity: 0; }
-html[data-lbvt]::view-transition-group(nav) { animation-duration: 520ms; animation-timing-function: var(--ease-out); }
+html[data-lbvt]::view-transition-group(nav) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 
 /* ── Reduced motion ────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
