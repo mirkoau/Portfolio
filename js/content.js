@@ -157,7 +157,7 @@ export const frameMedia = (m, sizes) => `<span class="frame__media" data-vt="med
 
 function projectCard(p) {
   const tag = p.comingSoon ? 'div' : 'a';
-  const href = p.comingSoon ? '' : ` href="#/work/${p.id}" data-project="${p.id}" aria-label="${p.title} case study"`;
+  const href = p.comingSoon ? '' : ` href="/work/${p.id}/" data-project="${p.id}" aria-label="${p.title} case study"`;
   const cta = p.comingSoon
     ? '<span class="project-card__cta project-card__cta--soon">Case study coming soon</span>'
     : `<span class="project-card__cta"><span class="project-card__cta-label">Read case study</span> ${arrow()}</span>`;

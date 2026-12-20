@@ -355,7 +355,7 @@ async function revealHeadline(title) {
 export function initHero() {
   const title = document.querySelector('.hero__title');
   // Deep link to a case study: no hero on screen, nothing to wait for
-  const onIndex = !document.getElementById('index-view')?.hidden && !/^#\/work\//.test(location.hash);
+  const onIndex = !document.getElementById('index-view')?.hidden && !/^\/work\//.test(location.pathname);
   if (!title || !onIndex) return introDone();
   root.classList.add('is-intro'); // cancels the CSS fallback timer
   revealHeadline(title);

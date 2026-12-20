@@ -1,0 +1,25 @@
+# Mirko Aus
+
+> Mirko Aus is a senior product and UX designer in Helsinki. Senior UX Designer at Remedy Entertainment; before that B2B SaaS and logistics products at Evocon and Cleveron.
+
+Portfolio of Mirko Aus: case studies from AAA games and B2B SaaS. Each case study has its own page with the full text.
+
+## Case studies
+
+- [FBC: Firebreak](https://mirkoaus.com/work/fbc-firebreak/): Lead UI/UX Designer, Remedy Entertainment. Led the UI from preproduction to post-launch: planned the build sprint by sprint, cut HUD clutter, and put Remedy's first main menu inside a 3D world.
+- [Alan Wake 2](https://mirkoaus.com/work/alan-wake-2/): UX Designer, Remedy Entertainment. Designed the maps, case board, inventory and weapon quick-select. Researched and defined the photo mode, which won Best Photo Mode at the Virtual Photography Awards 2024.
+- [Parcel locker platform](https://mirkoaus.com/work/cleveron-main/): UI/UX Designer, Cleveron. Designed the parcel journey from locker touchscreens to the back office businesses use to run lockers and invoices, and built the team's first Figma component library.
+- [Production analytics](https://mirkoaus.com/work/evocon-main/): UI/UX and Visual Designer, Evocon. Did design and product work: interviewed clients, wrote user stories, owned the backlog, designed the dashboards and operator app, and led the rebrand.
+
+## About
+
+I'm a product designer in Helsinki. For seven years I've designed products in manufacturing SaaS, robotic logistics and AAA games.
+
+I do research, UX, UI and visual design, plus product work: client interviews, user stories and owning the product backlog. I animate and write front-end code, so I know what engineers can build. I prefer working in-house, close to the product.
+
+Outside work: playing and making video games, trading card games, museums, travel and cooking.
+
+## Links
+
+- [LinkedIn](https://www.linkedin.com/in/mirko-aus/)
+- [Home](https://mirkoaus.com/)

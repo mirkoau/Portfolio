@@ -5,7 +5,12 @@ import { openLightbox } from './gallery.js';
 import { refresh } from './motion.js';
 
 const view = document.getElementById('project-view');
-const baseTitle = document.title;
+// Same string as HOME_TITLE in scripts/build-seo.mjs (the static page's title is its own, so it can't be read back)
+const HOME_TITLE = 'Mirko Aus — Senior Product & UX Designer';
+const canonical = document.querySelector('link[rel="canonical"]');
+const metaDesc = document.querySelector('meta[name="description"]');
+const HOME_DESC = 'Mirko Aus is a senior product and UX designer in Helsinki. Senior UX Designer at Remedy Entertainment; before that B2B SaaS and logistics products at Evocon and Cleveron.'; // ditto
+const home = { href: '/', desc: HOME_DESC };
 const cache = new Map();
 let cleanup = [];
 
@@ -107,7 +112,7 @@ function render(p) {
         </div>
       </div>
       ${next ? `
-      <a class="case__next" href="#/work/${next.id}" data-project="${next.id}">
+      <a class="case__next" href="/work/${next.id}/" data-project="${next.id}">
         <div>
           <p class="case__next-label">Next case study<span class="case__key" aria-hidden="true">→</span></p>
           <p class="section-title case__next-title"><span class="case__next-text">${next.title}</span></p>
@@ -116,7 +121,8 @@ function render(p) {
       </a>` : ''}
     </article>`;
 
-  document.title = `${p.title} | Mirko Aus`;
+  document.title = `${p.title} case study | Mirko Aus`;
+  setMeta(`/work/${p.id}/`, p.summary);
   wire(zoomables);
 }
 
@@ -162,11 +168,11 @@ const NOT_FOUND = `
   <div class="case case__error">
     <h1 class="case__title">Case study not found</h1>
     <p>This project doesn't have a case study yet.</p>
-    <a class="btn btn--primary" href="#/">Back to all work</a>
+    <a class="btn btn--primary" href="/">Back to all work</a>
   </div>`;
 
 // Synchronous: the caller fetches (loadProject) first. p = null → not found.
-// Malformed JSON (missing fields, or #/work/data hitting the index data) → not found too.
+// Malformed JSON (missing fields, or /work/data/ hitting the index data) → not found too.
 export function showProject(p) {
   hideProject();
   view.hidden = false;
@@ -186,5 +192,12 @@ export function hideProject() {
   cleanup = [];
   view.hidden = true;
   view.innerHTML = '';
-  document.title = baseTitle;
+  document.title = HOME_TITLE;
+  setMeta(home.href, home.desc);
+}
+
+// Keep canonical + description in step with the view (the static page's own are in its head)
+function setMeta(path, desc) {
+  if (canonical) canonical.href = location.origin + path;
+  if (metaDesc && desc) metaDesc.content = desc.replace(/<[^>]+>/g, '');
 }

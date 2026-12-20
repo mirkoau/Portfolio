@@ -1,14 +1,15 @@
 import { initContent, dragScroll } from './content.js';
 import { initHero } from './hero.js';
 import { initGallery, openLightbox, dismissLightbox } from './gallery.js';
-import { initRouter, parseHash } from './router.js';
+import { initRouter, parseRoute, migrateLegacyHash, navigate } from './router.js';
 import { showProject, hideProject, loadProject, heroEl } from './project-page.js';
 import { initMotion, reveal, refresh, prune, settleVisible, dockBack, getScrollY, scrollToY, scrollToEl, focusQuietly } from './motion.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Deep link to a case study: start its fetch in parallel with data.json
-const initial = parseHash(location.hash);
+// Old hash links (#/work/{id}) become paths first; then a deep link to a case study starts its fetch in parallel with data.json
+migrateLegacyHash();
+const initial = parseRoute();
 if (initial.view === 'project') loadProject(initial.projectId).catch(() => {});
 
 initMotion(); // before content renders, so reveals register against the smoother
@@ -191,11 +192,11 @@ document.querySelector('[data-home]').addEventListener('click', (e) => {
 });
 
 // In-page anchors (#work, #about, skip link) scroll through the eased scroller
-// without touching location.hash (it holds the route). Route links (#/work/…) are left to
+// without touching location.hash. Route links (/ and /work/…) are left to
 // the router. preventDefault also cancels the browser's focus move, so do it by hand:
 // keyboard users land on the target (skip link must actually skip).
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]:not([href^="#/"])');
+  const a = e.target.closest('a[href^="#"]');
   if (!a || a.matches('[data-to-contact]')) return;
   const target = document.getElementById(a.getAttribute('href').slice(1));
   if (!target) return;
@@ -206,7 +207,7 @@ document.addEventListener('click', (e) => {
   focusQuietly(target);
 });
 
-// #contact would be parsed as a route change; scroll instead, from any view
+// Scroll to the footer (no hash), from any view
 document.querySelector('[data-to-contact]').addEventListener('click', (e) => {
   e.preventDefault();
   scrollToEl(document.getElementById('contact'));
@@ -229,7 +230,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') document.querySelector('.case__next')?.click();
   else if (e.key === 'ArrowLeft') {
     const id = document.querySelector('.case')?.dataset.prev;
-    if (id) location.hash = `#/work/${id}`;
+    if (id) navigate(`/work/${id}/`);
   }
 });
 
@@ -279,7 +280,7 @@ async function toProject(id, sourceEl) {
     console.warn('[case]', err.message);
     return null;
   });
-  if (location.hash !== `#/work/${id}`) return; // route changed mid-fetch
+  if (parseRoute().projectId !== id) return; // route changed mid-fetch
   setMorph(sourceEl);
   return transition(() => {
     showProject(p);
