@@ -1016,21 +1016,23 @@ body.is-project #index-view { display: none; }
 ::view-transition-new(root) { animation-duration: var(--duration-base); }
 /* Entering / leaving a project (main.js transition, data-vt): the old page sits on top and a
    soft-edged gradient mask sweeps it away, the new page already in place underneath at full
-   opacity. Same sweep as the lightbox image swap (gallery.js). 'out' runs the other way */
+   opacity. Same sweep as the lightbox image swap (gallery.js), vertical: top to bottom into a
+   project, bottom to top back out */
 html[data-vt]::view-transition-new(root) { animation: none; }
 html[data-vt]::view-transition-old(root) {
   z-index: 1;
-  mask-image: linear-gradient(to left, transparent 33%, #000 67%);
-  mask-size: 300% 100%;
+  mask-image: linear-gradient(to bottom, transparent 33%, #000 67%);
+  mask-size: 100% 300%;
   mask-repeat: no-repeat;
   animation: vt-sweep var(--duration-sweep) cubic-bezier(0.5, 0, 0.1, 1) both;
 }
 html[data-vt='out']::view-transition-old(root) {
-  mask-image: linear-gradient(to right, transparent 33%, #000 67%);
+  mask-image: linear-gradient(to top, transparent 33%, #000 67%);
   animation-name: vt-sweep-out; /* own keyframes, not reverse: reverse would flip the easing too */
 }
-@keyframes vt-sweep { from { mask-position: 0% 0; } to { mask-position: 100% 0; } }
-@keyframes vt-sweep-out { from { mask-position: 100% 0; } to { mask-position: 0% 0; } }
+/* Erased band enters at the top and travels down ('in'); 'out' enters at the bottom, travels up */
+@keyframes vt-sweep { from { mask-position: 0 100%; } to { mask-position: 0 0%; } }
+@keyframes vt-sweep-out { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
 ::view-transition-group(project-media),
 ::view-transition-group(lightbox-media) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 /* Nav stays constant across view swaps: during a transition the page is replaced by snapshots,
