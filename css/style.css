@@ -128,7 +128,8 @@
   --duration-fast: 160ms;   /* hover colour, small state changes */
   --duration-base: 280ms;   /* hover scale, crossfades */
   --duration-reveal: 400ms; /* load fades, image fade, lightbox zoom */
-  --duration-sweep: 320ms;  /* gradient-mask sweep: lightbox image swap (gallery.js GHOST_MS), page swap */
+  --duration-page: 560ms;   /* page wipe, entering / leaving a project */
+  --ease-page: cubic-bezier(0.65, 0, 0.35, 1); /* page wipe: even in-out, so the edge is seen travelling */
   --duration-morph: 520ms;  /* view-transition morphs */
   --duration-slow: 600ms;   /* image hover zoom, sign-off hop */
 }
@@ -1015,24 +1016,35 @@ body.is-project #index-view { display: none; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: var(--duration-base); }
 /* Entering / leaving a project (main.js transition, data-vt): the old page sits on top and a
-   soft-edged gradient mask sweeps it away, the new page already in place underneath at full
-   opacity. Same sweep as the lightbox image swap (gallery.js), vertical: top to bottom into a
-   project, bottom to top back out */
-html[data-vt]::view-transition-new(root) { animation: none; }
+   gradient mask wipes it away, top to bottom into a project, bottom to top back out (same idea as
+   the lightbox image swap, gallery.js). The new page is underneath at full opacity and settles
+   in behind the wipe: a short drift in the wipe's direction plus a light blur clearing.
+   mix-blend-mode: normal matters: the browser's default plus-lighter adds the old page onto the
+   new one, and dark text on white adds up to white, so the old page vanished at once */
+html[data-vt]::view-transition-old(root),
+html[data-vt]::view-transition-new(root) { mix-blend-mode: normal; }
 html[data-vt]::view-transition-old(root) {
   z-index: 1;
-  mask-image: linear-gradient(to bottom, transparent 33%, #000 67%);
+  /* 300% tall mask, feather 20% of it (~60% of the screen): soft, but the edge reads as a wipe */
+  mask-image: linear-gradient(to bottom, transparent 40%, #000 60%);
   mask-size: 100% 300%;
   mask-repeat: no-repeat;
-  animation: vt-sweep var(--duration-sweep) cubic-bezier(0.5, 0, 0.1, 1) both;
+  animation: vt-wipe-down var(--duration-page) var(--ease-page) both;
+}
+html[data-vt]::view-transition-new(root) {
+  animation: vt-settle-down var(--duration-page) var(--ease-out) both;
 }
 html[data-vt='out']::view-transition-old(root) {
-  mask-image: linear-gradient(to top, transparent 33%, #000 67%);
-  animation-name: vt-sweep-out; /* own keyframes, not reverse: reverse would flip the easing too */
+  mask-image: linear-gradient(to top, transparent 40%, #000 60%);
+  animation-name: vt-wipe-up;
 }
-/* Erased band enters at the top and travels down ('in'); 'out' enters at the bottom, travels up */
-@keyframes vt-sweep { from { mask-position: 0 100%; } to { mask-position: 0 0%; } }
-@keyframes vt-sweep-out { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
+html[data-vt='out']::view-transition-new(root) { animation-name: vt-settle-up; }
+/* Erased band enters at the top and travels down (in); enters at the bottom, travels up (out).
+   Own keyframes per direction, not reverse: reverse would flip the easing too */
+@keyframes vt-wipe-down { from { mask-position: 0 100%; } to { mask-position: 0 0%; } }
+@keyframes vt-wipe-up { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
+@keyframes vt-settle-down { from { transform: translateY(-24px); filter: blur(6px); } to { transform: none; filter: none; } }
+@keyframes vt-settle-up { from { transform: translateY(24px); filter: blur(6px); } to { transform: none; filter: none; } }
 ::view-transition-group(project-media),
 ::view-transition-group(lightbox-media) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 /* Nav stays constant across view swaps: during a transition the page is replaced by snapshots,
