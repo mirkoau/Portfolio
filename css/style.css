@@ -557,7 +557,9 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .is-booted .stats { pointer-events: auto; }
   /* The fade plays once per page load: after .is-settled (hero.js) nothing replays when the index
      view is shown again (display none to block restarts CSS animations) */
-  .is-booted:not(.is-settled) :is(.nav, .stats) { animation: var(--boot-fade); }
+  .is-booted:not(.is-settled) .stats { animation: var(--boot-fade); }
+  /* Nav is fixed chrome: it only fades (no rise; a filter would also break its backdrop blur) */
+  .is-booted:not(.is-settled) .nav { animation: fade-in-boot-plain var(--duration-page) var(--ease-out) 800ms backwards; }
   /* nav, sub line and stats strip arrive together; the rest follows at 1s */
 
   /* Work, tools, freelance, about and footer fade in 1s after boot, while the headline is still
@@ -566,15 +568,18 @@ a.project-card:focus-visible .project-card__cta, .case__next:focus-visible .case
   .is-intro :is(#index-view > :not(.hero, .stats), .footer) { animation: none; pointer-events: none; }
   .is-booted :is(#index-view > :not(.hero, .stats), .footer) { opacity: 1; pointer-events: auto; animation: none; }
   .is-booted:not(.is-settled) :is(#index-view > :not(.hero, .stats), .footer) {
-    animation: fade-in-boot var(--duration-reveal) var(--ease-editorial) 1s backwards;
+    animation: fade-in-boot var(--duration-page) var(--ease-out) 1s backwards;
   }
 }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 /* Nav, hero sub line and stats: fade in 800ms after boot. Fill is 'backwards' only, so the nav's
    own opacity rules (lightbox open) still win once it has run */
-:root { --boot-fade: fade-in-boot var(--duration-reveal) var(--ease-editorial) 800ms backwards; }
-@keyframes fade-in-boot { from { opacity: 0; } to { opacity: 1; } }
+:root { --boot-fade: fade-in-boot var(--duration-page) var(--ease-out) 800ms backwards; }
+/* Same settle as a page swap (vt-page-in): rise 12px, blur 3px clearing, 500ms. translate, not
+   transform, so it never fights GSAP's inline transforms; ends by 1.5s, before .is-settled (1.6s) */
+@keyframes fade-in-boot { from { opacity: 0; translate: 0 12px; filter: blur(3px); } }
+@keyframes fade-in-boot-plain { from { opacity: 0; } }
 
 /* Lazy images (content.js img()): hidden until loaded, then fade in rather than pop.
    An animation, not a transition, so it doesn't clobber the hover-zoom transitions */
