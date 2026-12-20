@@ -159,7 +159,7 @@ function startMesh(hero, title) {
 // No end jitter: splitting into letters drops the font's kerning, so the split text sits a
 // few px off the real text. We measure every glyph in the real text first and make the
 // split letters land exactly there, so reverting to plain text changes nothing visible.
-const POP = { from: 0.7, peak: 1.03, stagger: 0.02 }; // pop-in: start scale, overshoot, per-letter offset (s)
+const POP = { from: 0.7, peak: 1.03, stagger: 0 }; // pop-in: start scale, overshoot; stagger 0: pieces pop whole (per-letter effects rejected)
 const MESH = false; // ember mesh fill (startMesh): parked for now, flip to bring it back
 
 // word: which word; from: first char of a slice (omit = whole word)
@@ -324,7 +324,7 @@ async function revealHeadline(title) {
   }).filter(Boolean);
 
   // Pop-in (after transitions.dev 'Number pop-in'): each letter starts small and blurred, sharpens
-  // as it grows, overshoots a hair, settles. Letters within a piece pop a beat apart; the move stays one piece
+  // as it grows, overshoots a hair, settles. A piece pops as one unit, with its move
   const blur = Math.max(0.067 * em, 0.171 * em - 2.1);
   steps.forEach((st) => gsap.set(st.letters, {
     x: (k, c) => rest.get(c) + st.x, y: st.y, opacity: 0,
