@@ -252,13 +252,20 @@ function setMorph(el) {
   if (el) el.style.viewTransitionName = 'project-media';
 }
 
-function transition(update) {
+// dir: 'in' (to a project) | 'out' (back to the index). The old page is swept away by a gradient
+// mask, like the lightbox's image swap (style.css, html[data-vt]); 'out' sweeps the other way
+function transition(update, dir = 'in') {
   if (!document.startViewTransition || reduceMotion.matches) {
     return Promise.resolve(update());
   }
+  const html = document.documentElement;
+  html.dataset.vt = dir;
   const vt = document.startViewTransition(update);
   vt.ready.catch(() => {}); // rejects when a newer transition skips this one; expected on fast back
-  vt.finished.finally(() => setMorph(null));
+  vt.finished.finally(() => {
+    setMorph(null);
+    if (html.dataset.vt === dir) delete html.dataset.vt;
+  });
   return vt.updateCallbackDone;
 }
 
@@ -303,7 +310,7 @@ function toIndex(fromId) {
     if (r.bottom < 0 || r.top > innerHeight) scrollToEl(card, { smooth: false, center: true });
     settleVisible(document.getElementById('index-view'));
     setMorph(card);
-  });
+  }, 'out');
 }
 
 document.addEventListener('click', (e) => {
