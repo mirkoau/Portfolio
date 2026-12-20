@@ -252,8 +252,8 @@ function setMorph(el) {
   if (el) el.style.viewTransitionName = 'project-media';
 }
 
-// dir: 'in' (to a project) | 'out' (back to the index). The old page is swept away by a gradient
-// mask, like the lightbox's image swap (style.css, html[data-vt]); 'out' sweeps the other way
+// dir: 'in' (to a project) | 'out' (back to the index). html[data-vt] scopes the page-swap styling
+// (style.css) to these swaps, so the lightbox's own view transitions keep the default crossfade
 function transition(update, dir = 'in') {
   if (!document.startViewTransition || reduceMotion.matches) {
     return Promise.resolve(update());

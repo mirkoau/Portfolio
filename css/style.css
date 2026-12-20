@@ -128,8 +128,7 @@
   --duration-fast: 160ms;   /* hover colour, small state changes */
   --duration-base: 280ms;   /* hover scale, crossfades */
   --duration-reveal: 400ms; /* load fades, image fade, lightbox zoom */
-  --duration-page: 560ms;   /* page wipe, entering / leaving a project */
-  --ease-page: cubic-bezier(0.65, 0, 0.35, 1); /* page wipe: even in-out, so the edge is seen travelling */
+  --duration-page: 500ms;   /* new page settling in behind the image morph */
   --duration-morph: 520ms;  /* view-transition morphs */
   --duration-slow: 600ms;   /* image hover zoom, sign-off hop */
 }
@@ -1015,36 +1014,19 @@ body.is-project #index-view { display: none; }
 
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: var(--duration-base); }
-/* Entering / leaving a project (main.js transition, data-vt): the old page sits on top and a
-   gradient mask wipes it away, top to bottom into a project, bottom to top back out (same idea as
-   the lightbox image swap, gallery.js). The new page is underneath at full opacity and settles
-   in behind the wipe: a short drift in the wipe's direction plus a light blur clearing.
-   mix-blend-mode: normal matters: the browser's default plus-lighter adds the old page onto the
-   new one, and dark text on white adds up to white, so the old page vanished at once */
+/* Entering / leaving a project (main.js transition, data-vt). The shared image morph leads; the
+   rest of the page steps aside for it: the old page clears fast (exit quicker than entrance), the
+   paper shows for a beat with only the image in flight, then the new page settles in just behind
+   the image (transitions.dev "Texts reveal": rise 12px, blur 3px clearing, 500ms). Same both ways.
+   Normal blending on a paper backdrop: the fades don't overlap, so the default plus-lighter
+   crossfade would let the page behind show through */
+html[data-vt]::view-transition { background: var(--paper); }
 html[data-vt]::view-transition-old(root),
 html[data-vt]::view-transition-new(root) { mix-blend-mode: normal; }
-html[data-vt]::view-transition-old(root) {
-  z-index: 1;
-  /* 300% tall mask, feather 20% of it (~60% of the screen): soft, but the edge reads as a wipe */
-  mask-image: linear-gradient(to bottom, transparent 40%, #000 60%);
-  mask-size: 100% 300%;
-  mask-repeat: no-repeat;
-  animation: vt-wipe-down var(--duration-page) var(--ease-page) both;
-}
-html[data-vt]::view-transition-new(root) {
-  animation: vt-settle-down var(--duration-page) var(--ease-out) both;
-}
-html[data-vt='out']::view-transition-old(root) {
-  mask-image: linear-gradient(to top, transparent 40%, #000 60%);
-  animation-name: vt-wipe-up;
-}
-html[data-vt='out']::view-transition-new(root) { animation-name: vt-settle-up; }
-/* Erased band enters at the top and travels down (in); enters at the bottom, travels up (out).
-   Own keyframes per direction, not reverse: reverse would flip the easing too */
-@keyframes vt-wipe-down { from { mask-position: 0 100%; } to { mask-position: 0 0%; } }
-@keyframes vt-wipe-up { from { mask-position: 0 0%; } to { mask-position: 0 100%; } }
-@keyframes vt-settle-down { from { transform: translateY(-24px); filter: blur(6px); } to { transform: none; filter: none; } }
-@keyframes vt-settle-up { from { transform: translateY(24px); filter: blur(6px); } to { transform: none; filter: none; } }
+html[data-vt]::view-transition-old(root) { animation: vt-page-out var(--duration-fast) var(--ease-out) both; }
+html[data-vt]::view-transition-new(root) { animation: vt-page-in var(--duration-page) var(--ease-out) var(--duration-press) both; }
+@keyframes vt-page-out { to { opacity: 0; filter: blur(2px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } }
 ::view-transition-group(project-media),
 ::view-transition-group(lightbox-media) { animation-duration: var(--duration-morph); animation-timing-function: var(--ease-out); }
 /* Nav stays constant across view swaps: during a transition the page is replaced by snapshots,
