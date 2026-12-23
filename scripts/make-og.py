@@ -1,7 +1,7 @@
 """Social share images (1200x630 JPG) for the case studies: a centre crop of each cover.
 Run from the repo root after changing a cover:  python scripts/make-og.py
 The home image (assets/og/home.jpg) is a screenshot of the hero, taken with Playwright:
-1200x630 viewport, light scheme, reduced motion, then saved as JPG (see CLAUDE.md)."""
+1200x630 viewport, light scheme, reduced motion, then saved as JPG."""
 import json
 from PIL import Image
 
