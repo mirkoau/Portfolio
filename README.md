@@ -19,6 +19,8 @@ All in all, I'm very pleased with what I ended up with. Maybe this time I won't 
 
 HTML, CSS and vanilla JavaScript, with no framework or build step. GSAP handles scroll motion. The View Transitions API morphs project images between pages. Body text is set in Aus Sans, a typeface I designed.
 
+There's no CMS or complicated framework, as a project of this scope simply doesn't need one. React would be overkill, and it's very bloated. A CMS would be overkill too: I'll likely never host more than 10 case studies. If I need a new page, I'll tell Claude. If I need text or content edited, I'll just edit it. The overhead of a CMS gives me little to nothing here.
+
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/mirko-aus/)
