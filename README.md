@@ -8,9 +8,7 @@ I originally designed this portfolio in Figma. After the first draft, I moved on
 
 All in all, I'm very pleased with what I ended up with. Maybe this time I won't redesign my portfolio in 6 months.
 
-```text
-[     ]    [     ]    [     ]    [     ]
-```
+[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
 
 ## Case studies
 
@@ -19,9 +17,7 @@ All in all, I'm very pleased with what I ended up with. Maybe this time I won't 
 - [Parcel locker platform](https://mirkoaus.com/work/cleveron-main/): locker touchscreens and back office, Cleveron
 - [Production analytics](https://mirkoaus.com/work/evocon-main/): dashboards, operator app and rebrand, Evocon
 
-```text
-o           o        o      o    o  o oo
-```
+o&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;&nbsp;&nbsp;&nbsp;o&nbsp;&nbsp;o&nbsp;oo
 
 ## How it's built
 
@@ -29,9 +25,7 @@ HTML, CSS and vanilla JavaScript, with no framework or build step. GSAP handles 
 
 There's no CMS or complicated framework, as a project of this scope simply doesn't need one. React would be overkill, and it's very bloated. A CMS would be overkill too: I'll likely never host more than 10 case studies. If I need a new page, I'll tell Claude. If I need text or content edited, I'll just edit it. The overhead of a CMS gives me little to nothing here.
 
-```text
-[ hello_                               ]
-```
+[&nbsp;hello_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]
 
 ## Contact
 
