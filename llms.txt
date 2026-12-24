@@ -11,6 +11,10 @@ Portfolio of Mirko Aus: case studies from AAA games and B2B SaaS. Each case stud
 - [Parcel locker platform](https://mirkoaus.com/work/cleveron-main/): UI/UX Designer, Cleveron. Designed the parcel journey from locker touchscreens to the back office businesses use to run lockers and invoices, and built the team's first Figma component library.
 - [Production analytics](https://mirkoaus.com/work/evocon-main/): UI/UX and Visual Designer, Evocon. Did design and product work: interviewed clients, wrote user stories, owned the backlog, designed the dashboards and operator app, and led the rebrand.
 
+## Personal projects
+
+- [fren](https://github.com/mirkoau/fren), 2026: A native Windows launcher that finds apps, files and text inside documents. Press Alt+Space, type a few letters and hit Enter. I made it because I wanted something light on RAM that looked like it belonged to Windows 11. I also wanted search results a bit smarter than what's on the market, from a launcher that learns how I use it and search over time.
+
 ## About
 
 I'm a product designer in Helsinki. For seven years I've designed products in manufacturing SaaS, robotic logistics and AAA games.

@@ -80,7 +80,7 @@ export function dragScroll(el, { glide = false } = {}) {
 export const todoNote = (text) =>
   isDev && text ? `<p class="todo">TODO: ${text}</p>` : '';
 
-const ARROW_PATHS = { right: 'M4 9h10M10 5l4 4-4 4', left: 'M14 9H4M8 5L4 9l4 4' };
+const ARROW_PATHS = { right: 'M4 9h10M10 5l4 4-4 4', left: 'M14 9H4M8 5L4 9l4 4', out: 'M5 13l8-8M6.5 5H13v6.5' };
 
 export const arrow = (dir = 'right') =>
   `<svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="${ARROW_PATHS[dir]}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -141,7 +141,7 @@ export async function initContent() {
   const res = await fetch('content/data.json');
   if (!res.ok) throw new Error(`data.json ${res.status}`);
   data = await res.json();
-  renderWork(data.work);
+  renderWork(data.work, data.personal);
   renderToolkit(data.toolkit);
   renderFreelance(data.freelance);
   renderAbout(data.about);
@@ -173,7 +173,24 @@ function projectCard(p) {
     </${tag}>`;
 }
 
-function renderWork(work) {
+// Personal projects: name-led, filled and frameless, so they never read as client work.
+// The 16/10 frame crops whatever cover it gets; the image doesn't set the layout.
+function personalCard(p) {
+  return `
+    <a class="personal-card" href="${p.link.href}" target="_blank" rel="noopener" aria-label="${p.title}, ${p.link.label} (opens in a new tab)">
+      <div class="personal-card__head">
+        <h4 class="personal-card__name">${p.title}</h4>
+        <p class="personal-card__year">${p.period}</p>
+      </div>
+      <div class="personal-card__text">
+        ${p.summary.map(s => `<p>${s}</p>`).join('')}
+        <span class="project-card__cta"><span class="project-card__cta-label">${p.link.label}</span> ${arrow('out')}</span>
+      </div>
+      <div class="frame">${frameMedia(p.cover)}</div>
+    </a>`;
+}
+
+function renderWork(work, personal) {
   $('[data-work]').innerHTML = `
     <div class="work__companies">
       ${work.map(c => `
@@ -184,6 +201,12 @@ function renderWork(work) {
           </header>
           <div class="work__projects">${c.projects.map(projectCard).join('')}</div>
         </article>`).join('')}
+      <article class="work__company" id="personal">
+        <header class="work__company-head">
+          <h3 class="work__company-name">Personal projects</h3>
+        </header>
+        <div class="work__projects">${personal.map(personalCard).join('')}</div>
+      </article>
     </div>`;
 }
 

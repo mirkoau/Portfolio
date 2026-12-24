@@ -115,6 +115,10 @@ const homeText = `<noscript>
               ${cases.map((p) => `<li>${link(`/work/${p.id}/`, esc(p.title))}: ${p.role}, ${p.company}. ${p.summary}</li>`).join('\n              ')}
               ${comingSoon.map((p) => `<li>${esc(p.title)}: ${p.role}. ${p.summary}</li>`).join('\n              ')}
             </ul>
+            <h3>Personal projects</h3>
+            <ul>
+              ${data.personal.map((p) => `<li>${link(p.link.href, esc(p.title))}, ${p.period}. ${p.summary.join(' ')}</li>`).join('\n              ')}
+            </ul>
           </section>
         </noscript>`;
 
@@ -178,6 +182,10 @@ Portfolio of ${NAME}: case studies from AAA games and B2B SaaS. Each case study 
 ## Case studies
 
 ${cases.map((p) => `- [${p.title}](${SITE}/work/${p.id}/): ${p.role}, ${p.company}. ${plain(p.summary)}`).join('\n')}
+
+## Personal projects
+
+${data.personal.map((p) => `- [${p.title}](${p.link.href}), ${p.period}: ${plain(p.summary.join(' '))}`).join('\n')}
 
 ## About
 
