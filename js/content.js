@@ -173,21 +173,24 @@ function projectCard(p) {
     </${tag}>`;
 }
 
-// Personal projects: the project card mirrored, tinted instead of framed.
+const PERSONAL_SIZES = '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 384px';
+// Personal projects: small tinted tiles, three to a row.
 // The 16/10 frame crops whatever cover it gets; the image doesn't set the layout.
 function personalCard(p) {
   return `
     <a class="personal-card" href="${p.link.href}" target="_blank" rel="noopener" aria-label="${p.title}, ${p.link.label} (opens in a new tab)">
       <div class="personal-card__text">
         <h4 class="personal-card__name">${p.title}</h4>
-        ${p.summary.map(s => `<p>${s}</p>`).join('')}
+        <p>${p.summary}</p>
         <span class="project-card__cta"><span class="project-card__cta-label">${p.link.label}</span> ${arrow('out')}</span>
       </div>
-      <div class="frame">${frameMedia(p.cover, CARD_SIZES)}</div>
+      <div class="frame">${frameMedia(p.cover, PERSONAL_SIZES)}</div>
     </a>`;
 }
 
 function renderWork(work, personal) {
+  // Localhost only: repeat the first tile to preview a full row. Remove once there are more projects
+  if (isDev) personal = [...personal, ...Array(Math.max(0, 3 - personal.length)).fill(personal[0])];
   $('[data-work]').innerHTML = `
     <div class="work__companies">
       ${work.map(c => `
@@ -200,7 +203,7 @@ function renderWork(work, personal) {
         </article>`).join('')}
       <section class="work__personal" id="personal" aria-labelledby="personal-title">
         <h3 class="work__subtitle" id="personal-title">Personal projects</h3>
-        <div class="work__projects">${personal.map(personalCard).join('')}</div>
+        <div class="work__tiles">${personal.map(personalCard).join('')}</div>
       </section>
     </div>`;
 }

@@ -117,7 +117,7 @@ const homeText = `<noscript>
             </ul>
             <h3>Personal projects</h3>
             <ul>
-              ${data.personal.map((p) => `<li>${link(p.link.href, esc(p.title))}, ${p.period}. ${p.summary.join(' ')}</li>`).join('\n              ')}
+              ${data.personal.map((p) => `<li>${link(p.link.href, esc(p.title))}, ${p.period}. ${p.summary}</li>`).join('\n              ')}
             </ul>
           </section>
         </noscript>`;
@@ -185,7 +185,7 @@ ${cases.map((p) => `- [${p.title}](${SITE}/work/${p.id}/): ${p.role}, ${p.compan
 
 ## Personal projects
 
-${data.personal.map((p) => `- [${p.title}](${p.link.href}), ${p.period}: ${plain(p.summary.join(' '))}`).join('\n')}
+${data.personal.map((p) => `- [${p.title}](${p.link.href}), ${p.period}: ${plain(p.summary)}`).join('\n')}
 
 ## About
 
