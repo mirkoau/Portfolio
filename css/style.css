@@ -32,7 +32,7 @@
 /* Headlines use --font-display: hero, section/case titles, case headings, pull quotes,
    card titles, results, tools list, footer email */
 :is(.hero__title, .section-title, .case__title, .case__heading, .case__pull,
-    .project-card__title, .work__subtitle, .case__result strong, .toolkit__tools, .footer__email) {
+    .project-card__title, .personal-card__name, .work__subtitle, .case__result strong, .toolkit__tools, .footer__email) {
   font-family: var(--font-display);
 }
 
@@ -673,7 +673,7 @@ a.project-card:focus-visible .frame__media::after { box-shadow: inset 0 0 0 2px 
 a.project-card:hover .frame__media img { transform: scale(1.025); }
 a.project-card:focus-visible { outline: none; }
 
-.project-card__title {
+.project-card__title, .personal-card__name {
   font-size: clamp(1.75rem, 1.2rem + 1.2vw, 2.375rem);
   font-weight: 500;
   line-height: 1.1;
@@ -729,19 +729,15 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .personal-card:hover,
 .personal-card:focus-visible { background: color-mix(in oklab, var(--ink) 8%, var(--surface)); }
 .personal-card .frame { grid-area: media; }
-/* Name and year on one line in Aus Sans, below the subtitle in size; tone separates them */
+/* Name = project card title; year = project card meta, on the same baseline */
 .personal-card__head {
   grid-area: head;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.3em;
-  font-size: var(--text-xl);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  align-items: baseline;
+  gap: 0 var(--space-sm);
 }
-.personal-card__name { font: inherit; letter-spacing: inherit; }
-.personal-card__year { color: var(--ink-3); }
+.personal-card__year { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .personal-card__text {
   grid-area: text;
   align-self: end;
