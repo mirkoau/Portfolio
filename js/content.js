@@ -179,8 +179,8 @@ function personalCard(p) {
   return `
     <a class="personal-card" href="${p.link.href}" target="_blank" rel="noopener" aria-label="${p.title}, ${p.link.label} (opens in a new tab)">
       <div class="personal-card__head">
-        <h4 class="personal-card__name">${p.title}</h4>
         <p class="personal-card__year">${p.period}</p>
+        <h4 class="personal-card__name">${p.title}</h4>
       </div>
       <div class="personal-card__text">
         ${p.summary.map(s => `<p>${s}</p>`).join('')}

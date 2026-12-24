@@ -679,9 +679,9 @@ a.project-card:focus-visible { outline: none; }
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
-.project-card__meta { margin-bottom: var(--space-xs); font-variant-numeric: tabular-nums; }
+.project-card__meta, .personal-card__year { margin-bottom: var(--space-xs); font-variant-numeric: tabular-nums; }
 .project-card__summary { margin-top: var(--space-sm); max-width: 44ch; }
-:is(.project-card__meta, .project-card__summary) { color: var(--ink-2); transition: color var(--duration-base) ease; }
+:is(.project-card__meta, .personal-card__year, .project-card__summary) { color: var(--ink-2); transition: color var(--duration-base) ease; }
 a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: var(--ink); }
 
 .project-card__cta {
@@ -729,15 +729,10 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .personal-card:hover,
 .personal-card:focus-visible { background: color-mix(in oklab, var(--ink) 8%, var(--surface)); }
 .personal-card .frame { grid-area: media; }
-/* Name = project card title; year = project card meta, on the same baseline */
+/* Same order and styles as a project card: meta (year) above the title */
 .personal-card__head {
   grid-area: head;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--space-sm);
 }
-.personal-card__year { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .personal-card__text {
   grid-area: text;
   align-self: end;
