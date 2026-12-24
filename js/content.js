@@ -201,12 +201,10 @@ function renderWork(work, personal) {
           </header>
           <div class="work__projects">${c.projects.map(projectCard).join('')}</div>
         </article>`).join('')}
-      <article class="work__company" id="personal">
-        <header class="work__company-head">
-          <h3 class="work__company-name">Personal projects</h3>
-        </header>
+      <section class="work__personal" id="personal" aria-labelledby="personal-title">
+        <h3 class="work__subtitle" id="personal-title">Personal projects</h3>
         <div class="work__projects">${personal.map(personalCard).join('')}</div>
-      </article>
+      </section>
     </div>`;
 }
 
