@@ -173,17 +173,17 @@ function projectCard(p) {
     </${tag}>`;
 }
 
-// Personal projects: name-led, filled and frameless, so they never read as client work.
+// Personal projects: the project card mirrored, tinted instead of framed.
 // The 16/10 frame crops whatever cover it gets; the image doesn't set the layout.
 function personalCard(p) {
   return `
     <a class="personal-card" href="${p.link.href}" target="_blank" rel="noopener" aria-label="${p.title}, ${p.link.label} (opens in a new tab)">
-      <h4 class="personal-card__name">${p.title}</h4>
       <div class="personal-card__text">
+        <h4 class="personal-card__name">${p.title}</h4>
         ${p.summary.map(s => `<p>${s}</p>`).join('')}
         <span class="project-card__cta"><span class="project-card__cta-label">${p.link.label}</span> ${arrow('out')}</span>
       </div>
-      <div class="frame">${frameMedia(p.cover)}</div>
+      <div class="frame">${frameMedia(p.cover, CARD_SIZES)}</div>
     </a>`;
 }
 

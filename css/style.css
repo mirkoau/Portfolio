@@ -714,49 +714,43 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 @media (max-width: 900px) {
   .project-card--wip .project-card__text { border-left: 0; border-top: 1px dashed var(--line-strong); }
 }
-/* Personal projects: the project card turned around. Name leads instead of the image, a flat
-   tint replaces the hairline frame, and the picture sits inset on the right. */
+/* Personal projects: the project card mirrored. Text left, image flush right, same 5/7 split and
+   padding, so edges and heights line up with the cards above; a flat tint replaces the frame. */
 .personal-card {
   display: grid;
-  grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
-  grid-template-areas: 'name media' 'text media';
-  gap: var(--space-lg);
-  padding: var(--space-lg);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   background: color-mix(in oklab, var(--ink) 4%, var(--surface));
   text-decoration: none;
   transition: background-color var(--duration-base) ease;
 }
 .personal-card:hover,
 .personal-card:focus-visible { background: color-mix(in oklab, var(--ink) 8%, var(--surface)); }
-.personal-card .frame { grid-area: media; }
-.personal-card__name { grid-area: name; } /* type shared with .project-card__title */
+.personal-card:hover .frame__media img { transform: scale(1.025); }
 .personal-card__text {
-  grid-area: text;
-  align-self: end;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  max-width: 48ch;
-  color: var(--ink-2);
+  padding: var(--space-md) var(--space-lg) var(--space-md) var(--space-md);
 }
-.personal-card__text .project-card__cta { margin-top: var(--space-xs); color: var(--ink); }
-@media (max-width: 900px) {
-  .personal-card {
-    grid-template: none / minmax(0, 1fr);
-    grid-template-areas: 'name' 'media' 'text';
-    gap: var(--space-md);
-    padding: var(--space-md);
-  }
+.personal-card__text > p { margin-top: var(--space-sm); max-width: 44ch; color: var(--ink-2); }
+.personal-card__name + p { color: var(--ink); } /* what it is, then why (quieter) */
+.personal-card__text .project-card__cta { margin-top: auto; padding-top: var(--space-md); align-self: flex-start; }
+/* Image fills the card if the text runs taller than 16/10 */
+.personal-card .frame { display: flex; flex-direction: column; }
+.personal-card .frame__media { flex: 1 0 auto; }
+/* Stacks earlier than project cards: longer text would stretch the image and crop its sides */
+@media (max-width: 1100px) {
+  .personal-card { grid-template-columns: minmax(0, 1fr); }
+  .personal-card .frame { order: -1; }
+  .personal-card__text { padding: var(--space-md); }
 }
 /* Phone: tighter card text panel and work rhythm (tablet keeps the roomier values above) */
 @media (max-width: 560px) {
   .work__company { padding-bottom: var(--space-lg); }
   .work__company-head, .work__subtitle { margin-bottom: var(--space-md); }
   .work__projects { gap: var(--space-sm); }
-  .project-card__text, .personal-card { padding: var(--space-sm); }
-  .project-card__text .project-card__cta { padding-top: var(--space-sm); }
-  .project-card__summary { margin-top: var(--space-xs); }
+  .project-card__text, .personal-card__text { padding: var(--space-sm); }
+  :is(.project-card__text, .personal-card__text) .project-card__cta { padding-top: var(--space-sm); }
+  .project-card__summary, .personal-card__name + p { margin-top: var(--space-xs); }
 }
 
 
