@@ -32,7 +32,7 @@
 /* Headlines use --font-display: hero, section/case titles, case headings, pull quotes,
    card titles, results, tools list, footer email */
 :is(.hero__title, .section-title, .case__title, .case__heading, .case__pull,
-    .project-card__title, .personal-card__name, .work__subtitle, .case__result strong, .toolkit__tools, .footer__email) {
+    .project-card__title, .personal-card__name, .case__result strong, .toolkit__tools, .footer__email) {
   font-family: var(--font-display);
 }
 
@@ -434,13 +434,13 @@ a.project-card:focus-visible .project-card__cta, .personal-card:focus-visible .p
    100vw includes the scrollbar, so the bleed overshoots slightly */
 #smooth-content { overflow-x: clip; }
 
-.hero, .stats, .work, .toolkit, .freelance, .about, .footer__inner {
+.hero, .stats, .work, .personal, .toolkit, .freelance, .about, .footer__inner {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-.stats, .work, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
+.stats, .work, .personal, .toolkit, .freelance, .about { padding-top: var(--space-3xl); }
 .stats { padding-top: var(--space-lg); }
 .stats + .work { padding-top: var(--space-2xl); }
 
@@ -588,6 +588,7 @@ img[data-fade].is-loaded { animation: fade-in var(--duration-reveal) var(--ease-
 
 /* ── Work: company groups ──────────────────────────── */
 .work__company { padding-bottom: var(--space-xl); }
+.work__company:last-child { padding-bottom: 0; } /* the next section's own top air is the only gap */
 .work__company-head {
   padding-top: var(--space-md);
   border-top: 1px solid var(--ink); /* the company rule moves with its head */
@@ -599,17 +600,6 @@ img[data-fade].is-loaded { animation: fade-in var(--duration-reveal) var(--ease-
 }
 :is(.work__company-name, .work__company-meta) { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
 .work__company-meta { color: var(--ink-3); font-variant-numeric: tabular-nums; }
-
-/* Subheading of Work, not a company: section-title voice, one step down */
-.work__subtitle {
-  margin-bottom: var(--space-lg);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--ink);
-  font-size: var(--text-list);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
 
 .work__projects { display: grid; gap: var(--space-md); }
 
@@ -715,7 +705,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
   .project-card--wip .project-card__text { border-left: 0; border-top: 1px dashed var(--line-strong); }
 }
 /* Personal projects: small tiles, three to a row. Image on top, flat tint instead of a frame */
-.work__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.personal__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
 .personal-card {
   display: flex;
   flex-direction: column;
@@ -731,12 +721,12 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .personal-card__name { font-size: var(--text-xl); } /* project card title, one step down */
 .personal-card__text > p { margin-top: var(--space-xs); color: var(--ink-2); }
 .personal-card__text .project-card__cta { margin-top: auto; padding-top: var(--space-sm); align-self: flex-start; }
-@media (max-width: 900px) { .work__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .work__tiles { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
+@media (max-width: 900px) { .personal__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .personal__tiles { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
 /* Phone: tighter card text panel and work rhythm (tablet keeps the roomier values above) */
 @media (max-width: 560px) {
   .work__company { padding-bottom: var(--space-lg); }
-  .work__company-head, .work__subtitle { margin-bottom: var(--space-md); }
+  .work__company-head { margin-bottom: var(--space-md); }
   .work__projects { gap: var(--space-sm); }
   .project-card__text, .personal-card__text { padding: var(--space-sm); }
   .project-card__text .project-card__cta { padding-top: var(--space-sm); }
