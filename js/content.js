@@ -190,8 +190,6 @@ function personalCard(p) {
 }
 
 function renderPersonal(personal) {
-  // Localhost only: repeat the first tile to preview a full row. Remove once there are more projects
-  if (isDev) personal = [...personal, ...Array(Math.max(0, 3 - personal.length)).fill(personal[0])];
   $('[data-personal]').innerHTML = personal.map(personalCard).join('');
 }
 
