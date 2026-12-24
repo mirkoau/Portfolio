@@ -18,7 +18,7 @@ const REVEAL = [
   // cards: each part moves on its own; the card frame stays put
   '.project-card .frame', '.project-card__meta', '.project-card__title', '.project-card__summary',
   '.project-card__cta',
-  '.personal-card .frame', '.personal-card__head', '.personal-card__text > p',
+  '.personal-card .frame', '.personal-card__name', '.personal-card__text > p',
   '.toolkit__tools', '.toolkit__skills', '.freelance__strip', '.freelance__bar', '.about__frame', '.about__text > *',
   '.footer__pitch', '.footer__email', '.footer__links', '.footer__copy',
   // case study (.case__hero arrives via the morph)

@@ -679,9 +679,9 @@ a.project-card:focus-visible { outline: none; }
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
-.project-card__meta, .personal-card__year { margin-bottom: var(--space-xs); font-variant-numeric: tabular-nums; }
+.project-card__meta { margin-bottom: var(--space-xs); font-variant-numeric: tabular-nums; }
 .project-card__summary { margin-top: var(--space-sm); max-width: 44ch; }
-:is(.project-card__meta, .personal-card__year, .project-card__summary) { color: var(--ink-2); transition: color var(--duration-base) ease; }
+:is(.project-card__meta, .project-card__summary) { color: var(--ink-2); transition: color var(--duration-base) ease; }
 a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: var(--ink); }
 
 .project-card__cta {
@@ -719,7 +719,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .personal-card {
   display: grid;
   grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
-  grid-template-areas: 'head media' 'text media';
+  grid-template-areas: 'name media' 'text media';
   gap: var(--space-lg);
   padding: var(--space-lg);
   background: color-mix(in oklab, var(--ink) 4%, var(--surface));
@@ -729,10 +729,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 .personal-card:hover,
 .personal-card:focus-visible { background: color-mix(in oklab, var(--ink) 8%, var(--surface)); }
 .personal-card .frame { grid-area: media; }
-/* Same order and styles as a project card: meta (year) above the title */
-.personal-card__head {
-  grid-area: head;
-}
+.personal-card__name { grid-area: name; } /* type shared with .project-card__title */
 .personal-card__text {
   grid-area: text;
   align-self: end;
@@ -747,7 +744,7 @@ a.project-card:hover :is(.project-card__meta, .project-card__summary) { color: v
 @media (max-width: 900px) {
   .personal-card {
     grid-template: none / minmax(0, 1fr);
-    grid-template-areas: 'head' 'media' 'text';
+    grid-template-areas: 'name' 'media' 'text';
     gap: var(--space-md);
     padding: var(--space-md);
   }

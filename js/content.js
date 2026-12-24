@@ -178,10 +178,7 @@ function projectCard(p) {
 function personalCard(p) {
   return `
     <a class="personal-card" href="${p.link.href}" target="_blank" rel="noopener" aria-label="${p.title}, ${p.link.label} (opens in a new tab)">
-      <div class="personal-card__head">
-        <p class="personal-card__year">${p.period}</p>
-        <h4 class="personal-card__name">${p.title}</h4>
-      </div>
+      <h4 class="personal-card__name">${p.title}</h4>
       <div class="personal-card__text">
         ${p.summary.map(s => `<p>${s}</p>`).join('')}
         <span class="project-card__cta"><span class="project-card__cta-label">${p.link.label}</span> ${arrow('out')}</span>
